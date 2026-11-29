@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0369A1">
+<meta name="description" content="somik — Tu tablero diario de salud. Parte de KOSTHER Health.">
+<title>somik — Tu tablero diario de salud</title>
+
+<!-- Favicon con fallback -->
+<link rel="icon" type="image/png" href="brand/favicon.png" id="favicon-link">
+<link rel="apple-touch-icon" href="brand/favicon.png">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET & BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color .3s ease, color .3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font-family: inherit; font-size: 16px; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* ============ THEME VARIABLES ============ */
+:root {
+  --primary: #0369A1;
+  --primary-dark: #075985;
+  --primary-light: #E0F2FE;
+  --accent: #E11D48;
+  --accent-dark: #BE123C;
+  --accent-light: #FFE4E6;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --text-soft: #475569;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+  --amber: #D97706;
+  --amber-bg: #FEF3C7;
+  --red: #DC2626;
+  --red-bg: #FEE2E2;
+  --blue: #2563EB;
+  --blue-bg: #DBEAFE;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
+  --shadow-md: 0 4px 6px -1px rgba(15,23,42,.06), 0 2px 4px -2px rgba(15,23,42,.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15,23,42,.08), 0 4px 6px -4px rgba(15,23,42,.05);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+}
+[data-theme="dark"] {
+  --primary: #38BDF8;
+  --primary-dark: #0EA5E9;
+  --primary-light: #0C2A3E;
+  --accent: #FB7185;
+  --accent-dark: #F43F5E;
+  --accent-light: #4C0519;
+  --bg: #0F172A;
+  --card: #1E293B;
+  --border: #334155;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-soft: #CBD5E1;
+  --green: #4ADE80;
+  --green-bg: #052E16;
+  --amber: #FBBF24;
+  --amber-bg: #422006;
+  --red: #F87171;
+  --red-bg: #450A0A;
+  --blue: #60A5FA;
+  --blue-bg: #0C1E3A;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.5);
+}
+
+/* ============ LAYOUT ============ */
+.app { max-width: 1200px; margin: 0 auto; padding: 0 16px 120px; }
+
+/* ============ HEADER ============ */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logo-img { height: 36px; width: auto; }
+.logo-fallback {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 26px;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+.header-spacer { flex: 1; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  transition: all .2s ease;
+}
+.icon-btn:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600; font-size: 14px;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-ghost { background: var(--bg); color: var(--text-soft); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-lg { padding: 14px 24px; font-size: 16px; border-radius: 14px; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+/* ============ GREETING ============ */
+.greeting-card {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.greeting-card::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.greeting-card::after {
+  content: ''; position: absolute; bottom: -30px; right: 40px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(255,255,255,.06);
+}
+.greeting-content { position: relative; z-index: 1; }
+.greeting-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px; font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.greeting-sub { font-size: 15px; opacity: .92; max-width: 600px; }
+.greeting-birthday {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+.greeting-birthday .greeting-title { font-size: 28px; margin-bottom: 8px; }
+
+.welcome-card {
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+.welcome-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; margin-bottom: 8px; color: var(--text); }
+.welcome-card p { color: var(--text-muted); margin-bottom: 16px; }
+
+/* ============ BANNERS ============ */
+.banner-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.banner-slot {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  min-height: 90px;
+}
+.banner-slot img { width: 100%; height: 100%; object-fit: cover; min-height: 90px; }
+@media (max-width: 640px) { .banner-row { grid-template-columns: 1fr; } }
+
+/* ============ SECTION TITLE ============ */
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--text);
+  margin: 24px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title svg { width: 22px; height: 22px; color: var(--primary); }
+.section-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+
+/* ============ STATS GRID ============ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s ease, transform .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.stat-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.stat-card-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+}
+.stat-card-label svg { width: 18px; height: 18px; color: var(--primary); }
+.stat-badge {
+  font-size: 12px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+}
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-gray { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); }
+
+.stat-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 44px; font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.stat-unit { font-size: 16px; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
+.stat-trend {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 10px; font-size: 13px; font-weight: 500;
+}
+.trend-up { color: var(--amber); }
+.trend-down { color: var(--green); }
+.trend-down.bad-direction { color: var(--red); }
+.trend-up.good-direction { color: var(--green); }
+.trend-eq { color: var(--text-muted); }
+.trend-time { color: var(--text-muted); font-size: 12px; margin-left: auto; }
+.stat-extra { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-soft); }
+
+/* ============ SUMMARY CARD ============ */
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+}
+.summary-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; margin-bottom: 8px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.summary-card h3 svg { width: 20px; height: 20px; color: var(--primary); }
+.summary-card p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+.summary-metrics { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+.summary-metric { text-align: center; }
+.summary-metric .v { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.summary-metric .l { font-size: 12px; color: var(--text-muted); }
+
+/* ============ EMPTY STATE ============ */
+.empty-state {
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  margin: 16px 0;
+}
+.empty-state svg { width: 48px; height: 48px; color: var(--text-muted); margin: 0 auto 12px; }
+.empty-state h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; margin-bottom: 6px; color: var(--text); }
+.empty-state p { color: var(--text-muted); margin-bottom: 16px; }
+
+/* ============ CHART ============ */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+}
+.chart-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.chart-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.chart-title svg { width: 20px; height: 20px; color: var(--primary); }
+.filter-group { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.filter-btn { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); transition: all .2s; }
+.filter-btn.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-sm); }
+.chart-wrap { position: relative; height: 280px; }
+.chart-var-select { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chart-var-chip { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); transition: all .2s; }
+.chart-var-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ============ HISTORY TABLE ============ */
+.history-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+.history-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.history-table th { text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid var(--border); }
+.history-table td { padding: 12px; font-size: 14px; color: var(--text); border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.history-table tr:last-child td { border-bottom: none; }
+.history-table tr:hover td { background: var(--bg); }
+.history-empty { text-align: center; padding: 30px; color: var(--text-muted); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15,23,42,.55);
+  display: none; align-items: flex-start; justify-content: center;
+  padding: 20px; overflow-y: auto;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 560px;
+  margin: 24px auto;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalIn .25s ease;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-large { max-width: 720px; }
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--card); z-index: 1;
+}
+.modal-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.modal-title svg { width: 22px; height: 22px; color: var(--primary); }
+.modal-close { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all .2s; }
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-close svg { width: 20px; height: 20px; }
+.modal-body { padding: 24px; max-height: calc(100vh - 200px); overflow-y: auto; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; position: sticky; bottom: 0; background: var(--card); }
+
+/* ============ FORM ============ */
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.form-label .req { color: var(--accent); }
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.form-input, .form-select {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .form-row, .form-row-3 { grid-template-columns: 1fr; } }
+
+/* Toggle switch */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
+.toggle-row label { font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.toggle-row label svg { width: 18px; height: 18px; color: var(--primary); }
+.switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: var(--border); border-radius: 999px; transition: .3s; }
+.slider::before { content: ''; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .3s; box-shadow: var(--shadow-sm); }
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider::before { transform: translateX(20px); }
+
+/* Precision selector */
+.precision-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+.precision-tab { padding: 10px 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); transition: all .2s; text-align: center; }
+.precision-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-sm); }
+.precision-tab small { display: block; font-size: 11px; font-weight: 400; opacity: .8; margin-top: 2px; }
+
+/* Variable list (add modal) */
+.var-list { display: flex; flex-direction: column; gap: 8px; }
+.var-item { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--card); transition: all .2s; }
+.var-item:hover { border-color: var(--primary); }
+.var-item.active { border-color: var(--primary); background: var(--primary-light); }
+.var-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.var-icon svg { width: 20px; height: 20px; }
+.var-info { flex: 1; min-width: 0; }
+.var-info .name { font-weight: 600; font-size: 15px; color: var(--text); }
+.var-info .desc { font-size: 12px; color: var(--text-muted); }
+.var-info .unit { font-size: 12px; color: var(--text-muted); }
+
+/* Order panel */
+.order-list { display: flex; flex-direction: column; gap: 6px; }
+.order-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); cursor: grab; }
+.order-item.dragging { opacity: .5; }
+.order-item .drag-handle { color: var(--text-muted); cursor: grab; display: flex; }
+.order-item .drag-handle svg { width: 18px; height: 18px; }
+.order-item .name { flex: 1; font-size: 14px; font-weight: 500; color: var(--text); }
+.order-btns { display: flex; gap: 4px; }
+.order-btn { width: 30px; height: 30px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-soft); transition: all .2s; }
+.order-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.order-btn:disabled { opacity: .3; cursor: not-allowed; }
+.order-btn svg { width: 16px; height: 16px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
+.tab { flex: 1; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text-muted); transition: all .2s; text-align: center; }
+.tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+/* Radio cards */
+.radio-cards { display: grid; gap: 8px; }
+.radio-card { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; transition: all .2s; }
+.radio-card:hover { border-color: var(--primary); }
+.radio-card.selected { border-color: var(--primary); background: var(--primary-light); }
+.radio-card input { width: 20px; height: 20px; accent-color: var(--primary); }
+.radio-card .rc-content { flex: 1; }
+.radio-card .rc-title { font-weight: 600; font-size: 15px; color: var(--text); }
+.radio-card .rc-desc { font-size: 12px; color: var(--text-muted); }
+
+/* ============ FAB / BOTTOM BAR ============ */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  box-shadow: 0 -4px 12px rgba(15,23,42,.06);
+}
+.bottom-bar .btn { flex: 1; max-width: 240px; }
+.bottom-bar .btn-block { max-width: none; }
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg);
+  padding: 12px 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  max-width: 90%; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center; padding: 24px 16px;
+  color: var(--text-muted); font-size: 13px;
+}
+.footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.footer-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--primary); }
+
+/* ============ AVATAR ============ */
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============ MISC ============ */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+.spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* iOS install steps */
+.ios-steps { list-style: none; counter-reset: step; padding: 0; }
+.ios-steps li { counter-increment: step; padding: 12px 0 12px 44px; position: relative; border-bottom: 1px solid var(--border); }
+.ios-steps li:last-child { border-bottom: none; }
+.ios-steps li::before { content: counter(step); position: absolute; left: 0; top: 12px; width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+
+/* Print */
+@media print { .header, .bottom-bar, .footer, .modal-overlay { display: none !important; } }
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .greeting-title { font-size: 22px; }
+  .stat-value { font-size: 36px; }
+  .header-inner { padding: 10px 12px; gap: 8px; }
+  .logo-fallback { font-size: 22px; }
+  .btn { padding: 10px 14px; font-size: 13px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .app { padding: 0 12px 110px; }
+  .modal-body { padding: 16px; }
+  .modal-header { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="brand/logo-oscuro.png" alt="somik" class="logo-img" id="logo-img" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';">
+      <span class="logo-fallback hidden" id="logo-fallback">somik</span>
+    </div>
+    <div class="header-spacer"></div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-share-top" title="Compartir somik" aria-label="Compartir somik"><i data-lucide="share-2"></i></button>
+      <button class="icon-btn" id="btn-install-top" title="Instalar app" aria-label="Instalar app"><i data-lucide="download"></i></button>
+      <button class="icon-btn" id="btn-theme" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro"><i data-lucide="moon" id="theme-icon"></i></button>
+      <button class="icon-btn" id="btn-profile" title="Perfil" aria-label="Perfil"><i data-lucide="user"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN APP ============ -->
+<main class="app">
+  <div id="greeting-area"></div>
+
+  <div class="banner-row">
+    <div class="banner-slot" id="banner-1-wrap">
+      <picture>
+        <source media="(max-width: 640px)" srcset="brand/1m.jpg">
+        <source media="(min-width: 641px)" srcset="brand/1d.jpg">
+        <img src="brand/1d.jpg" alt="" onerror="document.getElementById('banner-1-wrap').style.display='none';">
+      </picture>
+    </div>
+    <div class="banner-slot" id="banner-2-wrap">
+      <picture>
+        <source media="(max-width: 640px)" srcset="brand/2m.jpg">
+        <source media="(min-width: 641px)" srcset="brand/2d.jpg">
+        <img src="brand/2d.jpg" alt="" onerror="document.getElementById('banner-2-wrap').style.display='none';">
+      </picture>
+    </div>
+  </div>
+
+  <div id="summary-area"></div>
+
+  <h2 class="section-title"><i data-lucide="layout-dashboard"></i> Tu tablero de hoy</h2>
+  <p class="section-sub" id="dashboard-sub">Registra tu primera medida para comenzar.</p>
+  <div class="stats-grid" id="stats-grid"></div>
+
+  <h2 class="section-title"><i data-lucide="trending-up"></i> Evolución</h2>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title"><i data-lucide="activity"></i> Gráfico de evolución</div>
+      <div class="filter-group" id="chart-filters">
+        <button class="filter-btn active" data-range="today">Hoy</button>
+        <button class="filter-btn" data-range="7d">7 días</button>
+        <button class="filter-btn" data-range="30d">30 días</button>
+        <button class="filter-btn" data-range="1y">1 año</button>
+      </div>
+    </div>
+    <div class="chart-var-select" id="chart-var-select"></div>
+    <div class="chart-wrap"><canvas id="evolution-chart"></canvas></div>
+  </div>
+
+  <h2 class="section-title"><i data-lucide="history"></i> Historial de registros</h2>
+  <div class="history-card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <button class="btn btn-ghost" id="btn-pdf"><i data-lucide="file-down"></i> Descargar / Compartir PDF</button>
+    </div>
+    <div id="history-table-wrap"></div>
+  </div>
+
+  <div class="footer">
+    <div><span class="footer-brand">somik</span> — parte de KOSTHER Health</div>
+    <div style="margin-top:4px;">Tus datos se guardan solo en este dispositivo.</div>
+  </div>
+</main>
+
+<!-- ============ BOTTOM BAR ============ -->
+<div class="bottom-bar">
+  <button class="btn btn-ghost" id="btn-add-var"><i data-lucide="plus"></i> Añadir variable</button>
+  <button class="btn btn-accent btn-block" id="btn-register"><i data-lucide="plus-circle"></i> Registrar medida</button>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="modal-profile">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i data-lucide="user-circle"></i> Tu perfil</div>
+      <button class="modal-close" data-close="modal-profile" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+        <div class="avatar" style="width:64px;height:64px;font-size:24px;" id="profile-avatar">
+          <img src="brand/profile.png" alt="" onerror="this.style.display='none';document.getElementById('profile-avatar-initials').style.display='flex';">
+        </div>
+        <div id="profile-avatar-initials" style="display:none;width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:24px;">S</div>
+        <div>
+          <div style="font-weight:700;font-size:18px;" id="profile-name-display">Tu nombre</div>
+          <div style="color:var(--text-muted);font-size:13px;">Toca guardar para personalizar tu tablero</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tu nombre <span class="req">*</span></label>
+        <input type="text" class="form-input" id="profile-name" placeholder="Ej: María o Mamá" maxlength="40">
+        <div class="form-hint">Lo usaremos para saludarte cada día.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha de nacimiento (opcional)</label>
+        <input type="date" class="form-input" id="profile-birthday">
+        <div class="form-hint">Para detectar tu cumpleaños y calcular tu edad.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Altura (cm) — necesaria para IMC e ICA</label>
+        <input type="number" class="form-input" id="profile-height" placeholder="Ej: 165" min="50" max="250">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Condiciones de referencia (opcional)</label>
+        <div id="profile-conditions"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="form-group">
+        <label class="form-label">Ordenar variables del tablero</label>
+        <div class="form-hint" style="margin-bottom:10px;">Arrastra o usa las flechas para cambiar el orden.</div>
+        <div class="order-list" id="order-list"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="form-group">
+        <label class="form-label">Respaldo de datos</label>
+        <div class="form-hint" style="margin-bottom:10px;">Exporta o importa todos tus registros en JSON.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btn-export"><i data-lucide="download"></i> Exportar JSON</button>
+          <button class="btn btn-ghost" id="btn-import"><i data-lucide="upload"></i> Importar JSON</button>
+          <input type="file" id="import-file" accept=".json" class="hidden">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-profile">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save-profile"><i data-lucide="check"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Variable Modal -->
+<div class="modal-overlay" id="modal-add-var">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <div class="modal-title"><i data-lucide="plus-circle"></i> Añadir variable</div>
+      <button class="modal-close" data-close="modal-add-var" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab active" data-tab="predefined">Predefinidas</button>
+        <button class="tab" data-tab="custom">Crear personalizada</button>
+      </div>
+
+      <div id="tab-predefined">
+        <p class="section-sub">Activa o desactiva variables con cálculo automático.</p>
+        <div class="var-list" id="predefined-list"></div>
+      </div>
+
+      <div id="tab-custom" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Nombre de la variable <span class="req">*</span></label>
+          <input type="text" class="form-input" id="custom-name" placeholder="Ej: Vasos de agua" maxlength="40">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unidad <span class="req">*</span></label>
+          <input type="text" class="form-input" id="custom-unit" placeholder="Ej: vasos, hrs, mg" maxlength="20">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ícono (opcional)</label>
+          <select class="form-select" id="custom-icon">
+            <option value="droplet">Gotita</option>
+            <option value="moon">Luna</option>
+            <option value="pill">Pastilla</option>
+            <option value="footprints">Pasos</option>
+            <option value="sun">Sol</option>
+            <option value="coffee">Taza</option>
+            <option value="apple">Manzana</option>
+            <option value="activity">Actividad</option>
+            <option value="heart">Corazón</option>
+            <option value="clipboard">Portapapeles</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" id="btn-add-custom"><i data-lucide="plus"></i> Crear variable</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <div class="modal-title"><i data-lucide="clipboard-plus"></i> Registrar medida</div>
+      <button class="modal-close" data-close="modal-register" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Precisión de la hora</label>
+        <div class="precision-tabs" id="precision-tabs">
+          <button class="precision-tab active" data-precision="H:M:S">Exacta<small>H:M:S</small></button>
+          <button class="precision-tab" data-precision="H:M">Minutos<small>H:M</small></button>
+          <button class="precision-tab" data-precision="H">Solo hora<small>H:00</small></button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-input" id="reg-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora</label>
+          <div id="reg-time-inputs"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="reg-fields"></div>
+      <div class="form-group">
+        <label class="form-label">Notas (opcional)</label>
+        <textarea class="form-input" id="reg-notes" rows="2" placeholder="Ej: Después de desayunar"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-register">Cancelar</button>
+      <button class="btn btn-accent" id="btn-save-record"><i data-lucide="save"></i> Guardar registro</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Modal -->
+<div class="modal-overlay" id="modal-pdf">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i data-lucide="file-text"></i> Descargar / Compartir PDF</div>
+      <button class="modal-close" data-close="modal-pdf" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="section-sub">Elige el período del reporte clínico:</p>
+      <div class="radio-cards" id="pdf-period-list">
+        <label class="radio-card selected"><input type="radio" name="pdf-period" value="today" checked><div class="rc-content"><div class="rc-title">Hoy (1 día)</div><div class="rc-desc">Registros de hoy</div></div></label>
+        <label class="radio-card"><input type="radio" name="pdf-period" value="7d"><div class="rc-content"><div class="rc-title">Esta semana (7 días)</div><div class="rc-desc">Últimos 7 días</div></div></label>
+        <label class="radio-card"><input type="radio" name="pdf-period" value="30d"><div class="rc-content"><div class="rc-title">Este mes (30 días)</div><div class="rc-desc">Últimos 30 días</div></div></label>
+        <label class="radio-card"><input type="radio" name="pdf-period" value="1y"><div class="rc-content"><div class="rc-title">Este año (365 días)</div><div class="rc-desc">Últimos 365 días</div></div></label>
+        <label class="radio-card"><input type="radio" name="pdf-period" value="custom"><div class="rc-content"><div class="rc-title">Rango personalizado</div><div class="rc-desc">Elige fechas específicas</div></div></label>
+      </div>
+      <div class="form-row hidden" id="pdf-custom-range" style="margin-top:12px;">
+        <div class="form-group"><label class="form-label">Desde</label><input type="date" class="form-input" id="pdf-from"></div>
+        <div class="form-group"><label class="form-label">Hasta</label><input type="date" class="form-input" id="pdf-to"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-pdf">Cancelar</button>
+      <button class="btn btn-outline" id="btn-pdf-download"><i data-lucide="download"></i> Descargar PDF</button>
+      <button class="btn btn-primary" id="btn-pdf-share"><i data-lucide="share-2"></i> Compartir PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Install Modal -->
+<div class="modal-overlay" id="modal-install">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title"><i data-lucide="smartphone"></i> Instalar somik como app</div>
+      <button class="modal-close" data-close="modal-install" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" id="install-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-install">Cerrar</button>
+      <button class="btn btn-primary hidden" id="btn-do-install"><i data-lucide="download"></i> Instalar ahora</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ CDN LIBRARIES ============ -->
+<script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+'use strict';
+
+/* ============================================================
+   SOMIK — KOSTHER Health
+   Aplicación de tablero diario de salud
+   ============================================================ */
+
+/* ---------- CONSTANTES ---------- */
+const PALETTE = {
+  primary: '#0369A1', accent: '#E11D48', dark: '#0F172A',
+  bg: '#F8FAFC', card: '#FFFFFF', border: '#E2E8F0'
+};
+
+const CONDITIONS = [
+  { id: 'hipertension', label: 'Hipertensión', icon: 'heart' },
+  { id: 'arritmia', label: 'Arritmia / Cardiopatía', icon: 'heart-pulse' },
+  { id: 'diabetes', label: 'Diabetes', icon: 'droplet' },
+  { id: 'tratamiento', label: 'En tratamiento médico', icon: 'pill' }
+];
+
+const PREDEFINED = [
+  { id: 'systolic', name: 'Sistólica', unit: 'mmHg', icon: 'heart', type: 'bp_systolic', active: true, predefined: true, desc: 'Presión alta' },
+  { id: 'diastolic', name: 'Diastólica', unit: 'mmHg', icon: 'heart-pulse', type: 'bp_diastolic', active: true, predefined: true, desc: 'Presión baja' },
+  { id: 'pulse', name: 'Pulso', unit: 'lpm', icon: 'activity', type: 'pulse', active: true, predefined: true, desc: 'Latidos por minuto' },
+  { id: 'weight', name: 'Peso', unit: 'kg', icon: 'scale', type: 'weight', active: false, predefined: true, desc: 'Calcula IMC automáticamente' },
+  { id: 'height', name: 'Altura', unit: 'cm', icon: 'ruler', type: 'height', active: false, predefined: true, desc: 'Se registra una sola vez' },
+  { id: 'waist', name: 'Cintura', unit: 'cm', icon: 'ruler', type: 'waist', active: false, predefined: true, desc: 'Calcula Índice Cintura-Altura' },
+  { id: 'spo2', name: 'SpO₂', unit: '%', icon: 'wind', type: 'spo2', active: false, predefined: true, desc: 'Saturación de oxígeno' },
+  { id: 'glucose', name: 'Glucosa', unit: 'mg/dL', icon: 'droplet', type: 'glucose', active: false, predefined: true, desc: 'Marcar ayunas o postprandial' },
+  { id: 'temperature', name: 'Temperatura', unit: '°C', icon: 'thermometer', type: 'temperature', active: false, predefined: true, desc: 'Normal, febrícula o fiebre' }
+];
+
+/* ---------- ESTADO ---------- */
+let state = {
+  profile: { name: '', birthday: '', height: '', conditions: [] },
+  variables: [],
+  records: [],
+  theme: 'light',
+  chartRange: 'today',
+  chartVar: null
+};
+
+let chartInstance = null;
+let deferredPrompt = null;
+let regPrecision = 'H:M:S';
+
+/* ---------- STORAGE ---------- */
+const store = localforage.createInstance({ name: 'somik', storeName: 'somik_db' });
+
+async function loadState() {
+  try {
+    const saved = await store.getItem('state');
+    if (saved) {
+      state = { ...state, ...saved };
+      if (!state.profile) state.profile = { name: '', birthday: '', height: '', conditions: [] };
+      if (!state.profile.conditions) state.profile.conditions = [];
+      if (!state.variables) state.variables = [];
+      if (!state.records) state.records = [];
+    }
+  } catch (e) { console.warn('loadState falló, usando localStorage', e); }
+
+  // localStorage fallback
+  if (state.variables.length === 0) {
+    try {
+      const ls = localStorage.getItem('somik_state');
+      if (ls) { state = { ...state, ...JSON.parse(ls) }; }
+    } catch (e2) {}
+  }
+
+  // Initialize default variables
+  if (!state.variables || state.variables.length === 0) {
+    state.variables = PREDEFINED.map(v => ({ ...v }));
+  } else {
+    // Ensure all predefined exist (in case of updates)
+    const existingIds = state.variables.map(v => v.id);
+    PREDEFINED.forEach(p => {
+      if (!existingIds.includes(p.id)) {
+        state.variables.push({ ...p });
+      }
+    });
+  }
+}
+
+async function saveState() {
+  try {
+    await store.setItem('state', state);
+  } catch (e) { console.warn('saveState IndexedDB falló', e); }
+  // localStorage backup
+  try {
+    localStorage.setItem('somik_state', JSON.stringify(state));
+  } catch (e2) {}
+}
+
+/* ---------- UTILIDADES ---------- */
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Buenos días';
+  if (h < 19) return 'Buenas tardes';
+  return 'Buenas noches';
+}
+
+function isBirthday(birthday) {
+  if (!birthday) return false;
+  const today = new Date();
+  const bd = new Date(birthday);
+  return today.getMonth() === bd.getMonth() && today.getDate() === bd.getDate();
+}
+
+function calcAge(birthday) {
+  if (!birthday) return null;
+  const bd = new Date(birthday);
+  const diff = Date.now() - bd.getTime();
+  return Math.floor(diff / (365.25 * 24 * 3600 * 1000));
+}
+
+function formatDate(d) {
+  const dt = (d instanceof Date) ? d : new Date(d);
+  return dt.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function formatDateLong(d) {
+  const dt = (d instanceof Date) ? d : new Date(d);
+  return dt.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function formatTime(date, precision) {
+  const dt = (date instanceof Date) ? date : new Date(date);
+  let h = dt.getHours();
+  const m = dt.getMinutes();
+  const s = dt.getSeconds();
+  const ampm = h < 12 ? 'a. m.' : 'p. m.';
+  let h12 = h % 12; if (h12 === 0) h12 = 12;
+  if (precision === 'H') return `${pad(h12)}:00 ${ampm}`;
+  if (precision === 'H:M') return `${pad(h12)}:${pad(m)} ${ampm}`;
+  return `${pad(h12)}:${pad(m)}:${pad(s)} ${ampm}`;
+}
+
+function formatTimeShort(date, precision) {
+  const dt = (date instanceof Date) ? date : new Date(date);
+  let h = dt.getHours();
+  const m = dt.getMinutes();
+  const ampm = h < 12 ? 'a. m.' : 'p. m.';
+  let h12 = h % 12; if (h12 === 0) h12 = 12;
+  if (precision === 'H') return `${pad(h12)}:00 ${ampm}`;
+  return `${pad(h12)}:${pad(m)} ${ampm}`;
+}
+
+function showToast(msg, duration) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), duration || 2600);
+}
+
+function openModal(id) {
+  $('#' + id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  $('#' + id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+/* ---------- CLASIFICACIONES MÉDICAS ---------- */
+function classifyBP(sys, dia) {
+  sys = Number(sys); dia = Number(dia);
+  if (!sys && !dia) return null;
+  if (sys < 90 || dia < 60) return { label: 'Baja', cls: 'badge-blue', level: 'low' };
+  if (sys < 120 && dia < 80) return { label: 'Óptima', cls: 'badge-green', level: 'optimal' };
+  if (sys < 130 && dia < 85) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+  if (sys < 140 && dia < 90) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+  return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+}
+
+function classifyPulse(p) {
+  p = Number(p);
+  if (!p) return null;
+  if (p < 50) return { label: 'Baja', cls: 'badge-blue', level: 'low' };
+  if (p < 60) return { label: 'Normal baja', cls: 'badge-green', level: 'normal' };
+  if (p <= 100) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+  if (p <= 120) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+  return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+}
+
+function classifyWeight(w, h) {
+  if (!w) return null;
+  if (!h) return { label: 'Sin altura', cls: 'badge-gray', level: 'unknown' };
+  const imc = w / Math.pow(h / 100, 2);
+  if (imc < 18.5) return { label: 'Bajo peso', cls: 'badge-blue', level: 'low', imc };
+  if (imc < 25) return { label: 'Saludable', cls: 'badge-green', level: 'normal', imc };
+  if (imc < 30) return { label: 'Sobrepeso', cls: 'badge-amber', level: 'elevated', imc };
+  return { label: 'Obesidad', cls: 'badge-red', level: 'attention', imc };
+}
+
+function calcIMC(w, h) {
+  if (!w || !h) return null;
+  return w / Math.pow(h / 100, 2);
+}
+
+function classifyICA(waist, h) {
+  if (!waist || !h) return null;
+  const ica = waist / h;
+  if (ica < 0.5) return { label: 'Riesgo bajo', cls: 'badge-green', level: 'low', ica };
+  if (ica <= 0.6) return { label: 'Riesgo moderado', cls: 'badge-amber', level: 'elevated', ica };
+  return { label: 'Riesgo alto', cls: 'badge-red', level: 'attention', ica };
+}
+
+function classifySpo2(v) {
+  v = Number(v);
+  if (!v) return null;
+  if (v >= 95) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+  if (v >= 91) return { label: 'Límite', cls: 'badge-amber', level: 'elevated' };
+  return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+}
+
+function classifyGlucose(v, fasting) {
+  v = Number(v);
+  if (!v) return null;
+  if (fasting) {
+    if (v < 70) return { label: 'Baja', cls: 'badge-blue', level: 'low' };
+    if (v < 100) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+    if (v < 126) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+    return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+  } else {
+    if (v < 70) return { label: 'Baja', cls: 'badge-blue', level: 'low' };
+    if (v < 140) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+    if (v < 200) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+    return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+  }
+}
+
+function classifyTemp(v) {
+  v = Number(v);
+  if (!v) return null;
+  if (v < 35) return { label: 'Baja', cls: 'badge-blue', level: 'low' };
+  if (v < 37.3) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+  if (v < 37.8) return { label: 'Febrícula', cls: 'badge-amber', level: 'elevated' };
+  return { label: 'Fiebre', cls: 'badge-red', level: 'attention' };
+}
+
+function classifyValue(variable, value, record) {
+  if (value === '' || value === undefined || value === null || isNaN(value)) return null;
+  switch (variable.type) {
+    case 'bp_systolic': {
+      const dia = record.values['diastolic'];
+      if (dia) return classifyBP(value, dia);
+      if (value < 120) return { label: 'Óptima', cls: 'badge-green', level: 'normal' };
+      if (value < 130) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+      if (value < 140) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+      return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+    }
+    case 'bp_diastolic': {
+      const sys = record.values['systolic'];
+      if (sys) return classifyBP(sys, value);
+      if (value < 80) return { label: 'Óptima', cls: 'badge-green', level: 'normal' };
+      if (value < 85) return { label: 'Normal', cls: 'badge-green', level: 'normal' };
+      if (value < 90) return { label: 'Elevada', cls: 'badge-amber', level: 'elevated' };
+      return { label: 'Atención', cls: 'badge-red', level: 'attention' };
+    }
+    case 'pulse': return classifyPulse(value);
+    case 'weight': return classifyWeight(value, Number(state.profile.height));
+    case 'height': return null;
+    case 'waist': return classifyICA(value, Number(state.profile.height));
+    case 'spo2': return classifySpo2(value);
+    case 'glucose': return classifyGlucose(value, record._glucoseFasting);
+    case 'temperature': return classifyTemp(value);
+    default: return null;
+  }
+}
+
+/* Cálculos cruzados */
+function calcPAM(sys, dia) {
+  if (!sys || !dia) return null;
+  return ((Number(sys) + 2 * Number(dia)) / 3).toFixed(0);
+}
+function calcPP(sys, dia) {
+  if (!sys || !dia) return null;
+  return Number(sys) - Number(dia);
+}
+
+/* ---------- TENDENCIA ---------- */
+function getTrend(varId, currentValue) {
+  const records = state.records
+    .filter(r => r.values[varId] !== undefined && r.values[varId] !== '' && !isNaN(r.values[varId]))
+    .sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+  if (records.length < 2) return null;
+  const last = records[records.length - 1];
+  const prev = records[records.length - 2];
+  const prevVal = Number(prev.values[varId]);
+  const currVal = Number(currentValue);
+  const diff = currVal - prevVal;
+  return {
+    diff,
+    direction: diff > 0 ? 'up' : (diff < 0 ? 'down' : 'eq'),
+    prevTime: prev.datetime,
+    prevPrecision: prev.precision || 'H:M'
+  };
+}
+
+/* ---------- ÚLTIMO VALOR ---------- */
+function getLatestRecord(varId) {
+  const records = state.records
+    .filter(r => r.values[varId] !== undefined && r.values[varId] !== '' && !isNaN(r.values[varId]))
+    .sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+  return records.length ? records[records.length - 1] : null;
+}
+
+/* ---------- RENDER GREETING ---------- */
+function renderGreeting() {
+  const area = $('#greeting-area');
+  const name = state.profile.name ? state.profile.name.trim() : '';
+
+  if (isBirthday(state.profile.birthday) && name) {
+    area.innerHTML = `
+      <div class="greeting-birthday">
+        <div class="greeting-title">Feliz Cumpleaños, ${escapeHtml(name)}</div>
+        <div class="greeting-sub">Hoy celebramos tu vida y tu salud. Que este nuevo año traiga bienestar, paz y muchos momentos hermosos. somik está aquí para acompañarte.</div>
+      </div>`;
+  } else if (name) {
+    const greeting = getGreeting();
+    const subMsg = buildEncouragement(name);
+    area.innerHTML = `
+      <div class="greeting-card">
+        <div class="greeting-content">
+          <div class="greeting-title">${greeting}, ${escapeHtml(name)}</div>
+          <div class="greeting-sub">${subMsg}</div>
+        </div>
+      </div>`;
+  } else {
+    area.innerHTML = `
+      <div class="welcome-card">
+        <h3>Bienvenido a somik</h3>
+        <p>Tu tablero diario de salud. Escribe tu nombre para recibir saludos personales y mensajes de acompañamiento cada día.</p>
+        <button class="btn btn-primary" onclick="openModal('modal-profile');renderProfileForm();"><i data-lucide="user-plus"></i> Personalizar mi tablero</button>
+      </div>`;
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function buildEncouragement(name) {
+  const latest = state.records.length ? [...state.records].sort((a,b)=>new Date(b.datetime)-new Date(a.datetime))[0] : null;
+  if (!latest) {
+    return `Este es tu tablero de salud. Registra tu primera medida cuando estés listo, ${escapeHtml(name)}.`;
+  }
+  const sys = latest.values['systolic'];
+  const dia = latest.values['diastolic'];
+  const pulse = latest.values['pulse'];
+
+  if (sys && dia) {
+    const bp = classifyBP(sys, dia);
+    if (bp && (bp.level === 'optimal' || bp.level === 'normal')) {
+      if (pulse) {
+        const pl = classifyPulse(pulse);
+        if (pl && pl.level === 'normal') return `Todo marcha estable hoy, ${escapeHtml(name)}. Presión en rango y pulso tranquilo. Sigue así.`;
+      }
+      return `Tu presión está en rango saludable, ${escapeHtml(name)}. Sigue cuidándote.`;
+    }
+    if (bp && bp.level === 'elevated') {
+      return `Tu presión está ligeramente elevada, ${escapeHtml(name)}. Descansa 5 minutos y vuelve a medir.`;
+    }
+    if (bp && bp.level === 'attention') {
+      return `Tu presión está alta, ${escapeHtml(name)}. Si te sientes mal, contacta a tu médico de confianza.`;
+    }
+  }
+
+  // Trend message
+  if (sys) {
+    const trend = getTrend('systolic', sys);
+    if (trend && trend.diff < 0) {
+      return `Tu presión bajó respecto a tu última toma, ${escapeHtml(name)}. Excelente.`;
+    }
+    if (trend && trend.diff > 0) {
+      return `Tu presión subió un poco respecto a la última toma, ${escapeHtml(name)}. Mantente hidratado y descansa.`;
+    }
+  }
+
+  return `Tu tablero está listo, ${escapeHtml(name)}. Recuerda registrar tus medidas hoy.`;
+}
+
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------- RENDER DASHBOARD ---------- */
+function renderDashboard() {
+  const grid = $('#stats-grid');
+  const summary = $('#summary-area');
+  const activeVars = state.variables.filter(v => v.active);
+  const sub = $('#dashboard-sub');
+
+  if (state.records.length === 0) {
+    sub.textContent = 'Registra tu primera medida para comenzar.';
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1;">
+        <i data-lucide="clipboard-list"></i>
+        <h3>Aún no hay registros</h3>
+        <p>Pulsa "Registrar medida" para guardar tu primera toma de presión, pulso u otras variables.</p>
+        <button class="btn btn-accent" onclick="openRegisterModal()"><i data-lucide="plus-circle"></i> Registrar mi primera medida</button>
+      </div>`;
+    summary.innerHTML = '';
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  sub.textContent = `Tienes ${state.records.length} registro${state.records.length !== 1 ? 's' : ''} guardado${state.records.length !== 1 ? 's' : ''}.`;
+
+  // Render cards
+  let html = '';
+  activeVars.forEach(variable => {
+    html += renderStatCard(variable);
+  });
+
+  // Smart cards: IMC, ICA
+  const hasWeight = activeVars.find(v => v.type === 'weight');
+  const hasHeight = state.profile.height && Number(state.profile.height) > 0;
+  if (hasWeight && hasHeight) {
+    const wRec = getLatestRecord('weight');
+    if (wRec) {
+      const w = Number(wRec.values['weight']);
+      const h = Number(state.profile.height);
+      const imc = calcIMC(w, h);
+      if (imc) {
+        const cls = classifyWeight(w, h);
+        const trend = getTrend('weight', w);
+        html += `
+          <div class="stat-card">
+            <div class="stat-card-head">
+              <div class="stat-card-label"><i data-lucide="calculator"></i> IMC</div>
+              ${cls ? `<span class="stat-badge ${cls.cls}">${cls.label}</span>` : ''}
+            </div>
+            <div><span class="stat-value">${imc.toFixed(1)}</span><span class="stat-unit">kg/m²</span></div>
+            ${trend ? renderTrend(trend, 'weight') : '<div class="stat-trend trend-eq">Primer pesaje</div>'}
+            <div class="stat-extra">Peso: ${w} kg · Altura: ${h} cm</div>
+          </div>`;
+      }
+    }
+  }
+
+  const hasWaist = activeVars.find(v => v.type === 'waist');
+  if (hasWaist && hasHeight) {
+    const wRec = getLatestRecord('waist');
+    if (wRec) {
+      const waist = Number(wRec.values['waist']);
+      const h = Number(state.profile.height);
+      const ica = waist / h;
+      const cls = classifyICA(waist, h);
+      html += `
+        <div class="stat-card">
+          <div class="stat-card-head">
+            <div class="stat-card-label"><i data-lucide="ruler"></i> Índice Cintura-Altura</div>
+            ${cls ? `<span class="stat-badge ${cls.cls}">${cls.label}</span>` : ''}
+          </div>
+          <div><span class="stat-value">${ica.toFixed(2)}</span></div>
+          <div class="stat-extra">Cintura: ${waist} cm · Altura: ${h} cm</div>
+        </div>`;
+    }
+  }
+
+  grid.innerHTML = html;
+
+  // Summary card (cardiovascular cross)
+  renderSummary(activeVars);
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderStatCard(variable) {
+  const latest = getLatestRecord(variable.id);
+  if (!latest) {
+    return `
+      <div class="stat-card">
+        <div class="stat-card-head">
+          <div class="stat-card-label"><i data-lucide="${variable.icon}"></i> ${escapeHtml(variable.name)}</div>
+          <span class="stat-badge badge-gray">Sin datos</span>
+        </div>
+        <div><span class="stat-value">—</span><span class="stat-unit">${escapeHtml(variable.unit)}</span></div>
+        <div class="stat-trend trend-eq">Aún no has registrado este valor</div>
+      </div>`;
+  }
+
+  const value = latest.values[variable.id];
+  const cls = classifyValue(variable, value, { values: latest.values, _glucoseFasting: latest._glucoseFasting });
+  const trend = getTrend(variable.id, value);
+  let extra = '';
+
+  // Special extras
+  if (variable.type === 'glucose' && latest._glucoseFasting !== undefined) {
+    extra = `<div class="stat-extra">${latest._glucoseFasting ? 'En ayunas' : '2 h después de comer'}</div>`;
+  }
+  if (variable.type === 'bp_systolic' || variable.type === 'bp_diastolic') {
+    const sys = latest.values['systolic'];
+    const dia = latest.values['diastolic'];
+    if (sys && dia) {
+      const pam = calcPAM(sys, dia);
+      const pp = calcPP(sys, dia);
+      extra = `<div class="stat-extra">PAM: ${pam} mmHg · PP: ${pp} mmHg</div>`;
+    }
+  }
+
+  return `
+    <div class="stat-card">
+      <div class="stat-card-head">
+        <div class="stat-card-label"><i data-lucide="${variable.icon}"></i> ${escapeHtml(variable.name)}</div>
+        ${cls ? `<span class="stat-badge ${cls.cls}">${cls.label}</span>` : ''}
+      </div>
+      <div><span class="stat-value">${escapeHtml(value)}</span><span class="stat-unit">${escapeHtml(variable.unit)}</span></div>
+      ${trend ? renderTrend(trend, variable.id) : '<div class="stat-trend trend-eq">Primer registro</div>'}
+      ${extra}
+    </div>`;
+}
+
+function renderTrend(trend, varId) {
+  if (trend.direction === 'eq') {
+    return `<div class="stat-trend trend-eq"><i data-lucide="minus" style="width:16px;height:16px;"></i> Se mantiene igual <span class="trend-time">${formatTimeShort(trend.prevTime, trend.prevPrecision)}</span></div>`;
+  }
+  const sign = trend.diff > 0 ? '+' : '';
+  const arrow = trend.direction === 'up' ? 'trend-up' : 'trend-down';
+  const icon = trend.direction === 'up' ? 'arrow-up' : 'arrow-down';
+  // For weight, up is bad; for others depends
+  let cls = arrow;
+  if (varId === 'weight') cls = trend.direction === 'up' ? 'trend-up' : 'trend-down';
+  return `<div class="stat-trend ${cls}"><i data-lucide="${icon}" style="width:16px;height:16px;"></i> ${trend.direction === 'up' ? 'Subió' : 'Bajó'} (${sign}${trend.diff}) <span class="trend-time">${formatTimeShort(trend.prevTime, trend.prevPrecision)}</span></div>`;
+}
+
+function renderSummary(activeVars) {
+  const summary = $('#summary-area');
+  const latest = state.records.length ? [...state.records].sort((a,b)=>new Date(b.datetime)-new Date(a.datetime))[0] : null;
+  if (!latest) { summary.innerHTML = ''; return; }
+
+  const sys = latest.values['systolic'];
+  const dia = latest.values['diastolic'];
+  const pulse = latest.values['pulse'];
+
+  if (!sys && !dia && !pulse) { summary.innerHTML = ''; return; }
+
+  let msg = '';
+  let metrics = '';
+
+  if (sys && dia) {
+    const bp = classifyBP(sys, dia);
+    const pam = calcPAM(sys, dia);
+    const pp = calcPP(sys, dia);
+    metrics += `<div class="summary-metric"><div class="v">${sys}/${dia}</div><div class="l">Presión (mmHg)</div></div>`;
+    if (pam) metrics += `<div class="summary-metric"><div class="v">${pam}</div><div class="l">PAM</div></div>`;
+    if (pp) metrics += `<div class="summary-metric"><div class="v">${pp}</div><div class="l">P. de pulso</div></div>`;
+
+    if (bp && (bp.level === 'optimal' || bp.level === 'normal')) {
+      if (pulse) {
+        const pl = classifyPulse(pulse);
+        if (pl && pl.level === 'normal') {
+          msg = 'Presión en rango óptimo y pulso tranquilo. Tu corazón marcha bien hoy.';
+        } else if (pl && pl.level === 'elevated') {
+          msg = 'Tu presión está bien, pero el pulso está algo acelerado. Descansa unos minutos y respira profundo.';
+        } else {
+          msg = 'Presión en rango saludable. Sigue cuidándote.';
+        }
+      } else {
+        msg = 'Presión en rango saludable. Sigue cuidándote.';
+      }
+    } else if (bp && bp.level === 'elevated') {
+      msg = 'Presión ligeramente elevada respecto a ayer; descansa 5 minutos y vuelve a medir.';
+    } else if (bp && bp.level === 'attention') {
+      msg = 'Presión alta. Si te sientes mareado o con dolor de cabeza, contacta a tu médico pronto.';
+    } else if (bp && bp.level === 'low') {
+      msg = 'Presión baja hoy. Levántate despacio y mantente hidratado.';
+    }
+  }
+
+  if (pulse && !sys) {
+    const pl = classifyPulse(pulse);
+    metrics += `<div class="summary-metric"><div class="v">${pulse}</div><div class="l">Pulso (lpm)</div></div>`;
+    if (pl && pl.level === 'normal') msg = 'Pulso en rango normal. Todo tranquilo.';
+    else if (pl) msg = 'Revisa tu pulso; si persiste fuera de rango, consulta a tu médico.';
+  }
+
+  if (!msg) { summary.innerHTML = ''; return; }
+
+  summary.innerHTML = `
+    <div class="summary-card">
+      <h3><i data-lucide="heart-pulse"></i> Resumen de estado general</h3>
+      <p>${escapeHtml(msg)}</p>
+      ${metrics ? `<div class="summary-metrics">${metrics}</div>` : ''}
+    </div>`;
+}
+
+/* ---------- RENDER PROFILE FORM ---------- */
+function renderProfileForm() {
+  $('#profile-name').value = state.profile.name || '';
+  $('#profile-birthday').value = state.profile.birthday || '';
+  $('#profile-height').value = state.profile.height || '';
+  $('#profile-name-display').textContent = state.profile.name || 'Tu nombre';
+
+  // Avatar
+  const initials = (state.profile.name || 'S').trim().charAt(0).toUpperCase() || 'S';
+  $('#profile-avatar-initials').textContent = initials;
+
+  // Conditions
+  const wrap = $('#profile-conditions');
+  wrap.innerHTML = CONDITIONS.map(c => {
+    const checked = state.profile.conditions.includes(c.id) ? 'checked' : '';
+    return `<div class="toggle-row"><label><i data-lucide="${c.icon}"></i> ${c.label}</label><label class="switch"><input type="checkbox" id="cond-${c.id}" ${checked}><span class="slider"></span></label></div>`;
+  }).join('');
+
+  renderOrderList();
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderOrderList() {
+  const list = $('#order-list');
+  list.innerHTML = state.variables.map((v, i) => `
+    <div class="order-item" data-id="${v.id}" draggable="true">
+      <span class="drag-handle"><i data-lucide="grip-vertical"></i></span>
+      <span class="name">${escapeHtml(v.name)} <small style="color:var(--text-muted)">(${escapeHtml(v.unit)})</small></span>
+      <div class="order-btns">
+        <button class="order-btn" onclick="moveVar('${v.id}',-1)" ${i === 0 ? 'disabled' : ''}><i data-lucide="chevron-up"></i></button>
+        <button class="order-btn" onclick="moveVar('${v.id}',1)" ${i === state.variables.length - 1 ? 'disabled' : ''}><i data-lucide="chevron-down"></i></button>
+      </div>
+    </div>`).join('');
+  if (window.lucide) lucide.createIcons();
+  enableDragOrder();
+}
+
+function moveVar(id, dir) {
+  const idx = state.variables.findIndex(v => v.id === id);
+  if (idx < 0) return;
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= state.variables.length) return;
+  [state.variables[idx], state.variables[newIdx]] = [state.variables[newIdx], state.variables[idx]];
+  renderOrderList();
+  saveState();
+}
+
+function enableDragOrder() {
+  const list = $('#order-list');
+  let dragId = null;
+  list.querySelectorAll('.order-item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragId = item.dataset.id;
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+      dragId = null;
+    });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      const dragging = list.querySelector('.dragging');
+      if (!dragging || dragging === item) return;
+      const rect = item.getBoundingClientRect();
+      const after = e.clientY > rect.top + rect.height / 2;
+      if (after) item.parentNode.insertBefore(dragging, item.nextSibling);
+      else item.parentNode.insertBefore(dragging, item);
+    });
+    item.addEventListener('drop', () => {
+      // Rebuild order from DOM
+      const newOrder = [];
+      list.querySelectorAll('.order-item').forEach(el => {
+        const id = el.dataset.id;
+        const v = state.variables.find(x => x.id === id);
+        if (v) newOrder.push(v);
+      });
+      state.variables = newOrder;
+      saveState();
+    });
+  });
+}
+
+/* ---------- RENDER ADD VARIABLE MODAL ---------- */
+function renderAddVarModal() {
+  const list = $('#predefined-list');
+  list.innerHTML = state.variables.filter(v => v.predefined).map(v => `
+    <div class="var-item ${v.active ? 'active' : ''}">
+      <div class="var-icon"><i data-lucide="${v.icon}"></i></div>
+      <div class="var-info">
+        <div class="name">${escapeHtml(v.name)} <span class="unit">(${escapeHtml(v.unit)})</span></div>
+        <div class="desc">${escapeHtml(v.desc)}</div>
+      </div>
+      <label class="switch"><input type="checkbox" ${v.active ? 'checked' : ''} onchange="toggleVar('${v.id}')"><span class="slider"></span></label>
+    </div>`).join('');
+
+  // Custom variables list
+  const customs = state.variables.filter(v => !v.predefined);
+  if (customs.length) {
+    list.innerHTML += customs.map(v => `
+      <div class="var-item active">
+        <div class="var-icon"><i data-lucide="${v.icon || 'tag'}"></i></div>
+        <div class="var-info">
+          <div class="name">${escapeHtml(v.name)} <span class="unit">(${escapeHtml(v.unit)})</span></div>
+          <div class="desc">Variable personalizada</div>
+        </div>
+        <button class="icon-btn" onclick="deleteVar('${v.id}')" title="Eliminar"><i data-lucide="trash-2"></i></button>
+      </div>`).join('');
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleVar(id) {
+  const v = state.variables.find(x => x.id === id);
+  if (v) {
+    v.active = !v.active;
+    saveState();
+    renderAddVarModal();
+  }
+}
+
+function deleteVar(id) {
+  if (!confirm('¿Eliminar esta variable personalizada? Se borrarán sus registros.')) return;
+  state.variables = state.variables.filter(v => v.id !== id);
+  state.records.forEach(r => { delete r.values[id]; });
+  saveState();
+  renderAddVarModal();
+  renderDashboard();
+  renderHistory();
+  renderChart();
+}
+
+/* ---------- REGISTER MODAL ---------- */
+function openRegisterModal() {
+  regPrecision = 'H:M:S';
+  $$('#precision-tabs .precision-tab').forEach(t => t.classList.toggle('active', t.dataset.precision === 'H:M:S'));
+
+  const now = new Date();
+  $('#reg-date').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  renderTimeInputs(regPrecision);
+
+  // Render fields for active variables in order
+  const fields = $('#reg-fields');
+  const activeVars = state.variables.filter(v => v.active);
+  fields.innerHTML = activeVars.map(v => {
+    let extra = '';
+    if (v.type === 'glucose') {
+      extra = `<div class="form-hint" style="margin-top:6px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;"><input type="radio" name="glucose-type" value="fasting" checked> En ayunas</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;"><input type="radio" name="glucose-type" value="postprandial"> 2 h después de comer</label>
+      </div>`;
+    }
+    return `<div class="form-group">
+      <label class="form-label">${escapeHtml(v.name)} <span style="color:var(--text-muted);font-weight:400;">(${escapeHtml(v.unit)})</span></label>
+      <input type="number" step="any" class="form-input" data-var="${v.id}" placeholder="${escapeHtml(v.unit)}">
+      ${extra}
+    </div>`;
+  }).join('') + `<div class="form-group"><label class="form-label">Notas (opcional)</label><textarea class="form-input" id="reg-notes" rows="2" placeholder="Ej: Después de desayunar"></textarea></div>`;
+
+  openModal('modal-register');
+}
+
+function renderTimeInputs(precision) {
+  const now = new Date();
+  let h = now.getHours();
+  const m = now.getMinutes();
+  const s = now.getSeconds();
+  let h12 = h % 12; if (h12 === 0) h12 = 12;
+  const ampm = h < 12 ? 'AM' : 'PM';
+
+  const wrap = $('#reg-time-inputs');
+  if (precision === 'H:M:S') {
+    wrap.innerHTML = `
+      <div class="form-row-3">
+        <input type="number" class="form-input" id="reg-h" min="1" max="12" value="${h12}" placeholder="Hora">
+        <input type="number" class="form-input" id="reg-m" min="0" max="59" value="${pad(m)}" placeholder="Min">
+        <input type="number" class="form-input" id="reg-s" min="0" max="59" value="${pad(s)}" placeholder="Seg">
+      </div>
+      <select class="form-select" id="reg-ampm" style="margin-top:8px;">
+        <option value="AM" ${ampm === 'AM' ? 'selected' : ''}>a. m.</option>
+        <option value="PM" ${ampm === 'PM' ? 'selected' : ''}>p. m.</option>
+      </select>`;
+  } else if (precision === 'H:M') {
+    wrap.innerHTML = `
+      <div class="form-row">
+        <input type="number" class="form-input" id="reg-h" min="1" max="12" value="${h12}" placeholder="Hora">
+        <input type="number" class="form-input" id="reg-m" min="0" max="59" value="${pad(m)}" placeholder="Min">
+      </div>
+      <select class="form-select" id="reg-ampm" style="margin-top:8px;">
+        <option value="AM" ${ampm === 'AM' ? 'selected' : ''}>a. m.</option>
+        <option value="PM" ${ampm === 'PM' ? 'selected' : ''}>p. m.</option>
+      </select>`;
+  } else {
+    wrap.innerHTML = `
+      <div class="form-row">
+        <input type="number" class="form-input" id="reg-h" min="1" max="12" value="${h12}" placeholder="Hora">
+        <select class="form-select" id="reg-ampm">
+          <option value="AM" ${ampm === 'AM' ? 'selected' : ''}>a. m.</option>
+          <option value="PM" ${ampm === 'PM' ? 'selected' : ''}>p. m.</option>
+        </select>
+      </div>`;
+  }
+}
+
+function saveRecord() {
+  const dateStr = $('#reg-date').value;
+  if (!dateStr) { showToast('Selecciona una fecha'); return; }
+
+  const h = parseInt($('#reg-h').value, 10);
+  const m = regPrecision !== 'H' ? parseInt($('#reg-m').value, 10) : 0;
+  const s = regPrecision === 'H:M:S' ? parseInt($('#reg-s').value, 10) : 0;
+  const ampm = $('#reg-ampm').value;
+
+  if (!h || h < 1 || h > 12) { showToast('Hora inválida (1-12)'); return; }
+  if (regPrecision !== 'H' && (isNaN(m) || m < 0 || m > 59)) { showToast('Minuto inválido'); return; }
+  if (regPrecision === 'H:M:S' && (isNaN(s) || s < 0 || s > 59)) { showToast('Segundo inválido'); return; }
+
+  let h24 = h % 12;
+  if (ampm === 'PM') h24 += 12;
+
+  const dt = new Date(`${dateStr}T${pad(h24)}:${pad(m)}:${pad(s)}`);
+
+  // Collect values
+  const values = {};
+  let hasAny = false;
+  $$('[data-var]').forEach(input => {
+    const varId = input.dataset.var;
+    const val = input.value.trim();
+    if (val !== '') {
+      values[varId] = val;
+      hasAny = true;
+    }
+  });
+
+  const notes = $('#reg-notes') ? $('#reg-notes').value.trim() : '';
+  if (!hasAny && !notes) { showToast('Ingresa al menos un valor'); return; }
+
+  // Glucose fasting flag
+  let glucoseFasting = null;
+  const gt = document.querySelector('input[name="glucose-type"]:checked');
+  if (gt) glucoseFasting = gt.value === 'fasting';
+
+  const record = {
+    id: uid(),
+    datetime: dt.toISOString(),
+    precision: regPrecision,
+    values,
+    notes,
+    _glucoseFasting: glucoseFasting
+  };
+
+  state.records.push(record);
+  // If height was entered, update profile
+  if (values['height']) {
+    state.profile.height = values['height'];
+  }
+  saveState();
+  closeModal('modal-register');
+  showToast('Registro guardado');
+  renderAll();
+}
+
+/* ---------- HISTORY ---------- */
+function renderHistory() {
+  const wrap = $('#history-table-wrap');
+  if (state.records.length === 0) {
+    wrap.innerHTML = '<div class="history-empty">No hay registros todavía.</div>';
+    return;
+  }
+
+  const activeVars = state.variables.filter(v => v.active);
+  const records = [...state.records].sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+
+  let cols = ['Fecha', 'Hora'];
+  activeVars.forEach(v => cols.push(v.name));
+  cols.push('Notas');
+
+  let rows = records.map(r => {
+    const dt = new Date(r.datetime);
+    let row = [formatDate(dt), formatTime(dt, r.precision || 'H:M')];
+    activeVars.forEach(v => {
+      let val = r.values[v.id] || '—';
+      if (v.type === 'glucose' && r.values[v.id]) {
+        val += r._glucoseFasting ? ' (A)' : ' (P)';
+      }
+      row.push(val);
+    });
+    row.push(r.notes || '');
+    return row;
+  });
+
+  let html = `<table class="history-table"><thead><tr>`;
+  cols.forEach(c => html += `<th>${escapeHtml(c)}</th>`);
+  html += `</tr></thead><tbody>`;
+  rows.forEach(r => {
+    html += '<tr>';
+    r.forEach(c => html += `<td>${escapeHtml(c)}</td>`);
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+/* ---------- CHART ---------- */
+function renderChart() {
+  const canvas = $('#evolution-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+  const activeVars = state.variables.filter(v => v.active && v.type !== 'height');
+  if (!activeVars.length) {
+    $('#chart-var-select').innerHTML = '<span style="color:var(--text-muted);font-size:13px;">Activa variables para ver gráficos.</span>';
+    return;
+  }
+
+  // Variable chips
+  if (!state.chartVar || !activeVars.find(v => v.id === state.chartVar)) {
+    state.chartVar = activeVars[0].id;
+  }
+  const chipsWrap = $('#chart-var-select');
+  chipsWrap.innerHTML = activeVars.map(v => `<button class="chart-var-chip ${v.id === state.chartVar ? 'active' : ''}" data-var="${v.id}">${escapeHtml(v.name)}</button>`).join('');
+  chipsWrap.querySelectorAll('.chart-var-chip').forEach(c => {
+    c.addEventListener('click', () => { state.chartVar = c.dataset.var; renderChart(); });
+  });
+
+  const variable = activeVars.find(v => v.id === state.chartVar);
+  if (!variable) return;
+
+  // Filter by range
+  const now = new Date();
+  let from = new Date(0);
+  if (state.chartRange === 'today') {
+    from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  } else if (state.chartRange === '7d') {
+    from = new Date(now.getTime() - 7 * 86400000);
+  } else if (state.chartRange === '30d') {
+    from = new Date(now.getTime() - 30 * 86400000);
+  } else if (state.chartRange === '1y') {
+    from = new Date(now.getTime() - 365 * 86400000);
+  }
+
+  const records = state.records
+    .filter(r => r.values[variable.id] !== undefined && r.values[variable.id] !== '' && !isNaN(r.values[variable.id]))
+    .filter(r => new Date(r.datetime) >= from)
+    .sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+
+  if (!records.length) {
+    chartsPlaceholder(ctx, canvas, 'Sin datos para esta variable en el período seleccionado.');
+    return;
+  }
+
+  const labels = records.map(r => {
+    const d = new Date(r.datetime);
+    if (state.chartRange === 'today' || state.chartRange === '7d') {
+      return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' }) + ' ' + formatTimeShort(d, r.precision || 'H:M');
+    }
+    return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+  });
+  const data = records.map(r => Number(r.values[variable.id]));
+
+  // For BP, show both systolic and diastolic
+  let datasets = [];
+  if (variable.type === 'bp_systolic') {
+    const diaRecords = state.records
+      .filter(r => r.values['diastolic'] !== undefined && !isNaN(r.values['diastolic']))
+      .filter(r => new Date(r.datetime) >= from)
+      .sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+    datasets.push({
+      label: 'Sistólica (mmHg)',
+      data: data,
+      borderColor: PALETTE.accent,
+      backgroundColor: 'rgba(225,29,72,.1)',
+      tension: .3, fill: true, pointRadius: 4, borderWidth: 2
+    });
+    if (diaRecords.length) {
+      datasets.push({
+        label: 'Diastólica (mmHg)',
+        data: diaRecords.map(r => Number(r.values['diastolic'])),
+        borderColor: PALETTE.primary,
+        backgroundColor: 'rgba(3,105,161,.1)',
+        tension: .3, fill: true, pointRadius: 4, borderWidth: 2
+      });
+    }
+  } else {
+    datasets.push({
+      label: `${variable.name} (${variable.unit})`,
+      data: data,
+      borderColor: PALETTE.primary,
+      backgroundColor: 'rgba(3,105,161,.1)',
+      tension: .3, fill: true, pointRadius: 4, borderWidth: 2
+    });
+  }
+
+  const isDark = state.theme === 'dark';
+  const gridColor = isDark ? 'rgba(255,255,255,.08)' : 'rgba(15,23,42,.06)';
+  const textColor = isDark ? '#94A3B8' : '#64748B';
+
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: true, labels: { color: textColor, font: { family: 'Inter', size: 12 } } },
+        tooltip: {
+          backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+          titleColor: isDark ? '#F8FAFC' : '#0F172A',
+          bodyColor: isDark ? '#CBD5E1' : '#475569',
+          borderColor: isDark ? '#334155' : '#E2E8F0',
+          borderWidth: 1
+        }
+      },
+      scales: {
+        x: { ticks: { color: textColor, font: { family: 'Inter', size: 11 } }, grid: { color: gridColor } },
+        y: { ticks: { color: textColor, font: { family: 'Inter', size: 11 } }, grid: { color: gridColor }, beginAtZero: false }
+      }
+    }
+  });
+}
+
+function chartsPlaceholder(ctx, canvas, msg) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = state.theme === 'dark' ? '#94A3B8' : '#64748B';
+  ctx.font = '14px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(msg, canvas.width / 2, canvas.height / 2);
+}
+
+/* ---------- PDF ---------- */
+function generatePDF(period, shareMode) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p', 'mm', 'a4');
+  const pageW = 210;
+  let y = 0;
+
+  // Determine date range
+  const now = new Date();
+  let from, to = now;
+  if (period === 'today') {
+    from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  } else if (period === '7d') {
+    from = new Date(now.getTime() - 7 * 86400000);
+  } else if (period === '30d') {
+    from = new Date(now.getTime() - 30 * 86400000);
+  } else if (period === '1y') {
+    from = new Date(now.getTime() - 365 * 86400000);
+  } else {
+    const f = $('#pdf-from').value;
+    const t = $('#pdf-to').value;
+    if (!f || !t) { showToast('Selecciona el rango de fechas'); return null; }
+    from = new Date(f + 'T00:00:00');
+    to = new Date(t + 'T23:59:59');
+  }
+
+  const records = state.records
+    .filter(r => { const d = new Date(r.datetime); return d >= from && d <= to; })
+    .sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+
+  if (!records.length) { showToast('No hay registros en este período'); return null; }
+
+  // Header
+  doc.setFillColor(3, 105, 161);
+  doc.rect(0, 0, pageW, 28, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.text('somik', 14, 15);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text('KOSTHER Health — Tablero diario de salud', 14, 22);
+  doc.setFontSize(8);
+  doc.text('Reporte clínico', pageW - 14, 15, { align: 'right' });
+
+  y = 36;
+  doc.setTextColor(15, 23, 42);
+  doc.setFontSize(11);
+  doc.setFont('helvetica', 'bold');
+  doc.text('Datos del paciente', 14, y);
+  y += 6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  const name = state.profile.name || 'No especificado';
+  const age = calcAge(state.profile.birthday);
+  const ageStr = age !== null ? `${age} años` : 'No especificada';
+  const conds = state.profile.conditions.length
+    ? state.profile.conditions.map(c => CONDITIONS.find(x => x.id === c)?.label).filter(Boolean).join(', ')
+    : 'Ninguna';
+  doc.text(`Nombre: ${name}`, 14, y);
+  doc.text(`Edad: ${ageStr}`, 14, y + 5);
+  doc.text(`Condiciones: ${conds}`, 14, y + 10);
+  if (state.profile.height) doc.text(`Altura: ${state.profile.height} cm`, 14, y + 15);
+  y += 22;
+
+  doc.setFontSize(9);
+  doc.text(`Período: ${formatDate(from)} — ${formatDate(to)}`, 14, y);
+  doc.text(`Generado: ${new Date().toLocaleString('es-ES')}`, pageW - 14, y, { align: 'right' });
+  y += 6;
+
+  // Summary
+  const activeVars = state.variables.filter(v => v.active);
+  const sysVals = records.map(r => Number(r.values['systolic'])).filter(v => !isNaN(v));
+  const diaVals = records.map(r => Number(r.values['diastolic'])).filter(v => !isNaN(v));
+  const pulseVals = records.map(r => Number(r.values['pulse'])).filter(v => !isNaN(v));
+  const weightVals = records.map(r => Number(r.values['weight'])).filter(v => !isNaN(v));
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Resumen del período', 14, y);
+  y += 4;
+
+  const summaryData = [];
+  if (sysVals.length) summaryData.push(['Sistólica (mmHg)', minAvgMax(sysVals)]);
+  if (diaVals.length) summaryData.push(['Diastólica (mmHg)', minAvgMax(diaVals)]);
+  if (pulseVals.length) summaryData.push(['Pulso (lpm)', minAvgMax(pulseVals)]);
+  if (weightVals.length) {
+    summaryData.push(['Peso (kg)', minAvgMax(weightVals)]);
+    if (state.profile.height) {
+      const latestW = weightVals[weightVals.length - 1];
+      const imc = calcIMC(latestW, Number(state.profile.height));
+      const cls = classifyWeight(latestW, Number(state.profile.height));
+      summaryData.push(['IMC actual', `${imc.toFixed(1)} kg/m² — ${cls ? cls.label : ''}`]);
+    }
+  }
+  // Trends
+  if (sysVals.length >= 2) {
+    const diff = sysVals[sysVals.length - 1] - sysVals[0];
+    summaryData.push(['Tendencia sistólica', diff > 0 ? `Subió +${diff}` : (diff < 0 ? `Bajó ${diff}` : 'Sin cambios')]);
+  }
+
+  doc.autoTable({
+    startY: y,
+    head: [['Variable', 'Mín / Prom / Máx']],
+    body: summaryData,
+    theme: 'grid',
+    headStyles: { fillColor: [3, 105, 161], textColor: 255, fontSize: 9 },
+    bodyStyles: { fontSize: 9, textColor: [15, 23, 42] },
+    margin: { left: 14, right: 14 }
+  });
+  y = doc.lastAutoTable.finalY + 8;
+
+  // Detailed table
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.text('Registros detallados', 14, y);
+  y += 4;
+
+  const head = [['Fecha', 'Hora']];
+  activeVars.forEach(v => head[0].push(v.name));
+  head[0].push('Notas');
+
+  const body = records.map(r => {
+    const d = new Date(r.datetime);
+    const row = [formatDate(d), formatTime(d, r.precision || 'H:M')];
+    activeVars.forEach(v => {
+      let val = r.values[v.id] || '—';
+      if (v.type === 'glucose' && r.values[v.id]) {
+        val += r._glucoseFasting ? ' (A)' : ' (P)';
+      }
+      row.push(val);
+    });
+    row.push(r.notes || '');
+    return row;
+  });
+
+  doc.autoTable({
+    startY: y,
+    head: head,
+    body: body,
+    theme: 'striped',
+    headStyles: { fillColor: [3, 105, 161], textColor: 255, fontSize: 8 },
+    bodyStyles: { fontSize: 8, textColor: [15, 23, 42] },
+    alternateRowStyles: { fillColor: [248, 250, 252] },
+    margin: { left: 14, right: 14 }
+  });
+
+  // Footer
+  const pageCount = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(7);
+    doc.setTextColor(100, 116, 139);
+    doc.text('somik — KOSTHER Health · Este documento es informativo y no sustituye una consulta médica.',
+      14, 290);
+    doc.text(`Página ${i} de ${pageCount}`, pageW - 14, 290, { align: 'right' });
+  }
+
+  return doc;
+}
+
+function minAvgMax(arr) {
+  const min = Math.min(...arr);
+  const max = Math.max(...arr);
+  const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+  return `${min} / ${avg} / ${max}`;
+}
+
+function downloadPDF() {
+  const period = document.querySelector('input[name="pdf-period"]:checked').value;
+  if (period === 'custom' && (!$('#pdf-from').value || !$('#pdf-to').value)) {
+    showToast('Selecciona fechas'); return;
+  }
+  const doc = generatePDF(period, false);
+  if (!doc) return;
+  const dateStr = new Date().toISOString().slice(0, 10);
+  doc.save(`somik-registro-${dateStr}.pdf`);
+  showToast('PDF descargado');
+}
+
+async function sharePDF() {
+  const period = document.querySelector('input[name="pdf-period"]:checked').value;
+  if (period === 'custom' && (!$('#pdf-from').value || !$('#pdf-to').value)) {
+    showToast('Selecciona fechas'); return;
+  }
+  const doc = generatePDF(period, true);
+  if (!doc) return;
+
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const blob = doc.output('blob');
+  const file = new File([blob], `somik-registro-${dateStr}.pdf`, { type: 'application/pdf' });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: 'Registro de salud somik',
+        text: 'Te comparto mi registro de salud desde somik.'
+      });
+      showToast('Compartido');
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        // Fallback: download + WhatsApp
+        doc.save(`somik-registro-${dateStr}.pdf`);
+        window.open('https://wa.me/?text=' + encodeURIComponent('Te comparto mi registro de salud somik.'), '_blank');
+      }
+    }
+  } else {
+    // Desktop fallback
+    doc.save(`somik-registro-${dateStr}.pdf`);
+    const text = 'Te comparto mi registro de salud somik. (Descarga el PDF adjunto)';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'somik', text }); } catch (e) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('PDF descargado · Resumen copiado para compartir');
+      } catch (e) {
+        showToast('PDF descargado');
+      }
+    }
+  }
+}
+
+/* ---------- EXPORT / IMPORT ---------- */
+function exportData() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `somik-respaldo-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Respaldo exportado');
+}
+
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.records || !data.variables) throw new Error('Formato inválido');
+      state = { ...state, ...data };
+      await saveState();
+      renderAll();
+      showToast('Datos importados');
+    } catch (err) {
+      showToast('Error: archivo inválido');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- THEME ---------- */
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  const themeBtn = $('#btn-theme');
+  const themeIcon = $('#theme-icon');
+  if (themeIcon) {
+    const iconName = theme === 'dark' ? 'sun' : 'moon';
+    themeIcon.setAttribute('data-lucide', iconName);
+    themeIcon.innerHTML = '';
+    if (window.lucide) lucide.createIcons();
+  }
+  // Swap logo
+  const logo = $('#logo-img');
+  if (logo) {
+    logo.src = theme === 'dark' ? 'brand/logo-claro.png' : 'brand/logo-oscuro.png';
+  }
+  // Update meta theme-color
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F172A' : '#0369A1');
+  saveState();
+  if (chartInstance) renderChart();
+}
+
+/* ---------- PWA ---------- */
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#0369A1');
+  grad.addColorStop(1, '#075985');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  // Letter "s"
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `bold ${size * 0.55}px Plus Jakarta Sans, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('s', size / 2, size / 2 + size * 0.03);
+  return canvas.toDataURL('image/png');
+}
+
+function setupPWA() {
+  // Dynamic manifest
+  const icon192 = generateIcon(192);
+  const icon512 = generateIcon(512);
+  const manifest = {
+    name: 'somik',
+    short_name: 'somik',
+    description: 'Tu tablero diario de salud — KOSTHER Health',
+    start_url: '.',
+    display: 'standalone',
+    background_color: '#F8FAFC',
+    theme_color: '#0369A1',
+    orientation: 'portrait',
+    icons: [
+      { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  const manifestURL = URL.createObjectURL(manifestBlob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+
+  // Service Worker via Blob (best effort for single-file)
+  const swCode = `
+    const CACHE = 'somik-v1';
+    self.addEventListener('install', e => { self.skipWaiting(); });
+    self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+    self.addEventListener('fetch', e => {
+      if (e.request.method !== 'GET') return;
+      e.respondWith(
+        caches.match(e.request).then(cached => {
+          if (cached) return cached;
+          return fetch(e.request).then(res => {
+            try {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy));
+            } catch (err) {}
+            return res;
+          }).catch(() => cached || new Response('Offline'));
+        })
+      );
+    });
+  `;
+  if ('serviceWorker' in navigator) {
+    try {
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swURL = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swURL).catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+
+  // Capture install prompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    $('#btn-install-top').style.display = '';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    showToast('somik instalada');
+  });
+}
+
+function openInstallModal() {
+  const body = $('#install-body');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+  if (isStandalone) {
+    body.innerHTML = `
+      <div class="text-center" style="padding:20px;">
+        <i data-lucide="check-circle" style="width:48px;height:48px;color:var(--green);margin:0 auto 12px;"></i>
+        <h3 style="font-family:'Plus Jakarta Sans';font-size:18px;margin-bottom:8px;">somik ya está instalada</h3>
+        <p style="color:var(--text-muted);">Estás usando la app como aplicación instalada.</p>
+      </div>`;
+    $('#btn-do-install').classList.add('hidden');
+  } else if (isIOS) {
+    body.innerHTML = `
+      <p style="margin-bottom:16px;color:var(--text-soft);">En tu iPhone o iPad, sigue estos pasos para instalar somik como app:</p>
+      <ol class="ios-steps">
+        <li>Toca el botón <strong>Compartir</strong> en la barra inferior de Safari.</li>
+        <li>Desplázate y selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
+        <li>Confirma el nombre <strong>somik</strong> y toca <strong>Añadir</strong>.</li>
+        <li>¡Listo! Encontrará somik en tu pantalla de inicio con ícono propio.</li>
+      </ol>`;
+    $('#btn-do-install').classList.add('hidden');
+  } else if (deferredPrompt) {
+    body.innerHTML = `
+      <div class="text-center" style="padding:12px;">
+        <i data-lucide="download-cloud" style="width:48px;height:48px;color:var(--primary);margin:0 auto 12px;"></i>
+        <h3 style="font-family:'Plus Jakarta Sans';font-size:18px;margin-bottom:8px;">Instalar somik</h3>
+        <p style="color:var(--text-muted);">Instala somik como aplicación para acceder más rápido y usarla sin conexión.</p>
+      </div>`;
+    $('#btn-do-install').classList.remove('hidden');
+  } else {
+    body.innerHTML = `
+      <p style="margin-bottom:16px;color:var(--text-soft);">Para instalar somik como aplicación:</p>
+      <ol class="ios-steps">
+        <li>En Chrome/Edge: ve al menú del navegador (tres puntos).</li>
+        <li>Selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
+        <li>Confirma la instalación. somik aparecerá como ícono propio.</li>
+      </ol>
+      <p style="color:var(--text-muted);font-size:13px;margin-top:12px;">Si no ves la opción, asegúrate de usar Chrome o Edge en Android/Windows.</p>`;
+    $('#btn-do-install').classList.add('hidden');
+  }
+  if (window.lucide) lucide.createIcons();
+  openModal('modal-install');
+}
+
+async function doInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  try {
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') showToast('Instalando somik...');
+    deferredPrompt = null;
+    closeModal('modal-install');
+  } catch (e) {}
+}
+
+/* ---------- SHARE APP ---------- */
+async function shareApp() {
+  const shareData = {
+    title: 'somik — Tu tablero diario de salud',
+    text: 'Te recomiendo somik, una app sencilla para llevar tu registro de salud diario. Parte de KOSTHER Health.',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(shareData.text + ' ' + shareData.url);
+    showToast('Enlace copiado para compartir');
+  } catch (e) {
+    showToast('No se pudo compartir');
+  }
+}
+
+/* ---------- RENDER ALL ---------- */
+function renderAll() {
+  renderGreeting();
+  renderDashboard();
+  renderHistory();
+  renderChart();
+}
+
+/* ---------- EVENT BINDINGS ---------- */
+function bindEvents() {
+  // Modal close
+  document.addEventListener('click', e => {
+    if (e.target.hasAttribute('data-close')) {
+      closeModal(e.target.getAttribute('data-close'));
+    }
+    if (e.target.classList.contains('modal-overlay')) {
+      e.target.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Header buttons
+  $('#btn-theme').addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  });
+  $('#btn-profile').addEventListener('click', () => {
+    renderProfileForm();
+    openModal('modal-profile');
+  });
+  $('#btn-share-top').addEventListener('click', shareApp);
+  $('#btn-install-top').addEventListener('click', openInstallModal);
+  $('#btn-do-install').addEventListener('click', doInstall);
+
+  // Bottom bar
+  $('#btn-add-var').addEventListener('click', () => {
+    renderAddVarModal();
+    openModal('modal-add-var');
+  });
+  $('#btn-register').addEventListener('click', openRegisterModal);
+
+  // Save profile
+  $('#btn-save-profile').addEventListener('click', async () => {
+    const name = $('#profile-name').value.trim();
+    state.profile.name = name;
+    state.profile.birthday = $('#profile-birthday').value;
+    state.profile.height = $('#profile-height').value;
+    const conds = [];
+    CONDITIONS.forEach(c => {
+      const cb = $('#cond-' + c.id);
+      if (cb && cb.checked) conds.push(c.id);
+    });
+    state.profile.conditions = conds;
+    await saveState();
+    closeModal('modal-profile');
+    showToast('Perfil guardado');
+    renderAll();
+  });
+
+  // Profile name live update
+  $('#profile-name').addEventListener('input', e => {
+    $('#profile-name-display').textContent = e.target.value || 'Tu nombre';
+  });
+
+  // Add variable tabs
+  $$('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      $$('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const tab = t.dataset.tab;
+      $('#tab-predefined').classList.toggle('hidden', tab !== 'predefined');
+      $('#tab-custom').classList.toggle('hidden', tab !== 'custom');
+    });
+  });
+
+  // Add custom variable
+  $('#btn-add-custom').addEventListener('click', async () => {
+    const name = $('#custom-name').value.trim();
+    const unit = $('#custom-unit').value.trim();
+    const icon = $('#custom-icon').value;
+    if (!name) { showToast('Escribe un nombre'); return; }
+    if (!unit) { showToast('Escribe una unidad'); return; }
+    const newVar = {
+      id: 'custom_' + uid(),
+      name, unit, icon,
+      type: 'custom',
+      active: true,
+      predefined: false,
+      desc: 'Variable personalizada'
+    };
+    state.variables.push(newVar);
+    await saveState();
+    $('#custom-name').value = '';
+    $('#custom-unit').value = '';
+    renderAddVarModal();
+    showToast('Variable creada');
+  });
+
+  // Precision tabs
+  $$('#precision-tabs .precision-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      $$('#precision-tabs .precision-tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      regPrecision = t.dataset.precision;
+      renderTimeInputs(regPrecision);
+    });
+  });
+
+  // Save record
+  $('#btn-save-record').addEventListener('click', saveRecord);
+
+  // Chart filters
+  $$('#chart-filters .filter-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      $$('#chart-filters .filter-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.chartRange = b.dataset.range;
+      renderChart();
+    });
+  });
+
+  // PDF
+  $('#btn-pdf').addEventListener('click', () => openModal('modal-pdf'));
+  $('#btn-pdf-download').addEventListener('click', downloadPDF);
+  $('#btn-pdf-share').addEventListener('click', sharePDF);
+
+  // PDF custom range toggle
+  document.querySelectorAll('input[name="pdf-period"]').forEach(r => {
+    r.addEventListener('change', () => {
+      $('#pdf-custom-range').classList.toggle('hidden', r.value !== 'custom');
+    });
+  });
+
+  // Export / Import
+  $('#btn-export').addEventListener('click', exportData);
+  $('#btn-import').addEventListener('click', () => $('#import-file').click());
+  $('#import-file').addEventListener('change', e => {
+    if (e.target.files[0]) importData(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Keyboard: ESC to close modals
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      $$('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+  });
+}
+
+/* ---------- FAVICON FALLBACK ---------- */
+function setupFavicon() {
+  const link = $('#favicon-link');
+  const img = new Image();
+  img.onload = () => {};
+  img.onerror = () => {
+    // Try favion.png (typo variant)
+    const img2 = new Image();
+    img2.onload = () => { link.href = 'brand/favion.png'; };
+    img2.onerror = () => {
+      // Generate favicon from canvas
+      const url = generateIcon(64);
+      link.href = url;
+    };
+    img2.src = 'brand/favion.png';
+  };
+  img.src = 'brand/favicon.png';
+}
+
+/* ---------- INIT ---------- */
+async function init() {
+  await loadState();
+  applyTheme(state.theme || 'light');
+  setupFavicon();
+  setupPWA();
+  bindEvents();
+  renderAll();
+  if (window.lucide) lucide.createIcons();
+}
+
+// Expose for inline onclick
+window.openModal = openModal;
+window.openRegisterModal = openRegisterModal;
+window.moveVar = moveVar;
+window.toggleVar = toggleVar;
+window.deleteVar = deleteVar;
+window.renderProfileForm = renderProfileForm;
+
+// Start
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
