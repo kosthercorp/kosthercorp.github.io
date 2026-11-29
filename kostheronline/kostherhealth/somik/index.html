@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0369A1">
 <meta name="description" content="somik — Tu tablero diario de salud. Parte de KOSTHER Health.">
-<title>somik — Tu tablero diario de salud</title>
+<title>somik</title>
 
 <!-- Favicon con fallback -->
 <link rel="icon" type="image/png" href="brand/favicon.png" id="favicon-link">
@@ -90,7 +90,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ============ LAYOUT ============ */
-.app { max-width: 1200px; margin: 0 auto; padding: 0 16px 120px; }
+.app { max-width: 1200px; margin: 0 auto; padding: 0 16px 130px; }
 
 /* ============ HEADER ============ */
 .header {
@@ -530,15 +530,46 @@ img { max-width: 100%; display: block; }
 /* Mobile adjustments */
 @media (max-width: 640px) {
   .greeting-title { font-size: 22px; }
-  .stat-value { font-size: 36px; }
-  .header-inner { padding: 10px 12px; gap: 8px; }
+  .stat-value { font-size: 42px; }
+  .header-inner { padding: 10px 12px; gap: 10px; }
   .logo-fallback { font-size: 22px; }
-  .btn { padding: 10px 14px; font-size: 13px; }
-  .icon-btn { width: 40px; height: 40px; }
-  .app { padding: 0 12px 110px; }
+  .btn { padding: 12px 16px; font-size: 14px; min-height: 48px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .app { padding: 0 12px 130px; }
   .modal-body { padding: 16px; }
   .modal-header { padding: 16px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-card { padding: 18px; }
+  .section-title { font-size: 19px; }
+  .form-input, .form-select { font-size: 16px; padding: 14px; min-height: 48px; }
+  .precision-tab { padding: 12px 8px; font-size: 13px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .filter-btn { padding: 8px 10px; font-size: 12px; }
+  .bottom-bar { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .bottom-bar .btn { min-height: 50px; }
+  .modal-footer { padding: 12px 16px; }
+  .modal-footer .btn { min-height: 48px; flex: 1; }
 }
+
+/* History mobile cards */
+.history-cards { display: flex; flex-direction: column; gap: 12px; }
+.history-card-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.hc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.hc-datetime { flex: 1; }
+.hc-date { font-weight: 700; font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.hc-time { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hc-edit { min-height: 40px; padding: 8px 12px; font-size: 13px; flex-shrink: 0; }
+.hc-values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.hc-val { display: flex; flex-direction: column; gap: 2px; }
+.hc-vlabel { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; font-weight: 600; }
+.hc-vvalue { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.hc-vvalue small { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.hc-notes { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-soft); font-style: italic; }
+.hc-edit-inline { min-height: 36px; padding: 6px 10px; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -554,7 +585,6 @@ img { max-width: 100%; display: block; }
     <div class="header-actions">
       <button class="icon-btn" id="btn-share-top" title="Compartir somik" aria-label="Compartir somik"><i data-lucide="share-2"></i></button>
       <button class="icon-btn" id="btn-install-top" title="Instalar app" aria-label="Instalar app"><i data-lucide="download"></i></button>
-      <button class="icon-btn" id="btn-theme" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro"><i data-lucide="moon" id="theme-icon"></i></button>
       <button class="icon-btn" id="btn-profile" title="Perfil" aria-label="Perfil"><i data-lucide="user"></i></button>
     </div>
   </div>
@@ -646,6 +676,11 @@ img { max-width: 100%; display: block; }
         <label class="form-label">Tu nombre <span class="req">*</span></label>
         <input type="text" class="form-input" id="profile-name" placeholder="Ej: María o Mamá" maxlength="40">
         <div class="form-hint">Lo usaremos para saludarte cada día.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">DNI / Documento de identidad (opcional)</label>
+        <input type="text" inputmode="numeric" class="form-input" id="profile-dni" placeholder="Ej: 12345678" maxlength="12">
+        <div class="form-hint">Aparecerá en el reporte PDF para tu médico.</div>
       </div>
       <div class="form-group">
         <label class="form-label">Fecha de nacimiento (opcional)</label>
@@ -861,17 +896,20 @@ const PREDEFINED = [
 
 /* ---------- ESTADO ---------- */
 let state = {
-  profile: { name: '', birthday: '', height: '', conditions: [] },
+  profile: { name: '', dni: '', birthday: '', height: '', conditions: [] },
   variables: [],
   records: [],
   theme: 'light',
   chartRange: 'today',
-  chartVar: null
+  chartVar: null,
+  timePrecision: 'H:M:S'
 };
 
 let chartInstance = null;
 let deferredPrompt = null;
 let regPrecision = 'H:M:S';
+let editingRecordId = null;
+let themeIntervalId = null;
 
 /* ---------- STORAGE ---------- */
 const store = localforage.createInstance({ name: 'somik', storeName: 'somik_db' });
@@ -881,10 +919,12 @@ async function loadState() {
     const saved = await store.getItem('state');
     if (saved) {
       state = { ...state, ...saved };
-      if (!state.profile) state.profile = { name: '', birthday: '', height: '', conditions: [] };
+      if (!state.profile) state.profile = { name: '', dni: '', birthday: '', height: '', conditions: [] };
       if (!state.profile.conditions) state.profile.conditions = [];
+      if (state.profile.dni === undefined) state.profile.dni = '';
       if (!state.variables) state.variables = [];
       if (!state.records) state.records = [];
+      if (!state.timePrecision) state.timePrecision = 'H:M:S';
     }
   } catch (e) { console.warn('loadState falló, usando localStorage', e); }
 
@@ -892,7 +932,12 @@ async function loadState() {
   if (state.variables.length === 0) {
     try {
       const ls = localStorage.getItem('somik_state');
-      if (ls) { state = { ...state, ...JSON.parse(ls) }; }
+      if (ls) {
+        const parsed = JSON.parse(ls);
+        state = { ...state, ...parsed };
+        if (state.profile && state.profile.dni === undefined) state.profile.dni = '';
+        if (!state.timePrecision) state.timePrecision = 'H:M:S';
+      }
     } catch (e2) {}
   }
 
@@ -1260,6 +1305,11 @@ function renderDashboard() {
       if (imc) {
         const cls = classifyWeight(w, h);
         const trend = getTrend('weight', w);
+        // Peso ideal calculations
+        const hMeters = h / 100;
+        const minHealthy = (18.5 * hMeters * hMeters).toFixed(1);
+        const maxHealthy = (24.9 * hMeters * hMeters).toFixed(1);
+        const idealWeight = (22 * hMeters * hMeters).toFixed(1);
         html += `
           <div class="stat-card">
             <div class="stat-card-head">
@@ -1269,6 +1319,7 @@ function renderDashboard() {
             <div><span class="stat-value">${imc.toFixed(1)}</span><span class="stat-unit">kg/m²</span></div>
             ${trend ? renderTrend(trend, 'weight') : '<div class="stat-trend trend-eq">Primer pesaje</div>'}
             <div class="stat-extra">Peso: ${w} kg · Altura: ${h} cm</div>
+            <div class="stat-extra">Peso ideal: ~${idealWeight} kg (Rango saludable: ${minHealthy} – ${maxHealthy} kg)</div>
           </div>`;
       }
     }
@@ -1424,6 +1475,7 @@ function renderSummary(activeVars) {
 /* ---------- RENDER PROFILE FORM ---------- */
 function renderProfileForm() {
   $('#profile-name').value = state.profile.name || '';
+  $('#profile-dni').value = state.profile.dni || '';
   $('#profile-birthday').value = state.profile.birthday || '';
   $('#profile-height').value = state.profile.height || '';
   $('#profile-name-display').textContent = state.profile.name || 'Tu nombre';
@@ -1556,37 +1608,89 @@ function deleteVar(id) {
 }
 
 /* ---------- REGISTER MODAL ---------- */
-function openRegisterModal() {
-  regPrecision = 'H:M:S';
-  $$('#precision-tabs .precision-tab').forEach(t => t.classList.toggle('active', t.dataset.precision === 'H:M:S'));
+function openRegisterModal(recordToEdit) {
+  const isEditing = !!recordToEdit;
+  editingRecordId = isEditing ? recordToEdit.id : null;
 
-  const now = new Date();
-  $('#reg-date').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-  renderTimeInputs(regPrecision);
+  // Update modal title
+  const titleEl = document.querySelector('#modal-register .modal-title');
+  titleEl.innerHTML = isEditing
+    ? '<i data-lucide="pencil"></i> Editar medida'
+    : '<i data-lucide="clipboard-plus"></i> Registrar medida';
+
+  // Load precision from state (memory) or from record being edited
+  regPrecision = isEditing ? (recordToEdit.precision || state.timePrecision || 'H:M:S') : (state.timePrecision || 'H:M:S');
+  $$('#precision-tabs .precision-tab').forEach(t => t.classList.toggle('active', t.dataset.precision === regPrecision));
+
+  // Set date
+  let baseDate;
+  if (isEditing) {
+    baseDate = new Date(recordToEdit.datetime);
+  } else {
+    baseDate = new Date();
+  }
+  $('#reg-date').value = `${baseDate.getFullYear()}-${pad(baseDate.getMonth()+1)}-${pad(baseDate.getDate())}`;
+
+  // Render time inputs with values
+  renderTimeInputs(regPrecision, isEditing ? baseDate : null);
 
   // Render fields for active variables in order
   const fields = $('#reg-fields');
   const activeVars = state.variables.filter(v => v.active);
   fields.innerHTML = activeVars.map(v => {
     let extra = '';
+    const prefilled = isEditing && recordToEdit.values[v.id] ? recordToEdit.values[v.id] : '';
     if (v.type === 'glucose') {
+      const fastingChecked = isEditing && recordToEdit._glucoseFasting === true ? 'checked' : 'checked';
+      const postChecked = isEditing && recordToEdit._glucoseFasting === false ? 'checked' : '';
       extra = `<div class="form-hint" style="margin-top:6px;">
-        <label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;"><input type="radio" name="glucose-type" value="fasting" checked> En ayunas</label>
-        <label style="display:inline-flex;align-items:center;gap:6px;"><input type="radio" name="glucose-type" value="postprandial"> 2 h después de comer</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;"><input type="radio" name="glucose-type" value="fasting" ${fastingChecked}> En ayunas</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;"><input type="radio" name="glucose-type" value="postprandial" ${postChecked}> 2 h después de comer</label>
       </div>`;
     }
     return `<div class="form-group">
       <label class="form-label">${escapeHtml(v.name)} <span style="color:var(--text-muted);font-weight:400;">(${escapeHtml(v.unit)})</span></label>
-      <input type="number" step="any" class="form-input" data-var="${v.id}" placeholder="${escapeHtml(v.unit)}">
+      <input type="number" step="any" class="form-input" data-var="${v.id}" placeholder="${escapeHtml(v.unit)}" value="${escapeHtml(prefilled)}">
       ${extra}
     </div>`;
-  }).join('') + `<div class="form-group"><label class="form-label">Notas (opcional)</label><textarea class="form-input" id="reg-notes" rows="2" placeholder="Ej: Después de desayunar"></textarea></div>`;
+  }).join('') + `<div class="form-group"><label class="form-label">Notas (opcional)</label><textarea class="form-input" id="reg-notes" rows="2" placeholder="Ej: Después de desayunar">${isEditing ? escapeHtml(recordToEdit.notes || '') : ''}</textarea></div>`;
+
+  // Add delete button when editing
+  const existingDeleteBtn = document.getElementById('btn-delete-record');
+  if (existingDeleteBtn) existingDeleteBtn.remove();
+  if (isEditing) {
+    const footer = document.querySelector('#modal-register .modal-footer');
+    const deleteBtn = document.createElement('button');
+    deleteBtn.id = 'btn-delete-record';
+    deleteBtn.className = 'btn btn-ghost';
+    deleteBtn.style.marginRight = 'auto';
+    deleteBtn.style.color = 'var(--red)';
+    deleteBtn.innerHTML = '<i data-lucide="trash-2"></i> Eliminar registro';
+    deleteBtn.addEventListener('click', () => {
+      if (confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')) {
+        state.records = state.records.filter(r => r.id !== editingRecordId);
+        editingRecordId = null;
+        saveState();
+        closeModal('modal-register');
+        showToast('Registro eliminado');
+        renderAll();
+      }
+    });
+    footer.insertBefore(deleteBtn, footer.firstChild);
+  }
 
   openModal('modal-register');
+  if (window.lucide) lucide.createIcons();
 }
 
-function renderTimeInputs(precision) {
-  const now = new Date();
+function editRecord(recordId) {
+  const record = state.records.find(r => r.id === recordId);
+  if (!record) { showToast('Registro no encontrado'); return; }
+  openRegisterModal(record);
+}
+
+function renderTimeInputs(precision, presetDate) {
+  const now = presetDate || new Date();
   let h = now.getHours();
   const m = now.getMinutes();
   const s = now.getSeconds();
@@ -1666,7 +1770,7 @@ function saveRecord() {
   if (gt) glucoseFasting = gt.value === 'fasting';
 
   const record = {
-    id: uid(),
+    id: editingRecordId || uid(),
     datetime: dt.toISOString(),
     precision: regPrecision,
     values,
@@ -1674,14 +1778,24 @@ function saveRecord() {
     _glucoseFasting: glucoseFasting
   };
 
-  state.records.push(record);
+  if (editingRecordId) {
+    // Update existing record
+    const idx = state.records.findIndex(r => r.id === editingRecordId);
+    if (idx >= 0) state.records[idx] = record;
+    editingRecordId = null;
+  } else {
+    state.records.push(record);
+  }
   // If height was entered, update profile
   if (values['height']) {
     state.profile.height = values['height'];
   }
+  // Remove delete button if present
+  const delBtn = document.getElementById('btn-delete-record');
+  if (delBtn) delBtn.remove();
   saveState();
   closeModal('modal-register');
-  showToast('Registro guardado');
+  showToast(editingRecordId ? 'Registro actualizado' : 'Registro guardado');
   renderAll();
 }
 
@@ -1695,35 +1809,66 @@ function renderHistory() {
 
   const activeVars = state.variables.filter(v => v.active);
   const records = [...state.records].sort((a, b) => new Date(b.datetime) - new Date(a.datetime));
+  const isMobile = window.matchMedia('(max-width: 639px)').matches;
 
-  let cols = ['Fecha', 'Hora'];
-  activeVars.forEach(v => cols.push(v.name));
-  cols.push('Notas');
-
-  let rows = records.map(r => {
-    const dt = new Date(r.datetime);
-    let row = [formatDate(dt), formatTime(dt, r.precision || 'H:M')];
-    activeVars.forEach(v => {
-      let val = r.values[v.id] || '—';
-      if (v.type === 'glucose' && r.values[v.id]) {
-        val += r._glucoseFasting ? ' (A)' : ' (P)';
-      }
-      row.push(val);
+  if (isMobile) {
+    // Mobile: render as stacked cards
+    let cardsHtml = '<div class="history-cards">';
+    records.forEach(r => {
+      const dt = new Date(r.datetime);
+      let valuesHtml = '';
+      activeVars.forEach(v => {
+        if (r.values[v.id] !== undefined && r.values[v.id] !== '') {
+          let val = escapeHtml(r.values[v.id]);
+          if (v.type === 'glucose') val += r._glucoseFasting ? ' <small>(A)</small>' : ' <small>(P)</small>';
+          valuesHtml += `<div class="hc-val"><span class="hc-vlabel">${escapeHtml(v.name)}</span><span class="hc-vvalue">${val} <small>${escapeHtml(v.unit)}</small></span></div>`;
+        }
+      });
+      cardsHtml += `
+        <div class="history-card-item">
+          <div class="hc-header">
+            <div class="hc-datetime">
+              <div class="hc-date">${formatDate(dt)}</div>
+              <div class="hc-time">${formatTime(dt, r.precision || 'H:M')}</div>
+            </div>
+            <button class="btn btn-ghost hc-edit" onclick="editRecord('${r.id}')"><i data-lucide="pencil"></i> Editar</button>
+          </div>
+          ${valuesHtml ? `<div class="hc-values">${valuesHtml}</div>` : ''}
+          ${r.notes ? `<div class="hc-notes">${escapeHtml(r.notes)}</div>` : ''}
+        </div>`;
     });
-    row.push(r.notes || '');
-    return row;
-  });
+    cardsHtml += '</div>';
+    wrap.innerHTML = cardsHtml;
+  } else {
+    // Desktop: render table with Edit column
+    let cols = ['Fecha', 'Hora'];
+    activeVars.forEach(v => cols.push(v.name));
+    cols.push('Notas', '');
 
-  let html = `<table class="history-table"><thead><tr>`;
-  cols.forEach(c => html += `<th>${escapeHtml(c)}</th>`);
-  html += `</tr></thead><tbody>`;
-  rows.forEach(r => {
-    html += '<tr>';
-    r.forEach(c => html += `<td>${escapeHtml(c)}</td>`);
-    html += '</tr>';
-  });
-  html += '</tbody></table>';
-  wrap.innerHTML = html;
+    let html = `<table class="history-table"><thead><tr>`;
+    cols.forEach(c => html += `<th>${escapeHtml(c)}</th>`);
+    html += `</tr></thead><tbody>`;
+    records.forEach(r => {
+      const dt = new Date(r.datetime);
+      html += '<tr>';
+      html += `<td>${formatDate(dt)}</td>`;
+      html += `<td>${formatTime(dt, r.precision || 'H:M')}</td>`;
+      activeVars.forEach(v => {
+        let val = r.values[v.id] || '—';
+        if (v.type === 'glucose' && r.values[v.id]) {
+          val += r._glucoseFasting ? ' (A)' : ' (P)';
+        }
+        html += `<td>${escapeHtml(val)}</td>`;
+      });
+      html += `<td>${escapeHtml(r.notes || '')}</td>`;
+      html += `<td><button class="btn btn-ghost hc-edit-inline" onclick="editRecord('${r.id}')"><i data-lucide="pencil"></i> Editar</button></td>`;
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  if (window.lucide) lucide.createIcons();
 }
 
 /* ---------- CHART ---------- */
@@ -1907,16 +2052,18 @@ function generatePDF(period, shareMode) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   const name = state.profile.name || 'No especificado';
+  const dni = state.profile.dni || 'No especificado';
   const age = calcAge(state.profile.birthday);
   const ageStr = age !== null ? `${age} años` : 'No especificada';
   const conds = state.profile.conditions.length
     ? state.profile.conditions.map(c => CONDITIONS.find(x => x.id === c)?.label).filter(Boolean).join(', ')
     : 'Ninguna';
   doc.text(`Nombre: ${name}`, 14, y);
-  doc.text(`Edad: ${ageStr}`, 14, y + 5);
-  doc.text(`Condiciones: ${conds}`, 14, y + 10);
-  if (state.profile.height) doc.text(`Altura: ${state.profile.height} cm`, 14, y + 15);
-  y += 22;
+  doc.text(`DNI: ${dni}`, 14, y + 5);
+  doc.text(`Edad: ${ageStr}`, 14, y + 10);
+  doc.text(`Condiciones: ${conds}`, 14, y + 15);
+  if (state.profile.height) doc.text(`Altura: ${state.profile.height} cm`, 14, y + 20);
+  y += 27;
 
   doc.setFontSize(9);
   doc.text(`Período: ${formatDate(from)} — ${formatDate(to)}`, 14, y);
@@ -1946,6 +2093,12 @@ function generatePDF(period, shareMode) {
       const imc = calcIMC(latestW, Number(state.profile.height));
       const cls = classifyWeight(latestW, Number(state.profile.height));
       summaryData.push(['IMC actual', `${imc.toFixed(1)} kg/m² — ${cls ? cls.label : ''}`]);
+      // Peso ideal
+      const hM = Number(state.profile.height) / 100;
+      const idealW = (22 * hM * hM).toFixed(1);
+      const minW = (18.5 * hM * hM).toFixed(1);
+      const maxW = (24.9 * hM * hM).toFixed(1);
+      summaryData.push(['Peso ideal', `~${idealW} kg (Saludable: ${minW} – ${maxW} kg)`]);
     }
   }
   // Trends
@@ -2079,6 +2232,7 @@ async function sharePDF() {
 
 /* ---------- EXPORT / IMPORT ---------- */
 function exportData() {
+  // Exporta absolutamente todo el objeto state
   const data = JSON.stringify(state, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -2096,10 +2250,28 @@ function importData(file) {
     try {
       const data = JSON.parse(e.target.result);
       if (!data.records || !data.variables) throw new Error('Formato inválido');
-      state = { ...state, ...data };
+      // Sobrescritura total: los datos del JSON prevalecen sobre los actuales
+      state = {
+        profile: data.profile || { name: '', dni: '', birthday: '', height: '', conditions: [] },
+        variables: data.variables || [],
+        records: data.records || [],
+        theme: data.theme || 'light',
+        chartRange: data.chartRange || 'today',
+        chartVar: data.chartVar || null,
+        timePrecision: data.timePrecision || 'H:M:S'
+      };
+      // Asegurar propiedades mínimas del perfil
+      if (!state.profile.dni) state.profile.dni = '';
+      if (!state.profile.conditions) state.profile.conditions = [];
+      // Asegurar que todas las predefinidas existan
+      const existingIds = state.variables.map(v => v.id);
+      PREDEFINED.forEach(p => {
+        if (!existingIds.includes(p.id)) state.variables.push({ ...p });
+      });
       await saveState();
+      syncAutoTheme();
       renderAll();
-      showToast('Datos importados');
+      showToast('Datos importados correctamente');
     } catch (err) {
       showToast('Error: archivo inválido');
     }
@@ -2107,18 +2279,11 @@ function importData(file) {
   reader.readAsText(file);
 }
 
-/* ---------- THEME ---------- */
+/* ---------- THEME (automático por hora del día) ---------- */
 function applyTheme(theme) {
+  if (state.theme === theme && document.documentElement.getAttribute('data-theme') === theme) return;
   state.theme = theme;
   document.documentElement.setAttribute('data-theme', theme);
-  const themeBtn = $('#btn-theme');
-  const themeIcon = $('#theme-icon');
-  if (themeIcon) {
-    const iconName = theme === 'dark' ? 'sun' : 'moon';
-    themeIcon.setAttribute('data-lucide', iconName);
-    themeIcon.innerHTML = '';
-    if (window.lucide) lucide.createIcons();
-  }
   // Swap logo
   const logo = $('#logo-img');
   if (logo) {
@@ -2127,8 +2292,14 @@ function applyTheme(theme) {
   // Update meta theme-color
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F172A' : '#0369A1');
-  saveState();
   if (chartInstance) renderChart();
+}
+
+function syncAutoTheme() {
+  const hour = new Date().getHours();
+  // Modo Día: 6:00 a. m. a 4:59 p. m. | Modo Noche: 5:00 p. m. a 5:59 a. m.
+  const theme = (hour >= 6 && hour < 17) ? 'light' : 'dark';
+  applyTheme(theme);
 }
 
 /* ---------- PWA ---------- */
@@ -2304,10 +2475,12 @@ function renderAll() {
 
 /* ---------- EVENT BINDINGS ---------- */
 function bindEvents() {
-  // Modal close
+  // Modal close - usar closest para que el clic en el SVG interno también cierre
   document.addEventListener('click', e => {
-    if (e.target.hasAttribute('data-close')) {
-      closeModal(e.target.getAttribute('data-close'));
+    const closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) {
+      closeModal(closeBtn.getAttribute('data-close'));
+      return;
     }
     if (e.target.classList.contains('modal-overlay')) {
       e.target.classList.remove('active');
@@ -2315,10 +2488,7 @@ function bindEvents() {
     }
   });
 
-  // Header buttons
-  $('#btn-theme').addEventListener('click', () => {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-  });
+  // Header buttons (sin botón de tema - ahora es automático)
   $('#btn-profile').addEventListener('click', () => {
     renderProfileForm();
     openModal('modal-profile');
@@ -2332,12 +2502,13 @@ function bindEvents() {
     renderAddVarModal();
     openModal('modal-add-var');
   });
-  $('#btn-register').addEventListener('click', openRegisterModal);
+  $('#btn-register').addEventListener('click', () => openRegisterModal());
 
   // Save profile
   $('#btn-save-profile').addEventListener('click', async () => {
     const name = $('#profile-name').value.trim();
     state.profile.name = name;
+    state.profile.dni = $('#profile-dni').value.trim();
     state.profile.birthday = $('#profile-birthday').value;
     state.profile.height = $('#profile-height').value;
     const conds = [];
@@ -2391,13 +2562,17 @@ function bindEvents() {
     showToast('Variable creada');
   });
 
-  // Precision tabs
+  // Precision tabs - persistir en state
   $$('#precision-tabs .precision-tab').forEach(t => {
     t.addEventListener('click', () => {
       $$('#precision-tabs .precision-tab').forEach(x => x.classList.remove('active'));
       t.classList.add('active');
       regPrecision = t.dataset.precision;
-      renderTimeInputs(regPrecision);
+      state.timePrecision = regPrecision;
+      saveState();
+      // Si hay un registro en edición, mantener su hora; sino usar hora actual
+      const editing = editingRecordId ? state.records.find(r => r.id === editingRecordId) : null;
+      renderTimeInputs(regPrecision, editing ? new Date(editing.datetime) : null);
     });
   });
 
@@ -2441,6 +2616,18 @@ function bindEvents() {
       document.body.style.overflow = '';
     }
   });
+
+  // Re-render historial al cambiar tamaño de ventana (móvil <-> escritorio)
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { renderHistory(); }, 200);
+  });
+
+  // Modo Día/Noche automático: re-calcular al volver a enfocar la pestaña
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncAutoTheme();
+  });
 }
 
 /* ---------- FAVICON FALLBACK ---------- */
@@ -2465,7 +2652,9 @@ function setupFavicon() {
 /* ---------- INIT ---------- */
 async function init() {
   await loadState();
-  applyTheme(state.theme || 'light');
+  syncAutoTheme();
+  // Verificar el tema automáticamente cada 60 segundos
+  themeIntervalId = setInterval(syncAutoTheme, 60000);
   setupFavicon();
   setupPWA();
   bindEvents();
@@ -2476,6 +2665,7 @@ async function init() {
 // Expose for inline onclick
 window.openModal = openModal;
 window.openRegisterModal = openRegisterModal;
+window.editRecord = editRecord;
 window.moveVar = moveVar;
 window.toggleVar = toggleVar;
 window.deleteVar = deleteVar;
