@@ -90,7 +90,7 @@ tailwind.config = {
       <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-calido leading-tight whitespace-nowrap">Método concentrado 3X</p>
       <p class="text-[12px] font-extrabold leading-tight truncate">2 sabores · 18 bot./tanda</p>
     </div>
-    <button onclick="A.openInstall()" title="Instalar app" class="relative p-2 rounded-xl bg-botanic text-hueso shadow-brand active:scale-95 transition">
+    <button id="installBtn" onclick="A.openInstall()" title="Instalar app" class="relative p-2 rounded-xl bg-botanic text-hueso shadow-brand active:scale-95 transition">
       <i data-lucide="download" class="w-5 h-5"></i>
       <span id="installDot" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-calido"></span>
     </button>
@@ -124,7 +124,7 @@ tailwind.config = {
     </button>
   </section>
 
-  <!-- ================= TABS DÍA 1 / DÍA 2 / COMPRAS ================= -->
+  <!-- ================= TABS DÍA 1 / DÍA 2 / DASHBOARD ================= -->
   <nav id="dayTabs" class="grid grid-cols-3 gap-1.5 mb-4 p-1.5 rounded-3xl bg-natural/8 dark:bg-hueso/10">
     <button id="btnTab1" onclick="A.tab('d1')" class="flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition bg-botanic text-hueso shadow-brand">
       <i data-lucide="flame" class="w-4 h-4 shrink-0"></i>Día 1
@@ -132,8 +132,8 @@ tailwind.config = {
     <button id="btnTab2" onclick="A.tab('d2')" class="flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition opacity-60">
       <i data-lucide="cup-soda" class="w-4 h-4 shrink-0"></i>Día 2
     </button>
-    <button id="btnTabC" onclick="A.tab('compras')" class="flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition opacity-60">
-      <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0"></i>Compras
+    <button id="btnTabC" onclick="A.tab('dashboard')" class="flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition opacity-60">
+      <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>Dashboard
     </button>
   </nav>
 
@@ -192,9 +192,14 @@ tailwind.config = {
     <div id="d2Close"></div>
   </section>
 
-  <!-- ================= PESTAÑA COMPRAS ================= -->
+  <!-- ================= PESTAÑA COMPRAS (exclusiva Modo Kane · acceso desde el banner) ================= -->
   <section id="paneCompras" class="hidden space-y-4">
     <div id="comprasMain"></div>
+  </section>
+
+  <!-- ================= PESTAÑA DASHBOARD (modo normal) ================= -->
+  <section id="paneDashboard" class="hidden space-y-4">
+    <div id="dashMain"></div>
   </section>
 
   <p class="mt-8 text-center text-[11px] font-semibold opacity-40 uppercase tracking-widest">kuzz · bebidas naturales · producción concentrada 3X</p>
@@ -500,15 +505,45 @@ function setupPWA() {
   });
   window.addEventListener("appinstalled", () => {
     S.deferredPrompt = null;
+    try { localStorage.setItem("kz_installed", "1"); } catch (e) {}
     document.getElementById("installDot").classList.add("hidden");
+    updateInstallBtn();
     toast("kuzz instalado en este dispositivo", "ok");
   });
 }
 
-/* ---------- Navegación de pestañas (Día 1 / Día 2 / Compras) ---------- */
+/* ---------- Ocultar botón de instalación si la app ya está instalada ---------- */
+function isAppInstalled() {
+  try {
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    if (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) return true;
+    if (window.navigator && window.navigator.standalone === true) return true;
+    if (localStorage.getItem("kz_installed") === "1") return true;
+  } catch (e) {}
+  return false;
+}
+function updateInstallBtn() {
+  const b = document.getElementById("installBtn");
+  if (!b) return;
+  if (isAppInstalled()) b.classList.add("hidden");
+  else b.classList.remove("hidden");
+}
+function watchDisplayMode() {
+  try {
+    ["(display-mode: standalone)", "(display-mode: fullscreen)"].forEach(q => {
+      const mq = window.matchMedia(q);
+      const h = () => updateInstallBtn();
+      if (mq.addEventListener) mq.addEventListener("change", h);
+      else if (mq.addListener) mq.addListener(h);
+    });
+  } catch (e) {}
+}
+
+/* ---------- Navegación de pestañas (Día 1 / Día 2 / Dashboard) ---------- */
 function setTab(t) {
+  if (t === "compras" && !S.kane) t = "dashboard";
   S.tab = t;
-  const tabs = [["d1", "btnTab1"], ["d2", "btnTab2"], ["compras", "btnTabC"]];
+  const tabs = [["d1", "btnTab1"], ["d2", "btnTab2"], ["dashboard", "btnTabC"]];
   const onCls = "flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition bg-botanic text-hueso shadow-brand";
   const offCls = "flex items-center justify-center gap-1.5 px-1.5 py-3 rounded-2xl font-bold text-[12px] whitespace-nowrap transition opacity-60";
   tabs.forEach(([key, id]) => {
@@ -517,7 +552,12 @@ function setTab(t) {
   });
   document.getElementById("paneD1").classList.toggle("hidden", t !== "d1");
   document.getElementById("paneD2").classList.toggle("hidden", t !== "d2");
-  document.getElementById("paneCompras").classList.toggle("hidden", t !== "compras");
+  const pc = document.getElementById("paneCompras");
+  if (pc) pc.classList.toggle("hidden", t !== "compras");
+  const pd = document.getElementById("paneDashboard");
+  if (pd) pd.classList.toggle("hidden", t !== "dashboard");
+  if (t === "dashboard") renderDashboard();
+  if (t === "compras") renderCompras();
   requestWakeLock();
 }
 
@@ -529,7 +569,7 @@ function startShift(day) {
   if (!S.worker) { toast("Registra tu nombre antes de iniciar la jornada", "err"); const i = document.getElementById("wkName"); if (i) i.focus(); return; }
   S.shift = { day, worker: S.worker, startTs: Date.now() };
   sv(KEYS.shift, S.shift);
-  renderShiftCards(); renderDock(); icons();
+  renderShiftCards(); renderDashboard(); renderDock(); icons();
   requestWakeLock();
   toast("Jornada iniciada a las " + fmtTime(S.shift.startTs) + " — reloj en marcha", "ok");
 }
@@ -548,7 +588,7 @@ function finishShift() {
   });
   S.shift = null;
   sv(KEYS.shifts, S.shifts); sv(KEYS.shift, null);
-  renderShiftCards(); renderDock(); icons();
+  renderShiftCards(); renderDashboard(); renderDock(); icons();
   toast("Jornada finalizada: " + fmtHM(hours) + " trabajados", "ok");
 }
 
@@ -577,7 +617,7 @@ function renderShiftCards() {
         <p class="text-xs font-semibold opacity-70 tabular">Inicio ${last.startStr || fmtTime(last.startTs)} · Fin ${last.endStr || fmtTime(last.endTs)} · ${fmtHM(last.hours)}</p>
         <div class="grid grid-cols-2 gap-2 mt-2.5">
           <button onclick="A.sendReportWA()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-calido text-hueso text-[11px] font-extrabold active:scale-95 transition">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i>Enviar reporte a Kane
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>Enviar
           </button>
           <button onclick="A.copyReport()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-natural/10 dark:bg-hueso/10 text-[11px] font-extrabold active:scale-95 transition">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copiar resumen
@@ -606,7 +646,7 @@ function renderShiftCards() {
       </button>
       <div class="grid grid-cols-2 gap-2 mt-2">
         <button onclick="A.sendReportWA()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-botanic/10 dark:bg-botanicl/20 text-botanic dark:text-hueso text-[11px] font-extrabold active:scale-95 transition">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>Enviar reporte a Kane
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>Enviar
         </button>
         <button onclick="A.copyReport()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-natural/10 dark:bg-hueso/10 text-[11px] font-extrabold active:scale-95 transition">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copiar resumen
@@ -1133,6 +1173,7 @@ function exitKane() {
   S.kane = false;
   try { sessionStorage.removeItem("kz_kane"); } catch (e) {}
   renderKaneUI(); renderBurners(); icons();
+  if (S.tab === "compras") setTab("dashboard");
   toast("Modo Kane cerrado — recetas ocultas", "info");
 }
 
@@ -1177,7 +1218,11 @@ async function doInstall() {
   S.deferredPrompt = null;
   document.getElementById("installDot").classList.add("hidden");
   closeInstall();
-  if (res && res.outcome === "accepted") toast("kuzz instalado", "ok");
+  if (res && res.outcome === "accepted") {
+    try { localStorage.setItem("kz_installed", "1"); } catch (e) {}
+    updateInstallBtn();
+    toast("kuzz instalado", "ok");
+  }
 }
 function jump(bk) {
   const el = document.getElementById("card-" + bk);
@@ -1394,10 +1439,7 @@ function renderCompras() {
       </div>
       <div class="space-y-2">
         <button onclick="A.sendComprasWA()" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-botanic text-hueso font-bold text-sm shadow-brand active:scale-95 transition">
-          <i data-lucide="send" class="w-4 h-4"></i>Enviar compras por WhatsApp
-        </button>
-        <button onclick="A.sendReportWA()" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-calido text-hueso font-bold text-sm shadow-cali active:scale-95 transition">
-          <i data-lucide="phone" class="w-4 h-4"></i>Enviar reporte a Kane (+51 966 002 733)
+          <i data-lucide="send" class="w-4 h-4"></i>Enviar compras
         </button>
         <button onclick="A.copyReport()" class="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-natural/8 dark:bg-hueso/10 font-bold text-sm active:scale-95 transition">
           <i data-lucide="copy" class="w-4 h-4"></i>Copiar resumen
@@ -1406,8 +1448,8 @@ function renderCompras() {
           <i data-lucide="refresh-ccw" class="w-3.5 h-3.5"></i>Reiniciar compras (doble toque)
         </button>
       </div>
-      <p class="mt-2.5 text-[11px] opacity-60 font-semibold">El reporte a Kane incluye la jornada, la producción y las compras con sus precios. WhatsApp directo al +51 966 002 733.</p>
-      ${S.kane ? `<p class="mt-1 text-[11px] font-bold text-botanic dark:text-hueso flex items-center gap-1.5"><i data-lucide="boxes" class="w-3.5 h-3.5"></i>Modo Kane: los ítems comprados pueden sumarse directo al inventario.</p>` : ""}
+      <p class="mt-2.5 text-[11px] opacity-60 font-semibold">El envío incluye los productos comprados y pendientes con sus precios reales en S/ y el total gastado.</p>
+      ${S.kane ? `<p class="mt-1 text-[11px] font-bold text-botanic dark:text-hueso flex items-center gap-1.5"><i data-lucide="boxes" class="w-3.5 h-3.5"></i>Los ítems comprados pueden sumarse directo al inventario.</p>` : ""}
     </article>
 
     <article class="rounded-3xl bg-white dark:bg-carb border border-natural/10 dark:border-hueso/10 p-4">
@@ -1505,7 +1547,7 @@ function compraInvApply(cid) {
   toast("Inventario: +" + q + " " + (it.unit || "") + " · " + it.name, "ok");
 }
 
-/* ================= Reporte de jornada a WhatsApp (Kane +51 966 002 733) ================= */
+/* ================= Reporte de jornada a WhatsApp ================= */
 function burnerStateLine(bk) {
   const bs = S.burners[bk], def = BURNERS[bk];
   if (bs.done) return def.base + " colada y refrigerada";
@@ -1595,11 +1637,11 @@ function buildComprasText() {
 
 function sendReportWA() {
   window.open("https://wa.me/51966002733?text=" + encodeURIComponent(buildReportText()), "_blank");
-  toast("Abriendo WhatsApp para el reporte a Kane (+51 966 002 733)", "ok");
+  toast("Abriendo WhatsApp para enviar...", "ok");
 }
 function sendComprasWA() {
   window.open("https://wa.me/51966002733?text=" + encodeURIComponent(buildComprasText()), "_blank");
-  toast("Abriendo WhatsApp para enviar las compras", "ok");
+  toast("Abriendo WhatsApp para enviar...", "ok");
 }
 function fallbackCopy(txt) {
   try {
@@ -1625,6 +1667,100 @@ function copyReport() {
   } else {
     fallbackCopy(txt);
   }
+}
+
+/* ================= DASHBOARD (pestaña visible para el trabajador en modo normal) ================= */
+function dashBasesLine(s) {
+  const b = [];
+  if (s.basesJ) b.push("Jamaica");
+  if (s.basesL) b.push("Hierba Luisa");
+  return b.length ? b.join(" + ") : "Sin bases";
+}
+
+function renderDashboard() {
+  const el = document.getElementById("dashMain");
+  if (!el) return;
+  const totalHours = S.shifts.reduce((a, s) => a + (s.hours || 0), 0);
+  const lotsBottles = S.lots.reduce((a, x) => a + (x.total || 0), 0);
+  const curBottles = (S.d2.j || 0) + (S.d2.l || 0);
+  const prodTotal = lotsBottles + curBottles;
+  const sc = S.shift;
+  const sorted = S.shifts.slice().sort((a, b) => (b.endTs || b.startTs || 0) - (a.endTs || a.startTs || 0));
+  const histRows = sorted.map(s => `
+      <div class="py-2.5 border-t border-natural/8 dark:border-hueso/10">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-sm font-extrabold truncate">${esc(s.worker || "Sin registrar")}</p>
+          <span class="shrink-0 text-[10px] font-bold uppercase tracking-wide opacity-60">${fmtDateISO(s.dateISO || "")} · Día ${s.day || 1}</span>
+        </div>
+        <p class="tabular text-xs font-semibold opacity-70 mt-0.5">Inicio ${s.startStr || fmtTime(s.startTs)} · Fin ${s.endStr || fmtTime(s.endTs)} · ${fmtHM(s.hours)}</p>
+        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-botanic/10 dark:bg-botanicl/20 text-botanic dark:text-hueso text-[10px] font-extrabold"><i data-lucide="package-check" class="w-3 h-3"></i>${s.bottles || 0} botellas</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-natural/8 dark:bg-hueso/10 text-[10px] font-extrabold"><i data-lucide="snowflake" class="w-3 h-3"></i>${dashBasesLine(s)}</span>
+        </div>
+      </div>`).join("");
+
+  const liveCard = sc ? `
+    <article class="rounded-3xl bg-botanic text-hueso shadow-brand p-4">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="p-2 rounded-xl bg-hueso/15"><i data-lucide="clock" class="w-4 h-4"></i></span>
+        <h2 class="font-extrabold text-sm uppercase tracking-wide">Jornada en curso</h2>
+        <span class="ml-auto inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-calido text-[10px] font-extrabold uppercase tracking-wide"><i data-lucide="radio" class="w-3 h-3"></i>Activa</span>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase opacity-70">Trabajador</p>
+          <p class="font-extrabold truncate">${esc(sc.worker || S.worker || "Sin registrar")}</p>
+          <p class="text-[11px] font-semibold opacity-80">Inicio ${fmtTime(sc.startTs)} · ${fmtDateISO(todayISO())}</p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="text-[11px] font-bold uppercase opacity-70">Tiempo transcurrido</p>
+          <p class="tabular font-extrabold text-2xl leading-tight" data-elapsed>${fmtElapsed(Date.now() - sc.startTs)}</p>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] font-semibold opacity-80">Finaliza la jornada desde la pestaña Día 1 para guardar la hora de fin y la duración total.</p>
+    </article>` : "";
+
+  el.innerHTML = `
+    <article class="rounded-3xl bg-white dark:bg-carb border border-natural/10 dark:border-hueso/10 p-4">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="p-2 rounded-xl bg-botanic/10 dark:bg-botanicl/20 text-botanic dark:text-hueso"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+        <h2 class="font-extrabold text-sm uppercase tracking-wide">Resumen de producción</h2>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-2xl bg-natural/5 dark:bg-hueso/5 px-2 py-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase opacity-60">Horas acumuladas</p>
+          <p class="tabular font-extrabold text-lg leading-tight">${fmtHM(totalHours)}</p>
+        </div>
+        <div class="rounded-2xl bg-natural/5 dark:bg-hueso/5 px-2 py-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase opacity-60">Jornadas</p>
+          <p class="tabular font-extrabold text-lg leading-tight">${S.shifts.length}</p>
+        </div>
+        <div class="rounded-2xl bg-botanic/8 dark:bg-botanicl/15 px-2 py-2.5 text-center">
+          <p class="text-[10px] font-bold uppercase opacity-60">Botellas producidas</p>
+          <p class="tabular font-extrabold text-lg leading-tight">${prodTotal}</p>
+          ${curBottles > 0 ? `<p class="text-[9px] font-bold opacity-60">${curBottles} contadas sin registrar</p>` : ""}
+        </div>
+      </div>
+    </article>
+    ${liveCard}
+    <article class="rounded-3xl bg-white dark:bg-carb border border-natural/10 dark:border-hueso/10 p-4">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="p-2 rounded-xl bg-natural/10 dark:bg-hueso/10"><i data-lucide="history" class="w-4 h-4"></i></span>
+        <h3 class="font-extrabold text-sm uppercase tracking-wide">Historial de jornadas (${S.shifts.length})</h3>
+      </div>
+      <p class="text-[11px] opacity-55 font-semibold mb-1">De la más reciente a la más antigua: fecha, trabajador, inicio, fin, duración total y producción.</p>
+      ${histRows || `<p class="text-xs opacity-50 font-semibold py-3 text-center">Sin jornadas registradas todavía. Inicia una desde la pestaña Día 1.</p>`}
+    </article>
+    <article class="rounded-3xl bg-white dark:bg-carb border border-natural/10 dark:border-hueso/10 p-4">
+      <button onclick="A.sendReportWA()" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-calido text-hueso font-bold text-sm shadow-cali active:scale-95 transition">
+        <i data-lucide="send" class="w-4 h-4"></i>Enviar
+      </button>
+      <button onclick="A.copyReport()" class="w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-natural/8 dark:bg-hueso/10 text-[11px] font-bold active:scale-95 transition">
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copiar resumen
+      </button>
+      <p class="mt-2.5 text-[11px] opacity-60 font-semibold">El reporte incluye la jornada, la producción y las compras con sus precios reales.</p>
+    </article>`;
+  icons();
 }
 </script>
 <script>
@@ -2082,7 +2218,7 @@ function registerLot() {
   sv(KEYS.lots, S.lots);
   S.d2 = freshD2();
   persistD2();
-  renderD2(); renderShiftCards(); renderDock(); icons();
+  renderD2(); renderShiftCards(); renderDashboard(); renderDock(); icons();
   toast("Lote registrado: 18 botellas · inventario descontado automáticamente", "ok");
 }
 
@@ -2129,6 +2265,7 @@ function renderAll() {
   renderShiftCards();
   renderBurners();
   renderD2();
+  renderDashboard();
   renderKaneUI();
   renderDock();
   icons();
@@ -2169,6 +2306,8 @@ async function boot() {
 
   applyTheme();
   setupPWA();
+  watchDisplayMode();
+  updateInstallBtn();
   wakeLockGuards();
   setTab("d1");
   renderAll();
