@@ -1,9 +1,9 @@
 {
   "meta": {
     "generatedBy": "provex gestor",
-    "version": "1.0",
-    "generatedAt": "2026-11-22T14:48:26.672Z",
-    "count": 1
+    "version": "2.0",
+    "generatedAt": "2026-12-29T02:27:06.450Z",
+    "count": 2
   },
   "empresas": [
     {
@@ -23,10 +23,10 @@
       "logo": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/brand/profile.png",
       "contacto": {
         "whatsapp": "+51 933 844 790",
+        "web": "../../../kostherfood/kostherdrinks/kuzz/index.html",
         "instagram": "https://www.instagram.com/kuzz.infusiones/",
         "tiktok": "",
-        "facebook": "https://www.facebook.com/kuzz.infusiones",
-        "web": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/"
+        "facebook": "https://www.facebook.com/kuzz.infusiones"
       },
       "productos": [
         {
@@ -35,14 +35,128 @@
           "presentacion": "Botella 1L",
           "precio": 4.5,
           "precioMayorista": 4,
-          "foto": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/brand/2.jpg",
+          "cantidadMayorista": 4,
+          "foto": "hierbaluisa",
           "descripcion": "Infusión dorada translúcida con aroma cítrico fresco, zumo colado de maracuyá maduro y un cogollo de menta activado en botella.",
-          "disponible": true
+          "disponible": true,
+          "rubro": "Bebidas",
+          "categoriaId": "id-9tl9lojy19wi"
+        },
+        {
+          "id": "id-90y4u0a6s9pt",
+          "nombre": "Flor de Jamaica \"Tutti-Frutti\"",
+          "presentacion": "Botella 1L",
+          "precio": 4.5,
+          "precioMayorista": 4,
+          "cantidadMayorista": 4,
+          "foto": "jamaica",
+          "descripcion": "Bebida de tono rojo rubí intenso cocida con flor de Jamaica, cáscara de piña madura, membrillo, canela y clavo de olor.",
+          "disponible": true,
+          "rubro": "Bebidas",
+          "categoriaId": "id-9tl9lojy19wi"
+        },
+        {
+          "id": "id-z8futdrnsy2w",
+          "nombre": "Té Negro con Durazno",
+          "presentacion": "Botella 1L",
+          "precio": 4.5,
+          "precioMayorista": 4,
+          "cantidadMayorista": 4,
+          "foto": "te",
+          "descripcion": "Infusión de hojas seleccionadas de té negro con cocción natural de duraznos maduros. Dulzor equilibrado y aterciopelado.",
+          "disponible": true,
+          "rubro": "Bebidas",
+          "categoriaId": "id-9tl9lojy19wi"
+        },
+        {
+          "id": "id-hm509ywrtngm",
+          "nombre": "Muña Andina, Naranja & Kión",
+          "presentacion": "Botella 1L",
+          "precio": 4.5,
+          "precioMayorista": 4,
+          "cantidadMayorista": 4,
+          "foto": "muña",
+          "descripcion": "Infusión herbal de muña andina aromatizada con piel de naranja dulce y láminas de kión fresco.",
+          "disponible": true,
+          "rubro": "Bebidas",
+          "categoriaId": "id-9tl9lojy19wi"
         }
       ],
       "activa": true,
       "createdAt": "2026-11-22T05:25:27.995Z",
-      "updatedAt": "2026-11-22T14:47:33.313Z"
+      "updatedAt": "2026-11-22T21:31:36.498Z",
+      "origen": "kosther",
+      "corporacion": "kostherdrinks",
+      "ubicaciones": [
+        {
+          "key": "Lima Metropolitana|Lima|Ate",
+          "departamento": "Lima Metropolitana",
+          "provincia": "Lima",
+          "distrito": "Ate"
+        }
+      ],
+      "basePath": "../../../kostherfood/kostherdrinks/kuzz/",
+      "categorias": [
+        {
+          "id": "id-9tl9lojy19wi",
+          "nombre": "Bebidas",
+          "cantidadMayorista": 4,
+          "precioMayorista": 0
+        }
+      ]
+    },
+    {
+      "id": "id-d31gozmuzopj",
+      "nombre": "Musomia",
+      "slug": "musomia",
+      "rubro": "Postres",
+      "eslogan": "Postres Artesanales",
+      "descripcion": "El lado dulce de lo casero. Leche asada, chocotejas, kekes de plátano y galletas artesanales.",
+      "zona": "Lima Este",
+      "colores": {
+        "primario": "#C70A2A",
+        "acento": "#FEBD97",
+        "neutral": "#FDFFEA",
+        "oscuro": "#7A0305"
+      },
+      "logo": "https://kosthercorp.github.io/kostherstore/kosthermarket/provex/business/musomia/brand/profile.png",
+      "contacto": {
+        "whatsapp": "+51 936 293 417",
+        "web": "business/musomia/index.html",
+        "instagram": "",
+        "tiktok": "",
+        "facebook": "https://www.facebook.com/musomia.dulces"
+      },
+      "productos": [
+        {
+          "id": "id-9ycq6mv7qchs",
+          "nombre": "Leche Asada",
+          "presentacion": "Pote 320g",
+          "precio": 4,
+          "precioMayorista": 3,
+          "cantidadMayorista": 10,
+          "foto": "leche-asada",
+          "descripcion": "Postre lácteo horneado lentamente a base de leche fresca, huevos y vainilla natural, con superficie ligeramente tostada y base de caramelo artesanal en envase individual.",
+          "disponible": true,
+          "rubro": "Postres",
+          "categoriaId": ""
+        }
+      ],
+      "activa": true,
+      "createdAt": "2026-11-22T21:38:38.168Z",
+      "updatedAt": "2026-11-23T09:19:34.998Z",
+      "origen": "externa",
+      "corporacion": null,
+      "ubicaciones": [
+        {
+          "key": "Lima Metropolitana|Lima|Ate",
+          "departamento": "Lima Metropolitana",
+          "provincia": "Lima",
+          "distrito": "Ate"
+        }
+      ],
+      "basePath": "business/musomia/",
+      "categorias": []
     }
   ]
 }

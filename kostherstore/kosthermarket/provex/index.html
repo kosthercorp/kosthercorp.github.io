@@ -34,30 +34,36 @@
     --provex-acento:#FACC15;
     --provex-neutral:#F8FAFC;
     --provex-oscuro:#0F172A;
+    --emp-primario:#1E40AF;
+    --emp-acento:#FACC15;
+    --emp-neutral:#F8FAFC;
+    --emp-oscuro:#0F172A;
   }
   html,body{font-family:'Montserrat',sans-serif;}
   body{background:var(--provex-neutral);color:var(--provex-oscuro);}
   ::-webkit-scrollbar{width:10px;height:10px;}
   ::-webkit-scrollbar-track{background:#e2e8f0;}
   ::-webkit-scrollbar-thumb{background:var(--provex-primario);border-radius:8px;}
-  .btn-primary{background:var(--provex-primario);color:#fff;font-weight:700;transition:.2s;}
-  .btn-primary:hover{background:#1E3A8A;}
-  .btn-accent{background:var(--provex-acento);color:var(--provex-oscuro);font-weight:800;transition:.2s;}
-  .btn-accent:hover{background:#EAB308;}
-  .btn-ghost{background:#fff;border:2px solid var(--provex-primario);color:var(--provex-primario);font-weight:700;transition:.2s;}
-  .btn-ghost:hover{background:var(--provex-primario);color:#fff;}
+  .btn-primary{background:var(--emp-primario);color:#fff;font-weight:700;transition:.2s;}
+  .btn-primary:hover{filter:brightness(.9);}
+  .btn-accent{background:var(--emp-acento);color:var(--emp-oscuro);font-weight:800;transition:.2s;}
+  .btn-accent:hover{filter:brightness(.95);}
+  .btn-ghost{background:#fff;border:2px solid var(--emp-primario);color:var(--emp-primario);font-weight:700;transition:.2s;}
+  .btn-ghost:hover{background:var(--emp-primario);color:#fff;}
+  .btn-provex{background:var(--provex-primario);color:#fff;font-weight:700;transition:.2s;}
+  .btn-provex:hover{background:#1E3A8A;}
   .field-input{width:100%;padding:.65rem .85rem;border:2px solid #cbd5e1;border-radius:.6rem;background:#fff;font-weight:500;transition:.15s;outline:none;}
   .field-input:focus{border-color:var(--provex-primario);box-shadow:0 0 0 3px rgba(30,64,175,.15);}
   .card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 4px 14px rgba(15,23,42,.04);}
   .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .7rem;border-radius:999px;font-size:.72rem;font-weight:700;}
   .drag-over{outline:3px dashed var(--provex-primario);outline-offset:4px;background:rgba(30,64,175,.05);}
   [data-lucide]{width:1em;height:1em;display:inline-block;vertical-align:-.125em;}
-  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto;}
   .drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:440px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;box-shadow:-10px 0 40px rgba(0,0,0,.2);overflow-y:auto;}
   .drawer.open{transform:translateX(0);}
   .drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:55;opacity:0;pointer-events:none;transition:.3s;}
   .drawer-backdrop.open{opacity:1;pointer-events:auto;}
-  .toast{position:fixed;bottom:1.25rem;right:1.25rem;background:var(--provex-oscuro);color:#fff;padding:.85rem 1.2rem;border-radius:.7rem;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:80;display:flex;align-items:center;gap:.6rem;font-weight:600;transform:translateY(120%);opacity:0;transition:.3s;}
+  .toast{position:fixed;bottom:1.25rem;right:1.25rem;background:var(--provex-oscuro);color:#fff;padding:.85rem 1.2rem;border-radius:.7rem;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:80;display:flex;align-items:center;gap:.6rem;font-weight:600;transform:translateY(140%);opacity:0;transition:.3s;}
   .toast.show{transform:translateY(0);opacity:1;}
   .gradient-hero{
     background-image:
@@ -66,47 +72,175 @@
     background-size: 18px 18px, 100% 100%;
     background-repeat: repeat, no-repeat;
   }
-  .skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:200% 100%;animation:skeleton 1.5s infinite;}
-  @keyframes skeleton{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
   .pulse-dot{animation:pulse-dot 1.5s ease-in-out infinite;}
   @keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.4;}}
-  .empresa-card{transition:.25s;}
-  .empresa-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.12);}
-  .producto-card{transition:.2s;}
-  .producto-card:hover{box-shadow:0 8px 18px rgba(15,23,42,.1);}
+  .producto-card{transition:.2s;cursor:pointer;}
+  .producto-card:hover{box-shadow:0 8px 18px rgba(15,23,42,.12);transform:translateY(-2px);}
+  /* ============ Slider full-width infinito ============ */
+  .slider-wrap{position:relative;width:100%;overflow:hidden;}
+  .slider-track{display:flex;transition:transform .6s cubic-bezier(.25,.46,.45,.94);will-change:transform;}
+  .slider-track.no-anim{transition:none !important;}
+  .slider-slide{flex:0 0 100%;position:relative;}
+  .slider-slide img{width:100%;height:auto;display:block;}
+  .slider-slide.is-ad{cursor:pointer;}
+  .slider-arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:1rem;pointer-events:none;}
+  .slider-arrow{background:rgba(15,23,42,.5);color:#fff;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;transition:.2s;border:2px solid rgba(255,255,255,.3);}
+  .slider-arrow:hover{background:rgba(15,23,42,.8);}
+  .slider-dots{position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;}
+  .slider-dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.5);cursor:pointer;transition:.2s;}
+  .slider-dot.active{background:var(--provex-acento);width:28px;}
+  .badge-ad{position:absolute;top:.8rem;right:.8rem;background:var(--provex-acento);color:var(--provex-oscuro);padding:.25rem .6rem;border-radius:.3rem;font-size:.7rem;font-weight:900;}
+  /* ============ Botones compactos topbar ============ */
+  .topbar-mini{background:rgba(255,255,255,.12);color:#fff;width:38px;height:38px;border-radius:.6rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;border:1px solid rgba(255,255,255,.2);}
+  .topbar-mini:hover{background:rgba(255,255,255,.22);}
+  .topbar-mini svg{width:18px;height:18px;}
+  /* ============ Topbar scroll hide ============ */
+  #topbar{transition:transform .3s ease;}
+  #topbar.topbar-hidden{transform:translateY(-100%);}
+  /* ============ Topbar mobile 3 filas ============ */
+  .topbar-row1{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;}
+  .topbar-row2{display:none;gap:.5rem;width:100%;margin-top:.5rem;}
+  .topbar-row3{display:none;width:100%;margin-top:.5rem;}
+  @media(max-width:767px){
+    .topbar-row2{display:grid;}
+    .topbar-row3{display:block;}
+  }
+  /* ============ Iconos de marca inline SVG ============ */
+  .svg-ico{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;}
+  .svg-ico svg{width:1em;height:1em;fill:currentColor;}
+  /* ============ Empresa paleta dinamica ============ */
+  .emp-bg{background:var(--emp-primario);}
+  .emp-text{color:var(--emp-primario);}
+  .emp-border{border-color:var(--emp-primario);}
+  .emp-accent-bg{background:var(--emp-acento);}
+  .emp-accent-text{color:var(--emp-acento);}
+  .emp-oscuro-bg{background:var(--emp-oscuro);}
+  .emp-oscuro-text{color:var(--emp-oscuro);}
+  /* ============ Preloader ============ */
+  #preloader{transition:opacity .35s ease;}
+  #preloader.preloader-out{opacity:0;pointer-events:none;}
+  .dot-load{width:9px;height:9px;border-radius:999px;background:var(--provex-acento);display:inline-block;animation:dotBounce 1s ease-in-out infinite;}
+  .dot-load:nth-child(2){animation-delay:.15s;}
+  .dot-load:nth-child(3){animation-delay:.3s;}
+  @keyframes dotBounce{0%,100%{opacity:.35;transform:translateY(0);}50%{opacity:1;transform:translateY(-4px);}}
+  /* ============ Selector de packs ============ */
+  .pack-card{position:relative;border:2px solid #e2e8f0;border-radius:.75rem;padding:.7rem .75rem;text-align:left;background:#fff;cursor:pointer;transition:.15s;font-family:inherit;}
+  .pack-card:hover{border-color:var(--emp-primario);}
+  .pack-card.selected{border-color:var(--emp-primario);background:rgba(30,64,175,.04);box-shadow:0 0 0 3px rgba(30,64,175,.12);}
 </style>
 </head>
 <body class="min-h-screen">
 
-<!-- ============ HEADER / TOPBAR ============ -->
-<header id="topbar" class="gradient-hero text-white sticky top-0 z-30 shadow-xl hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
-    <a href="./index.html" class="flex items-center gap-2">
-      <img src="brand/logo-claro.png" alt="provex" class="h-9 w-auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'provex',style:'font-weight:900;font-size:1.6rem;color:#FACC15'}))">
-    </a>
-    <div class="hidden md:block text-xs text-white/60 font-semibold tracking-wider uppercase ml-2">tienda y despensa</div>
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:linear-gradient(135deg,#1E40AF 0%,#1E3A8A 50%,#0F172A 100%)">
+  <div class="text-center">
+    <img src="brand/logo-claro.png" alt="provex" class="h-14 sm:h-16 mx-auto mb-6" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'provex',style:'font-weight:900;font-size:2.4rem;color:#FACC15'}))">
+    <div class="flex items-center justify-center gap-1.5">
+      <span class="dot-load"></span><span class="dot-load"></span><span class="dot-load"></span>
+    </div>
+  </div>
+</div>
 
-    <div class="flex-1 max-w-xl mx-auto relative">
-      <div class="relative">
-        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input id="search" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white text-slate-800 font-medium outline-none focus:ring-4 focus:ring-provex-acento/30" placeholder="Buscar productos o empresas en provex..." />
+<!-- ============ TOPBAR ============ -->
+<header id="topbar" class="gradient-hero text-white sticky top-0 z-30 shadow-xl hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+    <!-- Fila 1: Logo + botones de accion -->
+    <div class="topbar-row1">
+      <a href="./index.html" id="logoLink" class="flex items-center gap-2 flex-shrink-0">
+        <img src="brand/logo-claro.png" alt="provex" class="h-9 w-auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'provex',style:'font-weight:900;font-size:1.6rem;color:#FACC15'}))">
+      </a>
+      <div class="hidden md:block text-xs text-white/60 font-semibold tracking-wider uppercase ml-2">tienda y despensa</div>
+
+      <!-- Buscador (solo desktop, en fila 1) -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-auto relative">
+        <div class="relative w-full">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="search" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white text-slate-800 font-medium outline-none focus:ring-4 focus:ring-provex-acento/30" placeholder="Buscar productos en provex..." />
+        </div>
+      </div>
+
+      <!-- Selectores (solo desktop, en fila 1) -->
+      <select id="filtroRubro" class="hidden md:block bg-white text-slate-800 font-semibold text-sm rounded-lg px-3 py-2.5 outline-none">
+        <option value="">Todos los rubros</option>
+      </select>
+      <select id="filtroUbicacion" class="hidden md:block bg-white text-slate-800 font-semibold text-sm rounded-lg px-3 py-2.5 outline-none">
+        <option value="">Todo Peru</option>
+      </select>
+
+      <!-- Botones de accion compactos -->
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <a id="btnUnirse" href="https://wa.me/51933844790?text=Hola,%20quiero%20integrar%20mi%20catalogo%20en%20provex" target="_blank" class="topbar-mini" title="Unirse a provex" aria-label="Unirse a provex" style="background:var(--provex-acento);color:var(--provex-oscuro);border-color:var(--provex-acento)">
+          <i data-lucide="store"></i>
+        </a>
+        <button id="btnCompartirTienda" class="topbar-mini" title="Compartir provex" aria-label="Compartir tienda">
+          <i data-lucide="share-2"></i>
+        </button>
+        <button id="btnInstalarApp" class="topbar-mini" title="Instalar provex como app" aria-label="Instalar app">
+          <i data-lucide="download"></i>
+        </button>
+        <button id="btnCart" class="relative bg-provex-acento text-provex-oscuro font-bold px-3 sm:px-4 py-2.5 rounded-lg flex items-center gap-2 hover:bg-yellow-300 transition">
+          <i data-lucide="shopping-cart"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-provex-oscuro text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+        </button>
       </div>
     </div>
 
-    <select id="filtroRubro" class="bg-white text-slate-800 font-semibold text-sm rounded-lg px-3 py-2.5 outline-none">
-      <option value="">Todos los rubros</option>
-    </select>
+    <!-- Fila 2 (Mobile): Selectores en 2 columnas -->
+    <div class="topbar-row2 grid-cols-2 gap-2">
+      <select id="filtroRubroMobile" class="bg-white text-slate-800 font-semibold text-sm rounded-lg px-3 py-2.5 outline-none">
+        <option value="">Todos los rubros</option>
+      </select>
+      <select id="filtroUbicacionMobile" class="bg-white text-slate-800 font-semibold text-sm rounded-lg px-3 py-2.5 outline-none">
+        <option value="">Todo Peru</option>
+      </select>
+    </div>
 
-    <button id="btnCart" class="relative bg-provex-acento text-provex-oscuro font-bold px-4 py-2.5 rounded-lg flex items-center gap-2 hover:bg-yellow-300 transition">
-      <i data-lucide="shopping-cart"></i>
-      <span class="hidden sm:inline">Carrito</span>
-      <span id="cartCount" class="absolute -top-2 -right-2 bg-provex-oscuro text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
-    </button>
+    <!-- Fila 3 (Mobile): Buscador 100% -->
+    <div class="topbar-row3">
+      <div class="relative">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input id="searchMobile" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white text-slate-800 font-medium outline-none focus:ring-4 focus:ring-provex-acento/30" placeholder="Buscar productos en provex..." />
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- ============ ESTADO VACIO (SIN CATALOGO) ============ -->
-<section id="emptyState" class="min-h-screen flex items-center justify-center px-4 py-10 gradient-hero hero-pattern">
+<!-- ============ MODAL INSTALAR APP ============ -->
+<div id="modalInstalarApp" class="modal-backdrop hidden">
+  <div class="card p-6" style="max-width:480px">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="download" style="color:var(--provex-primario)"></i> Instalar provex como app</h3>
+      <button id="btnCerrarInstalarApp" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" style="width:22px;height:22px"></i></button>
+    </div>
+    <div id="instalarPromptWrap" class="hidden mb-4">
+      <button id="btnInstalarNativo" class="btn-primary w-full px-4 py-3 rounded-lg flex items-center justify-center gap-2">
+        <i data-lucide="download"></i> Instalar ahora
+      </button>
+    </div>
+    <div class="space-y-4">
+      <div class="border-l-4 border-provex-primario pl-3">
+        <h4 class="font-bold flex items-center gap-2"><i data-lucide="smartphone" style="width:18px;height:18px;color:var(--provex-primario)"></i> Android (Chrome)</h4>
+        <ol class="text-sm text-slate-600 list-decimal ml-5 mt-1 space-y-0.5">
+          <li>Toca el menu (3 puntos arriba a la derecha).</li>
+          <li>Selecciona <strong>“Anadir a pantalla de inicio”</strong> o <strong>“Instalar aplicacion”</strong>.</li>
+          <li>Confirma y abre provex desde tu pantalla de inicio.</li>
+        </ol>
+      </div>
+      <div class="border-l-4 border-provex-primario pl-3">
+        <h4 class="font-bold flex items-center gap-2"><i data-lucide="apple" style="width:18px;height:18px;color:var(--provex-primario)"></i> iPhone (Safari)</h4>
+        <ol class="text-sm text-slate-600 list-decimal ml-5 mt-1 space-y-0.5">
+          <li>Toca el boton <strong>Compartir</strong> (cuadrado con flecha arriba).</li>
+          <li>Selecciona <strong>“Anadir a pantalla de inicio”</strong>.</li>
+          <li>Pulsa <strong>Anadir</strong> y abre provex desde el icono.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ESTADO VACIO ============ -->
+<section id="emptyState" class="min-h-screen flex items-center justify-center px-4 py-10 gradient-hero">
   <div class="max-w-xl w-full text-center">
     <div class="mb-6">
       <img src="brand/logo-claro.png" alt="provex" class="h-16 sm:h-20 mx-auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'provex',style:'font-weight:900;font-size:2.6rem;color:#FACC15'}))">
@@ -120,66 +254,41 @@
         Aun no se ha subido el archivo <code class="bg-white/20 px-1.5 py-0.5 rounded">provex-empresas.json</code> al hosting.
         Puedes cargarlo localmente para probar la tienda, o dirigirte al gestor para crear el catalogo.
       </p>
-
       <div id="dropZone" class="border-2 border-dashed border-white/40 rounded-xl p-6 mb-5 transition cursor-pointer hover:bg-white/10">
         <i data-lucide="upload-cloud" style="width:40px;height:40px;color:var(--provex-acento);display:block;margin:0 auto .5rem"></i>
         <p class="font-bold mb-1">Cargar provex-empresas.json localmente</p>
-        <p class="text-xs text-white/60">Arrastra el archivo aqui o haz clic para seleccionarlo (drag &amp; drop)</p>
+        <p class="text-xs text-white/60">Arrastra el archivo aqui o haz clic para seleccionarlo</p>
         <input type="file" id="fileInput" accept="application/json,.json" class="hidden" />
       </div>
-
       <div class="flex items-center gap-3 justify-center flex-wrap">
         <a href="gestor.html" class="btn-accent px-5 py-3 rounded-lg flex items-center gap-2">
           <i data-lucide="settings-2"></i> Abrir gestor de empresas
         </a>
-        <button id="btnRetryFetch" class="btn-ghost text-sm px-4 py-3 rounded-lg flex items-center gap-2" style="border-color:#fff;color:#fff;background:transparent">
+        <button id="btnRetryFetch" class="text-sm px-4 py-3 rounded-lg flex items-center gap-2 font-bold border-2 border-white text-white hover:bg-white hover:text-provex-primario transition">
           <i data-lucide="refresh-cw"></i> Reintentar lectura
         </button>
       </div>
-
-      <p class="text-white/50 text-xs mt-6 flex items-center justify-center gap-1">
-        <i data-lucide="info" style="width:14px;height:14px"></i>
-        El catalogo cargado en local se guarda en tu navegador (LocalForage) solo para pruebas.
-      </p>
     </div>
   </div>
 </section>
 
-<!-- ============ MAIN STORE ============ -->
+<!-- ============ MAIN TIENDA ============ -->
 <main id="storeMain" class="hidden">
 
-  <!-- HERO -->
-  <section class="gradient-hero hero-pattern text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div class="max-w-3xl">
-        <span class="chip mb-3" style="background:var(--provex-acento);color:var(--provex-oscuro)"><i data-lucide="sparkles"></i> Despensa inteligente de provex</span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-3">Todo lo que tu despensa necesita, en un solo lugar.</h1>
-        <p class="text-white/85 text-base sm:text-lg mb-4">Vitrina unificada de empresas aliadas y propias. Compra de varias marcas en un solo carrito y pide por WhatsApp con un solo toque.</p>
-        <div class="flex items-center gap-3 flex-wrap text-sm text-white/70">
-          <span class="flex items-center gap-1"><i data-lucide="truck"></i> Cobertura por zonas</span>
-          <span class="flex items-center gap-1"><i data-lucide="message-circle"></i> Pedido directo WhatsApp</span>
-          <span class="flex items-center gap-1"><i data-lucide="shield-check"></i> Empresas verificadas</span>
-        </div>
+  <!-- SLIDER PRINCIPAL (ancho completo, sin margenes) -->
+  <section class="w-full">
+    <div id="sliderWrap" class="slider-wrap">
+      <div id="sliderTrack" class="slider-track"></div>
+      <div class="slider-arrows">
+        <button class="slider-arrow" id="sliderPrev" aria-label="Anterior"><i data-lucide="chevron-left" style="width:24px;height:24px"></i></button>
+        <button class="slider-arrow" id="sliderNext" aria-label="Siguiente"><i data-lucide="chevron-right" style="width:24px;height:24px"></i></button>
       </div>
+      <div class="slider-dots" id="sliderDots"></div>
     </div>
   </section>
 
-  <!-- EMPRESAS -->
+  <!-- PRODUCTOS HOME -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-    <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
-      <div>
-        <h2 class="text-2xl font-extrabold flex items-center gap-2"><i data-lucide="store" style="color:var(--provex-primario)"></i> Vitrina de empresas</h2>
-        <p class="text-sm text-slate-500" id="countEmpresasLabel">0 empresas activas</p>
-      </div>
-      <div class="text-xs text-slate-500 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span> Catalogo en vivo
-      </div>
-    </div>
-    <div id="gridEmpresas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  </section>
-
-  <!-- PRODUCTOS DESTACADOS -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
     <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
       <div>
         <h2 class="text-2xl font-extrabold flex items-center gap-2"><i data-lucide="package" style="color:var(--provex-primario)"></i> Productos disponibles</h2>
@@ -189,8 +298,8 @@
     <div id="gridProductos" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     <div id="noResultados" class="text-center py-10 text-slate-400 hidden">
       <i data-lucide="search-x" style="width:48px;height:48px;display:block;margin:0 auto .5rem"></i>
-      <p class="font-semibold">No encontramos productos o empresas con ese filtro</p>
-      <p class="text-sm">Prueba con otra palabra o cambia el rubro.</p>
+      <p class="font-semibold">No encontramos productos con ese filtro</p>
+      <p class="text-sm">Prueba con otra palabra, cambia el rubro o la ubicacion.</p>
     </div>
   </section>
 
@@ -203,15 +312,197 @@
       </div>
       <div>
         <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider">Empresas</h4>
-        <p class="text-sm">Forma parte de la red de empresas aliadas de provex. Contactanos para integrar tu catalogo.</p>
+        <p class="text-sm mb-3">Forma parte de la red de empresas aliadas de provex. Contactanos para integrar tu catalogo.</p>
+        <a href="https://wa.me/51933844790?text=Hola,%20quiero%20integrar%20mi%20catalogo%20en%20provex" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-bold text-sm transition" style="background:#25D366;color:#fff">
+          <span class="svg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zM12.05 20.16h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.41-.56-.42l-.48-.01c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></span>
+          Integrar mi catalogo
+        </a>
       </div>
       <div>
-        <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider">Tecnologia</h4>
-        <p class="text-sm">provex forma parte del ecosistema KOSTHER ONLINE. Powered by LocalForage + Tailwind.</p>
+        <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider">Compra Directa</h4>
+        <p class="text-sm">Conecta sin intermediarios con productores y marcas locales. Coordina tu entrega y pago directamente por WhatsApp.</p>
       </div>
     </div>
     <div class="border-t border-white/10 py-4 text-center text-xs text-white/50">provex · tienda y despensa · todos los derechos reservados</div>
   </footer>
+</main>
+
+<!-- ============ VISTA DETALLE DE PRODUCTO ============ -->
+<main id="productoView" class="hidden min-h-screen">
+  <header class="sticky top-0 z-30 text-white shadow-xl" id="prodHeader" style="background:var(--emp-primario)">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="btnVolverProd" class="flex items-center gap-2 text-white font-bold hover:bg-white/10 px-3 py-2 rounded-lg transition">
+        <i data-lucide="arrow-left"></i> Volver a provex
+      </button>
+      <button id="btnCartProd" class="relative px-3 py-2 rounded-lg font-bold flex items-center gap-2" style="background:var(--emp-acento);color:var(--emp-oscuro)">
+        <i data-lucide="shopping-cart"></i>
+        <span class="hidden sm:inline">Carrito</span>
+        <span id="cartCountProd" class="absolute -top-2 -right-2 bg-provex-oscuro text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Foto limpia con badge sutil -->
+      <div class="relative rounded-2xl overflow-hidden shadow-sm" style="background:var(--emp-neutral)">
+        <div class="aspect-square flex items-center justify-center" id="prodFotoBox">
+          <i data-lucide="image" style="color:#94a3b8;width:64px;height:64px"></i>
+        </div>
+        <span id="prodFotoBadge" class="absolute top-3 left-3 chip shadow-sm"></span>
+      </div>
+      <!-- Info: jerarquia de titulo + chips debajo -->
+      <div class="space-y-4">
+        <div>
+          <h1 id="prodNombre" class="text-2xl sm:text-3xl font-extrabold leading-tight" style="color:var(--emp-oscuro)">Nombre producto</h1>
+          <div class="flex items-center gap-1.5 flex-wrap mt-2">
+            <span id="prodPresentacionChip" class="chip" style="background:var(--emp-neutral);color:var(--emp-oscuro);border:1px solid #e2e8f0"></span>
+            <span id="prodRubroChip" class="chip" style="background:var(--emp-acento);color:var(--emp-oscuro)"></span>
+            <span id="prodDispoChip" class="chip"></span>
+          </div>
+        </div>
+        <div class="card p-4" style="border-color:var(--emp-primario)">
+          <p id="prodDescripcion" class="text-sm text-slate-600 mb-3"></p>
+          <div class="flex items-end gap-3 flex-wrap">
+            <div>
+              <div class="text-xs text-slate-500 uppercase font-bold tracking-wider">Precio</div>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <div class="text-3xl font-extrabold" style="color:var(--emp-primario)" id="prodPrecio">S/ 0.00</div>
+                <span id="prodPrecioTachado" class="text-sm text-slate-400 line-through hidden"></span>
+                <span id="prodAhorroBadge" class="chip hidden" style="background:#dcfce7;color:#16a34a"></span>
+              </div>
+            </div>
+            <div id="prodMayoristaNota" class="hidden text-xs text-slate-500 pb-1"></div>
+          </div>
+          <ul id="prodBullets" class="mt-3 space-y-1.5"></ul>
+        </div>
+        <!-- Selector visual de packs -->
+        <div id="packsSelector" class="grid grid-cols-2 gap-2 hidden"></div>
+        <!-- CTA principal con precio + microcopy -->
+        <div>
+          <div class="flex gap-2 flex-wrap">
+            <button id="btnAgregarCarrito" class="btn-ghost h-12 px-4 rounded-xl flex items-center justify-center gap-2 flex-1 min-w-[150px]" title="Agregar al carrito" aria-label="Agregar al carrito">
+              <span class="svg-ico" style="width:20px;height:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
+              <span id="ctaAgregarTexto">Agregar</span>
+            </button>
+            <button id="btnComprarWhatsApp" class="btn-primary h-12 px-4 rounded-xl flex items-center justify-center gap-2 flex-1 min-w-[150px]" title="Pedir por WhatsApp" aria-label="Pedir por WhatsApp">
+              <span class="svg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zM12.05 20.16h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.41-.56-.42l-.48-.01c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></span>
+              <span id="ctaWaTexto" class="hidden sm:inline">Pedir por WhatsApp</span>
+            </button>
+            <button id="btnCompartirProducto" class="h-12 w-12 flex items-center justify-center rounded-xl flex-shrink-0 font-bold" style="background:transparent;border:2px solid var(--emp-primario);color:var(--emp-primario)" title="Compartir producto" aria-label="Compartir producto">
+              <i data-lucide="share-2" style="width:20px;height:20px"></i>
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 flex items-center gap-1">
+            <i data-lucide="shield-check" style="width:14px;height:14px;color:#16a34a"></i>
+            <span id="ctaMicrocopyTexto"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta de la empresa -->
+    <section class="mt-8">
+      <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2" style="color:var(--emp-oscuro)"><i data-lucide="store" style="color:var(--emp-primario)"></i> Empresa</h2>
+      <div class="card p-5" style="border-color:var(--emp-primario)">
+        <div class="flex items-start gap-4 flex-wrap">
+          <div class="w-20 h-20 rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0" style="background:var(--emp-primario)" id="empLogoBox">
+            <span class="text-white font-extrabold text-3xl">P</span>
+          </div>
+          <div class="flex-1 min-w-[240px]">
+            <h3 id="empNombre" class="text-xl font-extrabold" style="color:var(--emp-oscuro)">Empresa</h3>
+            <p id="empEslogan" class="text-sm font-semibold" style="color:var(--emp-primario)">Eslogan</p>
+            <p id="empDescripcion" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3" id="empUbicaciones"></div>
+        <div class="flex flex-wrap gap-2 mt-3" id="empRedes"></div>
+        <button id="btnVerCatalogo" class="btn-primary mt-4 px-4 py-3 rounded-lg flex items-center gap-2 font-bold w-full sm:w-auto">
+          <i data-lucide="grid-3x3"></i> Ver catalogo de <span id="btnVerCatalogoNombre"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tambien te puede interesar -->
+    <section class="mt-8" id="recomendadosSection">
+      <h2 class="text-xl font-extrabold mb-4 flex items-center gap-2" style="color:var(--emp-oscuro)">
+        <i data-lucide="sparkles" style="color:var(--emp-primario)"></i> Tambien te puede interesar
+      </h2>
+      <div id="recomendadosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+  </div>
+
+  <!-- Barra sticky mobile: resumen del producto + accion al hacer scroll -->
+  <div id="stickyBarMobile" class="fixed bottom-0 inset-x-0 z-40 lg:hidden hidden">
+    <div class="bg-white border-t border-slate-200 px-4 py-3 flex items-center gap-3" style="box-shadow:0 -6px 24px rgba(15,23,42,.10)">
+      <div class="flex-1 min-w-0">
+        <div class="font-bold text-sm truncate" id="stickyNombre"></div>
+        <div class="text-xs text-slate-500" id="stickyPrecio"></div>
+      </div>
+      <button id="btnStickyAgregar" class="px-4 py-2.5 rounded-lg text-sm flex items-center gap-1.5 flex-shrink-0" style="background:var(--emp-primario);color:#fff;font-weight:700" title="Agregar al carrito" aria-label="Agregar al carrito">
+        <span class="svg-ico" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
+        <span id="ctaStickyTexto">Agregar</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ VISTA CATALOGO DE EMPRESA ============ -->
+<main id="empresaView" class="hidden min-h-screen">
+  <header class="sticky top-0 z-30 text-white shadow-xl" id="empHeader" style="background:var(--emp-primario)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button id="btnVolverEmp" class="flex items-center gap-2 text-white font-bold hover:bg-white/10 px-3 py-2 rounded-lg transition">
+        <i data-lucide="arrow-left"></i> Volver a provex
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="btnCompartirCatalogo" class="flex items-center gap-2 text-white font-bold hover:bg-white/10 px-3 py-2 rounded-lg transition" title="Compartir catalogo" aria-label="Compartir catalogo">
+          <i data-lucide="share-2"></i> <span class="hidden sm:inline">Compartir</span>
+        </button>
+        <button id="btnCartEmp" class="relative px-3 py-2 rounded-lg font-bold flex items-center gap-2" style="background:var(--emp-acento);color:var(--emp-oscuro)">
+          <i data-lucide="shopping-cart"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cartCountEmp" class="absolute -top-2 -right-2 bg-provex-oscuro text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner empresa (ancho completo, sin margenes) - picture para mobile/desktop -->
+  <div id="empBanner" class="w-full">
+    <picture>
+      <source media="(max-width: 768px)" srcset="" id="empBannerMobileSrc" />
+      <img id="empBannerImg" class="w-full h-auto block" alt="" />
+    </picture>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Perfil -->
+    <div class="card p-5 -mt-12 sm:-mt-16 relative z-10" style="border-color:var(--emp-primario)">
+      <div class="flex items-start gap-4 flex-wrap">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden flex items-center justify-center flex-shrink-0 border-4 border-white shadow-lg" style="background:var(--emp-primario)" id="empViewLogoBox">
+          <span class="text-white font-extrabold text-4xl">P</span>
+        </div>
+        <div class="flex-1 min-w-[240px]">
+          <h1 id="empViewNombre" class="text-2xl sm:text-3xl font-extrabold" style="color:var(--emp-oscuro)">Empresa</h1>
+          <p id="empViewEslogan" class="text-base font-semibold" style="color:var(--emp-primario)">Eslogan</p>
+          <p id="empViewDescripcion" class="text-sm text-slate-600 mt-2"></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4" id="empViewUbicaciones"></div>
+      <div class="flex flex-wrap gap-2 mt-3" id="empViewRedes"></div>
+    </div>
+
+    <!-- Catalogo -->
+    <h2 class="text-xl font-extrabold mt-8 mb-4 flex items-center gap-2" style="color:var(--emp-oscuro)">
+      <i data-lucide="package" style="color:var(--emp-primario)"></i> Catalogo de productos
+      <span id="empViewCount" class="chip" style="background:var(--emp-acento);color:var(--emp-oscuro)">0</span>
+    </h2>
+    <div id="empViewProductos" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    <div id="empViewEmpty" class="text-center py-10 text-slate-400 hidden">
+      <i data-lucide="package-x" style="width:48px;height:48px;display:block;margin:0 auto .5rem"></i>
+      <p class="font-semibold">Esta empresa aun no registra productos</p>
+    </div>
+  </div>
 </main>
 
 <!-- ============ DRAWER CARRITO ============ -->
@@ -227,60 +518,35 @@
   <div class="sticky bottom-0 bg-white border-t border-slate-200 p-4 space-y-2" id="cartFooter"></div>
 </aside>
 
-<!-- ============ MODAL EMPRESA (catalogo completo) ============ -->
-<div id="modalEmpresa" class="modal-backdrop hidden">
-  <div class="card w-full max-w-4xl max-h-[90vh] overflow-auto">
-    <div id="modalEmpresaHeader" class="sticky top-0 px-5 py-4 flex items-center justify-between text-white" style="background:var(--provex-primario)">
-      <div class="flex items-center gap-3 min-w-0">
-        <div id="modalEmpresaLogo" class="w-12 h-12 rounded-lg overflow-hidden flex items-center justify-center flex-shrink-0" style="background:#fff"></div>
-        <div class="min-w-0">
-          <h3 id="modalEmpresaNombre" class="text-lg font-extrabold truncate">Empresa</h3>
-          <p id="modalEmpresaEslogan" class="text-sm text-white/80 truncate">Eslogan</p>
-        </div>
-      </div>
-      <button id="btnCloseEmpresa" class="text-white/80 hover:text-white"><i data-lucide="x" style="width:24px;height:24px"></i></button>
-    </div>
-    <div class="p-5">
-      <div class="flex items-center gap-3 mb-4 flex-wrap">
-        <span id="modalEmpresaRubro" class="chip" style="background:#e0e7ff;color:var(--provex-primario)">Rubro</span>
-        <span id="modalEmpresaZona" class="chip" style="background:#f1f5f9;color:#334155"><i data-lucide="map-pin"></i> Zona</span>
-        <div id="modalEmpresaRedes" class="flex items-center gap-2"></div>
-      </div>
-      <p id="modalEmpresaDescripcion" class="text-sm text-slate-600 mb-4"></p>
-      <div class="flex items-center justify-between mb-3">
-        <h4 class="font-bold text-sm uppercase tracking-wider text-provex-primario">Catalogo completo</h4>
-        <span id="modalEmpresaCount" class="chip" style="background:var(--provex-acento);color:var(--provex-oscuro)">0</span>
-      </div>
-      <div id="modalEmpresaProductos" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-    </div>
-  </div>
-</div>
-
 <!-- ============ TOAST ============ -->
 <div id="toast" class="toast"><i data-lucide="check-circle"></i> <span id="toastMsg">Guardado</span></div>
 
 <script>
-/* =========================================================
-   provex · tienda publica
-   ========================================================= */
+// ==================== APP provex tienda ====================
 const store = localforage.createInstance({ name: 'provex', storeName: 'tienda' });
-const RUBROS_DEFAULT = ['Bebidas','Abarrotes','Snacks','Limpieza','Lacteos','Frutas y Verduras','Carnes y Embutidos','Panaderia','Otros'];
 
 let state = {
-  data: null,        // { empresas:[] }  (de provex-empresas.json)
-  empresas: [],      // activas
-  productos: [],     // aplanados con empresa
+  data: null,
+  empresas: [],
+  productos: [],
   rubros: [],
-  carrito: [],       // { id, empresaId, empresaNombre, nombre, presentacion, precio, cantidad, whatsapp }
+  ubicaciones: [],
+  carrito: [],
+  ads: [],
   filtroRubro: '',
+  filtroUbicacion: '',
   query: '',
-  empresaAbierta: null,
+  vista: 'home', // 'home' | 'producto' | 'empresa'
+  empresaActual: null,
+  productoActual: null,
+  sliderIndex: 0,
+  sliderTimer: null,
 };
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const uid = () => 'id-' + Math.random().toString(36).slice(2,10);
-const escapeHtml = (s) => (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escapeHtml = (s) => (s||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast = (msg) => {
   $('#toastMsg').textContent = msg;
   $('#toast').classList.add('show');
@@ -291,15 +557,182 @@ const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
 const normalizarWhatsApp = (w) => (w||'').replace(/[^0-9]/g,'');
 const urlWhatsApp = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
-/* ---------- Carga de datos ---------- */
+// ============ Helper: resolver foto de producto (.jpg automatico) ============
+function resolverFotoProducto(basePath, foto) {
+  if (!foto) return '';
+  const limpio = String(foto).trim();
+  // Si ya termina en .jpg, .jpeg, .png o .webp, usar tal cual
+  if (/\.(jpe?g|png|webp)$/i.test(limpio)) {
+    return `${basePath||''}products/${limpio}`;
+  }
+  // Si no, agregar .jpg
+  return `${basePath||''}products/${limpio}.jpg`;
+}
+
+// ============ SVGs inline de marcas (Instagram, Facebook, TikTok, WhatsApp) ============
+const SVG_WHATSAPP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zM12.05 20.16h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.41-.56-.42l-.48-.01c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
+const SVG_INSTAGRAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.5.01-4.74.07-.91.04-1.4.2-1.73.32-.43.17-.74.37-1.07.7-.33.33-.53.64-.7 1.07-.12.33-.28.82-.32 1.73-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.04.91.2 1.4.32 1.73.17.43.37.74.7 1.07.33.33.64.53 1.07.7.33.12.82.28 1.73.32 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.91-.04 1.4-.2 1.73-.32.43-.17.74-.37 1.07-.7.33-.33.53-.64.7-1.07.12-.33.28-.82.32-1.73.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.91-.2-1.4-.32-1.73-.17-.43-.37-.74-.7-1.07-.33-.33-.64-.53-1.07-.7-.33-.12-.82-.28-1.73-.32-1.24-.06-1.59-.07-4.74-.07zm0 2.76a5.46 5.46 0 1 1 0 10.92 5.46 5.46 0 0 1 0-10.92zm0 9a3.54 3.54 0 1 0 0-7.08 3.54 3.54 0 0 0 0 7.08zm6.95-9.18a1.27 1.27 0 1 1-2.55 0 1.27 1.27 0 0 1 2.55 0z"/></svg>';
+const SVG_TIKTOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.14v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .58.06.85.13v-3.2a6.04 6.04 0 0 0-.85-.06A6.06 6.06 0 1 0 12.5 22a6.06 6.06 0 0 0 6.06-6.06V8.4a8.04 8.04 0 0 0 4.71 1.52V6.69h-1.68z"/></svg>';
+const SVG_FACEBOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.9h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>';
+
+function chipRed(tipo, href, bg, fg, label) {
+  const ico = ({whatsapp:SVG_WHATSAPP, instagram:SVG_INSTAGRAM, tiktok:SVG_TIKTOK, facebook:SVG_FACEBOOK})[tipo] || '';
+  return `<a href="${href}" target="_blank" class="chip" style="background:${bg};color:${fg}"><span class="svg-ico">${ico}</span> ${label}</a>`;
+}
+function redesEmpresaHtml(emp) {
+  const c = emp.colores || {};
+  const arr = [];
+  if (emp.contacto?.whatsapp) arr.push(chipRed('whatsapp', urlWhatsApp(normalizarWhatsApp(emp.contacto.whatsapp),'Hola, vi su tienda en provex'), c.acento||'#FACC15', c.oscuro||'#0F172A', 'WhatsApp'));
+  if (emp.contacto?.instagram) arr.push(chipRed('instagram', escapeHtml(emp.contacto.instagram), '#E1306C', '#fff', 'Instagram'));
+  if (emp.contacto?.tiktok) arr.push(chipRed('tiktok', escapeHtml(emp.contacto.tiktok), '#000', '#fff', 'TikTok'));
+  if (emp.contacto?.facebook) arr.push(chipRed('facebook', escapeHtml(emp.contacto.facebook), '#1877F2', '#fff', 'Facebook'));
+  if (emp.contacto?.web) arr.push(`<a href="${escapeHtml(emp.contacto.web)}" target="_blank" class="chip" style="background:${c.oscuro||'#0F172A'};color:#fff"><i data-lucide="globe"></i> Web</a>`);
+  return arr.length ? arr.join('') : '<span class="text-xs text-slate-400">Sin redes</span>';
+}
+
+// ============ PWA: Web App Manifest dinamico + beforeinstallprompt ============
+let deferredInstallPrompt = null;
+function inyectarManifest() {
+  try {
+    const manifest = {
+      name: 'provex · tienda y despensa',
+      short_name: 'provex',
+      description: 'Tienda y despensa inteligente de provex.',
+      start_url: './index.html',
+      display: 'standalone',
+      background_color: '#F8FAFC',
+      theme_color: '#1E40AF',
+      icons: [
+        { src: 'brand/favicon.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+        { src: 'brand/favicon.png', sizes: '192x192', type: 'image/png', purpose: 'any' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = url;
+    document.head.appendChild(link);
+    // theme-color meta
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = '#1E40AF';
+    document.head.appendChild(meta);
+  } catch(e) { /* noop */ }
+}
+function registrarServiceWorkerPWA() {
+  // SW via Blob URL para permitir instalacion PWA en entornos sin sw.js
+  if (!('serviceWorker' in navigator)) return;
+  const swCode = `
+    const CACHE = 'provex-v1';
+    self.addEventListener('install', (e) => self.skipWaiting());
+    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+    self.addEventListener('fetch', (e) => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
+          if (resp && e.request.method === 'GET' && e.request.url.startsWith('http')) {
+            const copy = resp.clone();
+            caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});
+          }
+          return resp;
+        }).catch(() => caches.match(e.request)))
+      );
+    });
+  `;
+  try {
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url).catch(() => {});
+  } catch(e) { /* noop */ }
+}
+function setupPWA() {
+  inyectarManifest();
+  registrarServiceWorkerPWA();
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if ($('#instalarPromptWrap')) $('#instalarPromptWrap').classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if ($('#instalarPromptWrap')) $('#instalarPromptWrap').classList.add('hidden');
+    toast('provex instalada');
+  });
+}
+function mostrarModalInstalar() {
+  $('#modalInstalarApp').classList.remove('hidden');
+  if (deferredInstallPrompt) $('#instalarPromptWrap').classList.remove('hidden');
+  else $('#instalarPromptWrap').classList.add('hidden');
+  refreshIcons();
+}
+function cerrarModalInstalar() { $('#modalInstalarApp').classList.add('hidden'); }
+async function instalarAppNativo() {
+  if (!deferredInstallPrompt) { toast('Instalacion no disponible en este navegador'); return; }
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  if (choice && choice.outcome === 'accepted') toast('provex instalada');
+  deferredInstallPrompt = null;
+  if ($('#instalarPromptWrap')) $('#instalarPromptWrap').classList.add('hidden');
+}
+
+// ============ Compartir (navigator.share + fallback clipboard) ============
+async function compartirContenido(titulo, texto, url) {
+  const shareData = { title: titulo, text: texto };
+  if (url) shareData.url = url;
+  if (navigator.share) {
+    try { await navigator.share(shareData); return true; }
+    catch (err) { if (err.name === 'AbortError') return false; }
+  }
+  // Fallback: copiar al portapapeles
+  const full = url ? `${texto} ${url}` : texto;
+  try {
+    await navigator.clipboard.writeText(full);
+    toast('Enlace copiado al portapapeles');
+  } catch (e) {
+    // Ultimo recurso: textarea temporal
+    const ta = document.createElement('textarea');
+    ta.value = full; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Enlace copiado'); } catch (_) { toast('No se pudo copiar'); }
+    document.body.removeChild(ta);
+  }
+  return true;
+}
+async function compartirTienda() {
+  const url = window.location.origin ? window.location.origin + window.location.pathname.replace(/index\.html$/, '') + 'index.html' : 'https://provex';
+  await compartirContenido('provex · tienda y despensa', 'Mira la tienda provex, todo para tu despensa en un solo lugar:', url);
+}
+async function compartirProducto(emp, p) {
+  const slug = p.slug || slugify(p.nombre);
+  const baseUrl = window.location.href.split('?')[0];
+  const url = `${baseUrl}?producto=${encodeURIComponent(slug)}`;
+  const titulo = `${p.nombre}${p.presentacion?` (${p.presentacion})`:''} · ${emp.nombre}`;
+  const descCorta = (p.descripcion || '').slice(0, 120);
+  const texto = `Mira este producto en provex: ${p.nombre}${p.presentacion?` (${p.presentacion})`:''} de ${emp.nombre}. Precio: S/ ${(p.precio||0).toFixed(2)}.${descCorta?` ${descCorta}`:''}`;
+  await compartirContenido(titulo, texto, url);
+}
+async function compartirCatalogo(emp) {
+  const baseUrl = window.location.href.split('?')[0];
+  const url = `${baseUrl}?empresa=${encodeURIComponent(emp.slug)}`;
+  const titulo = `Catalogo de ${emp.nombre} en provex`;
+  const texto = `Mira el catalogo de ${emp.nombre} en provex. ${emp.eslogan||''}`;
+  await compartirContenido(titulo, texto, url);
+}
+
+// ============ Carga de datos ============
 async function cargarDesdeFetch() {
   try {
-    const res = await fetch('./provex-empresas.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('No existe');
-    const obj = await res.json();
+    const [resEmp, resAds] = await Promise.all([
+      fetch('./provex-empresas.json', { cache: 'no-store' }),
+      fetch('./provex-ads.json', { cache: 'no-store' }).catch(() => null)
+    ]);
+    if (!resEmp.ok) throw new Error('No existe provex-empresas.json');
+    const obj = await resEmp.json();
     state.data = obj;
-    // Guardar en LocalForage como respaldo
+    if (resAds && resAds.ok) {
+      try { state.ads = (await resAds.json()).anuncios || []; } catch(e) { state.ads = []; }
+    }
     await store.setItem('catalogo', obj);
+    if (state.ads.length) await store.setItem('ads', state.ads);
     aplicarDatos(obj);
     return true;
   } catch (err) {
@@ -308,8 +741,10 @@ async function cargarDesdeFetch() {
 }
 async function cargarDesdeLocal() {
   const obj = await store.getItem('catalogo');
+  const ads = await store.getItem('ads');
   if (obj && obj.empresas) {
     state.data = obj;
+    if (Array.isArray(ads)) state.ads = ads;
     aplicarDatos(obj);
     return true;
   }
@@ -326,16 +761,27 @@ async function cargarDesdeArchivo(file) {
         await store.setItem('catalogo', obj);
         aplicarDatos(obj);
         resolve(true);
-      } catch (err) {
-        reject(err);
-      }
+      } catch (err) { reject(err); }
     };
     reader.onerror = () => reject(reader.error);
     reader.readAsText(file);
   });
 }
+async function cargarAdsDesdeArchivo(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      try {
+        const obj = JSON.parse(e.target.result);
+        state.ads = obj.anuncios || obj || [];
+        await store.setItem('ads', state.ads);
+        resolve(true);
+      } catch (err) { reject(err); }
+    };
+    reader.readAsText(file);
+  });
+}
 
-/* ---------- Aplicar datos y renderizar ---------- */
 function aplicarDatos(obj) {
   const todas = obj.empresas || [];
   state.empresas = todas.filter(e => e.activa !== false);
@@ -347,193 +793,678 @@ function aplicarDatos(obj) {
       empresaSlug: emp.slug,
       empresaColores: emp.colores,
       empresaWhatsapp: emp.contacto?.whatsapp || '',
+      empresaWeb: emp.contacto?.web || '',
+      basePath: emp.basePath || '',
+      categorias: emp.categorias || [],
     }))
   );
   state.rubros = [...new Set(state.empresas.map(e => e.rubro).filter(Boolean))];
-  // Llenar filtro rubro
-  const sel = $('#filtroRubro');
-  sel.innerHTML = '<option value="">Todos los rubros</option>' + state.rubros.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-  // Mostrar main
+  state.ubicaciones = [];
+  state.empresas.forEach(e => (e.ubicaciones||[]).forEach(u => {
+    const key = `${u.departamento}|${u.provincia}`;
+    if (!state.ubicaciones.find(x => x.key === key)) state.ubicaciones.push({ key, departamento: u.departamento, provincia: u.provincia });
+  }));
+  // Llenar filtros (desktop y mobile)
+  const optsRubro = '<option value="">Todos los rubros</option>' + state.rubros.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+  const optsUbi = '<option value="">Todo Peru</option>' + state.ubicaciones.sort((a,b) => a.departamento.localeCompare(b.departamento)).map(u => `<option value="${escapeHtml(u.key)}">${escapeHtml(u.departamento)} · ${escapeHtml(u.provincia)}</option>`).join('');
+  $('#filtroRubro').innerHTML = optsRubro;
+  $('#filtroUbicacion').innerHTML = optsUbi;
+  if ($('#filtroRubroMobile')) $('#filtroRubroMobile').innerHTML = optsRubro;
+  if ($('#filtroUbicacionMobile')) $('#filtroUbicacionMobile').innerHTML = optsUbi;
+  // NOTA: no revelar #storeMain aqui; el enrutamiento inicial decide que vista mostrar
+  // (evita el parpadeo del home al entrar por ?empresa= / ?producto=)
+  $('#countProductosLabel').textContent = state.productos.length + ' productos';
+  buildSlider();
+  renderProductos();
+  refreshIcons();
+}
+// Revela la vista home (topbar + tienda) una vez resuelto el enrutamiento inicial
+function mostrarHome() {
   $('#emptyState').classList.add('hidden');
   $('#topbar').classList.remove('hidden');
   $('#storeMain').classList.remove('hidden');
-  $('#countEmpresasLabel').textContent = state.empresas.length + ' empresas activas';
-  $('#countProductosLabel').textContent = state.productos.length + ' productos';
-  render();
-  refreshIcons();
-  // Drag & drop seguir activo en dropZone (solo en empty state)
+  $('#stickyBarMobile').classList.add('hidden');
+}
+// Oculta el preloader con transicion y lo elimina del DOM
+function ocultarPreloader() {
+  const pl = $('#preloader');
+  if (!pl) return;
+  pl.classList.add('preloader-out');
+  setTimeout(() => { if (pl.parentNode) pl.parentNode.removeChild(pl); }, 400);
 }
 
-/* ---------- Render ---------- */
-function filtrar() {
+// ============ Slider principal (bucle infinito continuo hacia adelante, fix de desbordamiento) ============
+function buildSlider() {
+  const slides = [];
+  // Banner de provex (slide 0)
+  slides.push({
+    tipo: 'provex',
+    mobile: 'brand/banner-mobile.jpg',
+    desktop: 'brand/banner-desktop.jpg',
+    onClick: null,
+  });
+  // Anuncios activos con destino provex
+  state.ads.filter(a => a.activo !== false && (a.destinos||[]).includes('provex')).forEach(ad => {
+    slides.push({
+      tipo: 'ad',
+      ad,
+      mobile: ad.imagenMobile,
+      desktop: ad.imagenDesktop,
+      onClick: () => ejecutarClicAd(ad),
+    });
+  });
+  // Bucle infinito: clonar ultimo al inicio y primero al final (solo si hay 2+ slides)
+  state.sliderSlides = slides;
+  state.sliderIndex = 1; // arrancamos en el slide real 0 (indice 1 por el clon del ultimo al inicio)
+  state.sliderRealCount = slides.length;
+  state.sliderInfinite = slides.length >= 2;
+  state.isSliding = false; // bandera de bloqueo durante la transicion
+  const track = $('#sliderTrack');
+  let renderSlides = slides;
+  if (state.sliderInfinite) {
+    const last = slides[slides.length - 1];
+    const first = slides[0];
+    renderSlides = [last, ...slides, first];
+  }
+  track.innerHTML = renderSlides.map((s, i) => {
+    const isAd = s.tipo === 'ad';
+    return `
+      <div class="slider-slide${isAd?' is-ad':''}" data-idx="${i}">
+        <picture>
+          <source media="(max-width: 768px)" srcset="${escapeHtml(s.mobile)}" />
+          <source media="(min-width: 769px)" srcset="${escapeHtml(s.desktop)}" />
+          <img src="${escapeHtml(s.desktop)}" alt="${isAd ? 'Anuncio' : 'provex'}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'" />
+        </picture>
+        ${isAd ? '<span class="badge-ad">anuncio</span>' : ''}
+      </div>`;
+  }).join('');
+  // Dots (uno por slide real)
+  const dots = $('#sliderDots');
+  dots.innerHTML = slides.map((_, i) => `<button class="slider-dot ${i===0?'active':''}" data-idx="${i}" aria-label="Slide ${i+1}"></button>`).join('');
+  dots.querySelectorAll('.slider-dot').forEach(d => d.addEventListener('click', () => goToSlide(parseInt(d.dataset.idx))));
+  // Clic en slide
+  track.querySelectorAll('.slider-slide').forEach((el, i) => {
+    el.addEventListener('click', () => {
+      if (state.sliderInfinite) {
+        if (renderSlides[i].onClick) renderSlides[i].onClick();
+      } else if (slides[i] && slides[i].onClick) slides[i].onClick();
+    });
+  });
+  // Auto-play
+  if (state.sliderTimer) clearInterval(state.sliderTimer);
+  if (slides.length > 1) {
+    state.sliderTimer = setInterval(() => { if (!state.isSliding) nextSlide(); }, 5000);
+  }
+  // Posicionar sin transicion en el clon inicial
+  if (state.sliderInfinite) {
+    track.classList.add('no-anim');
+    track.style.transform = `translateX(-${state.sliderIndex * 100}%)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+  } else {
+    state.sliderIndex = 0;
+  }
+  // Listener transitionend: remover el anterior (si existe) antes de anadir uno nuevo
+  // Esto evita acumular multiples listeners cada vez que se reconstruye el slider
+  if (state._sliderOnTransitionEndBound) {
+    track.removeEventListener('transitionend', state._sliderOnTransitionEndBound);
+  }
+  state._sliderOnTransitionEndBound = sliderOnTransitionEnd;
+  track.addEventListener('transitionend', sliderOnTransitionEnd);
+  updateSlider();
+}
+function realSliderIndex() {
+  if (!state.sliderInfinite) return state.sliderIndex;
+  return (state.sliderIndex - 1 + state.sliderRealCount) % state.sliderRealCount;
+}
+function sliderOnTransitionEnd(e) {
+  // Solo procesar si el transitionend viene del track (no de hijos)
+  if (e.target !== $('#sliderTrack')) return;
+  const track = $('#sliderTrack');
+  const n = state.sliderRealCount;
+  state.isSliding = false;
+  if (!state.sliderInfinite) return;
+  // Si llegamos al clon del ultimo (indice 0), saltar al ultimo real (indice n) sin animacion
+  if (state.sliderIndex <= 0) {
+    track.classList.add('no-anim');
+    state.sliderIndex = n;
+    track.style.transform = `translateX(-${state.sliderIndex * 100}%)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+  } else if (state.sliderIndex >= n + 1) {
+    // Si llegamos al clon del primero (indice n+1) o nos pasamos, saltar al primero real (indice 1) sin animacion
+    track.classList.add('no-anim');
+    state.sliderIndex = 1 + ((state.sliderIndex - 1) % n);
+    track.style.transform = `translateX(-${state.sliderIndex * 100}%)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+  }
+  $$('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === realSliderIndex()));
+}
+function updateSlider() {
+  const track = $('#sliderTrack');
+  // Normalizar indice dentro de rango valido antes de mover
+  if (state.sliderInfinite) {
+    const n = state.sliderRealCount;
+    // Si el indice se sale del rango [0, n+1], normalizar sin animacion
+    if (state.sliderIndex < 0 || state.sliderIndex > n + 1) {
+      track.classList.add('no-anim');
+      state.sliderIndex = 1 + ((state.sliderIndex - 1 + n) % n);
+      track.style.transform = `translateX(-${state.sliderIndex * 100}%)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+      return;
+    }
+  }
+  track.style.transform = `translateX(-${state.sliderIndex * 100}%)`;
+  $$('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === realSliderIndex()));
+}
+function nextSlide() {
+  if (state.isSliding) return;
+  state.isSliding = true;
+  state.sliderIndex = state.sliderIndex + 1;
+  updateSlider();
+  // Fallback de seguridad: si no se dispara transitionend (imagenes ocultas), liberar bandera
+  clearTimeout(state._slideLockTimer);
+  state._slideLockTimer = setTimeout(() => { state.isSliding = false; }, 800);
+}
+function prevSlide() {
+  if (state.isSliding) return;
+  state.isSliding = true;
+  state.sliderIndex = state.sliderIndex - 1;
+  updateSlider();
+  clearTimeout(state._slideLockTimer);
+  state._slideLockTimer = setTimeout(() => { state.isSliding = false; }, 800);
+}
+function goToSlide(i) {
+  if (state.isSliding) return;
+  state.isSliding = true;
+  if (state.sliderInfinite) state.sliderIndex = i + 1; // saltar al real (indice 1-based)
+  else state.sliderIndex = i;
+  updateSlider();
+  clearTimeout(state._slideLockTimer);
+  state._slideLockTimer = setTimeout(() => { state.isSliding = false; }, 800);
+}
+
+function ejecutarClicAd(ad) {
+  if (ad.clickDest === 'whatsapp') {
+    const num = normalizarWhatsApp(ad.empresaWhatsapp);
+    if (!num) { toast('La empresa no tiene WhatsApp'); return; }
+    const msg = ad.waMensaje || 'Hola, vi su anuncio en provex y quiero informacion';
+    window.open(urlWhatsApp(num, msg), '_blank');
+  } else if (ad.clickDest === 'link' && ad.url) {
+    if (ad.url.startsWith('http')) window.open(ad.url, '_blank');
+    else window.location.href = ad.url;
+  } else if (ad.clickDest === 'catalogo' && ad.empresaSlug) {
+    window.location.href = `index.html?empresa=${encodeURIComponent(ad.empresaSlug)}`;
+  } else if (ad.clickDest === 'producto' && ad.url) {
+    window.location.href = ad.url;
+  }
+}
+
+// ============ Render productos home ============
+function filtrarProductos() {
   const q = state.query.toLowerCase().trim();
   const rubro = state.filtroRubro;
-  const empsF = state.empresas.filter(e => {
-    if (rubro && e.rubro !== rubro) return false;
-    if (q && !(e.nombre||'').toLowerCase().includes(q) && !(e.eslogan||'').toLowerCase().includes(q) && !(e.descripcion||'').toLowerCase().includes(q)) return false;
-    return true;
-  });
-  const prodsF = state.productos.filter(p => {
+  const ubi = state.filtroUbicacion;
+  return state.productos.filter(p => {
     if (rubro) {
       const emp = state.empresas.find(e => e.id === p.empresaId);
       if (!emp || emp.rubro !== rubro) return false;
     }
-    if (q && !(p.nombre||'').toLowerCase().includes(q) && !(p.presentacion||'').toLowerCase().includes(q) && !(p.descripcion||'').toLowerCase().includes(q) && !(p.empresaNombre||'').toLowerCase().includes(q)) return false;
+    if (ubi) {
+      const emp = state.empresas.find(e => e.id === p.empresaId);
+      if (!emp || !(emp.ubicaciones||[]).some(u => `${u.departamento}|${u.provincia}` === ubi)) return false;
+    }
+    if (q) {
+      const blob = ((p.nombre||'') + ' ' + (p.presentacion||'') + ' ' + (p.descripcion||'') + ' ' + (p.empresaNombre||'')).toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
     return true;
   });
-  return { empsF, prodsF };
 }
-function render() {
-  const { empsF, prodsF } = filtrar();
-  $('#countEmpresasLabel').textContent = state.empresas.length + ' empresas activas';
-  $('#countProductosLabel').textContent = state.productos.length + ' productos';
-
-  const gridEmp = $('#gridEmpresas');
-  if (empsF.length) {
-    gridEmp.innerHTML = empsF.map(emp => renderEmpresaCard(emp)).join('');
-  } else {
-    gridEmp.innerHTML = '';
+function renderProductos() {
+  const list = filtrarProductos();
+  $('#countProductosLabel').textContent = list.length + ' producto' + (list.length!==1?'s':'');
+  const grid = $('#gridProductos');
+  if (!list.length) {
+    grid.innerHTML = '';
+    $('#noResultados').classList.remove('hidden');
+    return;
   }
-
-  const gridProd = $('#gridProductos');
-  if (prodsF.length) {
-    gridProd.innerHTML = prodsF.map(p => renderProductoCard(p)).join('');
-  } else {
-    gridProd.innerHTML = '';
-  }
-
-  $('#noResultados').classList.toggle('hidden', !(!empsF.length && !prodsF.length && (state.query || state.filtroRubro)));
+  $('#noResultados').classList.add('hidden');
+  grid.innerHTML = list.map(p => renderProductoCardHome(p)).join('');
   refreshIcons();
 }
-function renderEmpresaCard(emp) {
-  const c = emp.colores || {};
-  const nProd = (emp.productos||[]).length;
-  const logoHtml = emp.logo
-    ? `<img src="${escapeHtml(emp.logo)}" alt="${escapeHtml(emp.nombre)}" class="w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'${escapeHtml((emp.nombre||'P').charAt(0))}',style:'color:#fff;font-weight:800;font-size:2rem;width:100%;height:100%;display:flex;align-items:center;justify-content:center'}))">`
-    : `<div style="color:#fff;font-weight:800;font-size:2rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%">${escapeHtml((emp.nombre||'P').charAt(0))}</div>`;
-  const redesHtml = [
-    emp.contacto?.whatsapp ? `<a href="${urlWhatsApp(normalizarWhatsApp(emp.contacto.whatsapp),'Hola, vi tu tienda en provex')}" target="_blank" class="hover:scale-110 transition" style="background:${c.acento||'#FACC15'};color:${c.oscuro||'#0F172A'}" title="WhatsApp"><i data-lucide="message-circle" style="width:14px;height:14px"></i></a>` : '',
-    emp.contacto?.instagram ? `<a href="${escapeHtml(emp.contacto.instagram)}" target="_blank" class="hover:scale-110 transition" style="background:${c.oscuro||'#0F172A'};color:#fff" title="Instagram"><i data-lucide="instagram" style="width:14px;height:14px"></i></a>` : '',
-    emp.contacto?.tiktok ? `<a href="${escapeHtml(emp.contacto.tiktok)}" target="_blank" class="hover:scale-110 transition" style="background:${c.oscuro||'#0F172A'};color:#fff" title="TikTok"><i data-lucide="music" style="width:14px;height:14px"></i></a>` : '',
-    emp.contacto?.facebook ? `<a href="${escapeHtml(emp.contacto.facebook)}" target="_blank" class="hover:scale-110 transition" style="background:${c.oscuro||'#0F172A'};color:#fff" title="Facebook"><i data-lucide="facebook" style="width:14px;height:14px"></i></a>` : '',
-    emp.contacto?.web ? `<a href="${escapeHtml(emp.contacto.web)}" target="_blank" class="hover:scale-110 transition" style="background:${c.oscuro||'#0F172A'};color:#fff" title="Web"><i data-lucide="globe" style="width:14px;height:14px"></i></a>` : '',
-  ].filter(Boolean).join('');
-  return `
-    <article class="empresa-card card overflow-hidden flex flex-col" style="border-top:5px solid ${c.primario||'#1E40AF'}">
-      <div class="h-32 flex items-center justify-center" style="background:${c.primario||'#1E40AF'}">
-        <div class="w-20 h-20 rounded-xl overflow-hidden border-2 border-white/30 shadow-lg bg-white/10">${logoHtml}</div>
-      </div>
-      <div class="p-4 flex-1 flex flex-col">
-        <div class="flex items-center justify-between mb-1">
-          <h3 class="font-extrabold text-lg" style="color:${c.oscuro||'#0F172A'}">${escapeHtml(emp.nombre||'')}</h3>
-          <span class="chip" style="background:${c.acento||'#FACC15'};color:${c.oscuro||'#0F172A'}">${escapeHtml(emp.rubro||'')}</span>
-        </div>
-        ${emp.eslogan?`<p class="text-sm font-semibold mb-1" style="color:${c.primario||'#1E40AF'}">${escapeHtml(emp.eslogan)}</p>`:''}
-        <p class="text-xs text-slate-500 line-clamp-2 mb-3">${escapeHtml(emp.descripcion||'')}</p>
-        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
-          ${emp.zona?`<span class="flex items-center gap-1"><i data-lucide="map-pin" style="width:12px;height:12px"></i> ${escapeHtml(emp.zona)}</span>`:''}
-          <span class="flex items-center gap-1"><i data-lucide="package" style="width:12px;height:12px"></i> ${nProd} producto(s)</span>
-        </div>
-        <div class="flex items-center gap-1.5 mb-3">
-          ${redesHtml || '<span class="text-xs text-slate-400">Sin redes registradas</span>'}
-        </div>
-        <button onclick="abrirEmpresa('${emp.id}')" class="btn-primary mt-auto px-3 py-2.5 rounded-lg text-sm flex items-center justify-center gap-1.5" style="background:${c.primario||'#1E40AF'}">
-          <i data-lucide="external-link"></i> Ver catalogo
-        </button>
-      </div>
-    </article>`;
-}
-function renderProductoCard(p) {
+function renderProductoCardHome(p) {
   const c = p.empresaColores || {};
   const agotado = p.disponible === false;
-  const precioMayorista = p.precioMayorista && p.precioMayorista > 0 && p.precioMayorista < p.precio;
+  const fotoUrl = resolverFotoProducto(p.basePath, p.foto);
+  const slug = p.slug || slugify(p.nombre);
+  const mayoristaTxt = (p.precioMayorista && p.precioMayorista > 0 && p.precioMayorista < p.precio)
+    ? (p.cantidadMayorista && p.cantidadMayorista > 1
+        ? `Mayorista S/ ${p.precioMayorista.toFixed(2)} (desde ${p.cantidadMayorista} unid.)`
+        : `Mayorista S/ ${p.precioMayorista.toFixed(2)}`)
+    : '';
   return `
-    <article class="producto-card card overflow-hidden flex flex-col">
+    <article class="producto-card card overflow-hidden flex flex-col" onclick="abrirProducto('${p.empresaId}','${p.id}')" style="border-top:3px solid ${c.primario||'#1E40AF'}">
       <div class="aspect-square bg-slate-100 overflow-hidden relative">
-        ${p.foto
-          ? `<img src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nombre)}" class="w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i data-lucide=\\'image\\' style=\\'color:#94a3b8;width:36px;height:36px\\'></i>',style:'display:flex;align-items:center;justify-content:center;width:100%;height:100%'}));setTimeout(()=>lucide.createIcons(),10)">`
+        ${fotoUrl
+          ? `<img src="${escapeHtml(fotoUrl)}" alt="${escapeHtml(p.nombre)}" class="w-full h-full object-cover" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i data-lucide=\\'image\\' style=\\'color:#94a3b8;width:36px;height:36px\\'></i>',style:'display:flex;align-items:center;justify-content:center;width:100%;height:100%'}));setTimeout(()=>lucide.createIcons(),10)">`
           : `<div class="w-full h-full flex items-center justify-center"><i data-lucide="image" style="color:#94a3b8;width:36px;height:36px"></i></div>`}
         ${agotado ? `<div class="absolute top-2 left-2 chip" style="background:#fee2e2;color:#dc2626"><i data-lucide="x-circle"></i> Agotado</div>` :
           `<div class="absolute top-2 left-2 chip" style="background:${c.primario||'#1E40AF'};color:#fff">${escapeHtml(p.empresaNombre||'')}</div>`}
       </div>
-      <div class="p-3 flex flex-col flex-1">
+      <div class="p-2.5 sm:p-4 flex flex-col flex-1">
         <h4 class="font-bold text-sm leading-tight mb-0.5 line-clamp-2">${escapeHtml(p.nombre||'')}</h4>
         ${p.presentacion?`<p class="text-xs text-slate-500 mb-1">${escapeHtml(p.presentacion)}</p>`:''}
         <p class="text-xs text-slate-500 line-clamp-2 mb-2 flex-1">${escapeHtml(p.descripcion||'')}</p>
-        <div class="flex items-end justify-between mb-2">
-          <div>
-            <div class="font-extrabold text-lg" style="color:var(--provex-primario)">S/ ${(p.precio||0).toFixed(2)}</div>
-            ${precioMayorista?`<div class="text-[11px] text-slate-500">Mayorista S/ ${p.precioMayorista.toFixed(2)}</div>`:''}
-          </div>
+        <div class="flex items-end justify-between mb-2 gap-1">
+          <div class="font-extrabold text-base sm:text-lg" style="color:${c.primario||'#1E40AF'}">S/ ${(p.precio||0).toFixed(2)}</div>
+          ${mayoristaTxt?`<div class="text-[10px] text-slate-500 text-right">${escapeHtml(mayoristaTxt)}</div>`:''}
         </div>
-        <button onclick="agregarCarrito('${p.id}')" ${agotado?'disabled':''} class="${agotado?'bg-slate-200 text-slate-400 cursor-not-allowed':'btn-accent'} px-3 py-2 rounded-lg text-xs flex items-center justify-center gap-1">
-          <i data-lucide="cart-plus"></i> ${agotado?'Agotado':'Agregar'}
+        <button onclick="event.stopPropagation(); abrirProducto('${p.empresaId}','${p.id}')" class="px-3 py-2 rounded-lg text-xs flex items-center justify-center gap-1 w-full" style="background:${c.primario||'#1E40AF'};color:#fff;font-weight:700;border:none;cursor:pointer;transition:.2s" onmouseover="this.style.filter='brightness(.9)'" onmouseout="this.style.filter='brightness(1)'">
+          <i data-lucide="eye"></i> Ver detalles
         </button>
       </div>
     </article>`;
 }
+function slugify(s) { return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
 
-/* ---------- Modal empresa ---------- */
-function abrirEmpresa(id) {
-  const emp = state.empresas.find(x => x.id === id);
-  if (!emp) return;
-  state.empresaAbierta = emp;
-  const c = emp.colores || {};
-  const header = $('#modalEmpresaHeader');
-  header.style.background = c.primario || '#1E40AF';
-  $('#modalEmpresaNombre').textContent = emp.nombre || '';
-  $('#modalEmpresaEslogan').textContent = emp.eslogan || '';
-  $('#modalEmpresaRubro').textContent = emp.rubro || '';
-  $('#modalEmpresaZona').innerHTML = `<i data-lucide="map-pin"></i> ${escapeHtml(emp.zona||'Sin zona')}`;
-  $('#modalEmpresaDescripcion').textContent = emp.descripcion || '';
-  $('#modalEmpresaCount').textContent = (emp.productos||[]).length;
-  // Logo
-  const logoBox = $('#modalEmpresaLogo');
-  logoBox.innerHTML = emp.logo
-    ? `<img src="${escapeHtml(emp.logo)}" class="w-full h-full object-cover" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'${escapeHtml((emp.nombre||'P').charAt(0))}',style:'color:${c.primario||'#1E40AF'};font-weight:800;font-size:1.6rem;width:100%;height:100%;display:flex;align-items:center;justify-content:center'}))">`
-    : `<div style="color:${c.primario||'#1E40AF'};font-weight:800;font-size:1.6rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%">${escapeHtml((emp.nombre||'P').charAt(0))}</div>`;
-  // Redes
-  const redes = $('#modalEmpresaRedes');
-  redes.innerHTML = [
-    emp.contacto?.whatsapp ? `<a href="${urlWhatsApp(normalizarWhatsApp(emp.contacto.whatsapp),'Hola, vi tu tienda en provex')}" target="_blank" class="chip" style="background:${c.acento||'#FACC15'};color:${c.oscuro||'#0F172A'}"><i data-lucide="message-circle"></i> WhatsApp</a>` : '',
-    emp.contacto?.instagram ? `<a href="${escapeHtml(emp.contacto.instagram)}" target="_blank" class="chip" style="background:#E1306C;color:#fff"><i data-lucide="instagram"></i> Instagram</a>` : '',
-    emp.contacto?.tiktok ? `<a href="${escapeHtml(emp.contacto.tiktok)}" target="_blank" class="chip" style="background:#000;color:#fff"><i data-lucide="music"></i> TikTok</a>` : '',
-    emp.contacto?.facebook ? `<a href="${escapeHtml(emp.contacto.facebook)}" target="_blank" class="chip" style="background:#1877F2;color:#fff"><i data-lucide="facebook"></i> Facebook</a>` : '',
-    emp.contacto?.web ? `<a href="${escapeHtml(emp.contacto.web)}" target="_blank" class="chip" style="background:${c.oscuro||'#0F172A'};color:#fff"><i data-lucide="globe"></i> Web</a>` : '',
-  ].filter(Boolean).join('') || '<span class="text-xs text-slate-400">Sin redes registradas</span>';
-  // Productos
-  const cont = $('#modalEmpresaProductos');
-  cont.innerHTML = (emp.productos||[]).length
-    ? (emp.productos||[]).map(p => renderProductoCard({ ...p, empresaId: emp.id, empresaNombre: emp.nombre, empresaColores: emp.colores, empresaWhatsapp: emp.contacto?.whatsapp || '' })).join('')
-    : '<p class="text-sm text-slate-400 col-span-2">Esta empresa aun no registra productos.</p>';
-  $('#modalEmpresa').classList.remove('hidden');
+// ============ Vista detalle producto ============
+function abrirProducto(empresaId, productoId) {
+  const emp = state.empresas.find(e => e.id === empresaId);
+  if (!emp) { toast('Empresa no encontrada'); return; }
+  const prod = (emp.productos||[]).find(p => p.id === productoId);
+  if (!prod) { toast('Producto no encontrado'); return; }
+  state.empresaActual = emp;
+  state.productoActual = prod;
+  state.vista = 'producto';
+  // URL compartible (replaceState en el enrutamiento inicial para no crear entradas de historial duplicadas)
+  const slug = prod.slug || slugify(prod.nombre);
+  const newUrl = `?producto=${encodeURIComponent(slug)}`;
+  const entry = { vista:'producto', empresaId, productoId, slug };
+  if (state._routingInicial) history.replaceState(entry, '', newUrl);
+  else history.pushState(entry, '', newUrl);
+  // Aplicar paleta empresa
+  aplicarPaletaEmpresa(emp);
+  renderProductoDetalle(emp, prod);
+  $('#emptyState').classList.add('hidden');
+  $('#topbar').classList.add('hidden');
+  $('#storeMain').classList.add('hidden');
+  $('#empresaView').classList.add('hidden');
+  $('#productoView').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
   refreshIcons();
 }
-function cerrarEmpresa() { $('#modalEmpresa').classList.add('hidden'); state.empresaAbierta = null; }
-
-/* ---------- Carrito ---------- */
-function productoPorId(id) {
-  return state.productos.find(p => p.id === id);
+function aplicarPaletaEmpresa(emp) {
+  const c = emp.colores || {};
+  document.documentElement.style.setProperty('--emp-primario', c.primario || '#1E40AF');
+  document.documentElement.style.setProperty('--emp-acento', c.acento || '#FACC15');
+  document.documentElement.style.setProperty('--emp-neutral', c.neutral || '#F8FAFC');
+  document.documentElement.style.setProperty('--emp-oscuro', c.oscuro || '#0F172A');
 }
-function agregarCarrito(id) {
+function renderProductoDetalle(emp, p) {
+  const c = emp.colores || {};
+  $('#prodHeader').style.background = c.primario || '#1E40AF';
+  const tieneMayorista = p.precioMayorista > 0 && p.cantidadMayorista > 1 && p.precioMayorista < p.precio;
+  const ahorroPct = tieneMayorista ? Math.round((1 - p.precioMayorista / p.precio) * 100) : 0;
+  const ahorroAbs = tieneMayorista ? (p.precio - p.precioMayorista) : 0;
+  // Foto limpia con badge sutil
+  const fotoBox = $('#prodFotoBox');
+  fotoBox.innerHTML = '';
+  const fotoUrl = resolverFotoProducto(emp.basePath, p.foto);
+  if (fotoUrl) {
+    const img = document.createElement('img');
+    img.src = fotoUrl;
+    img.className = 'w-full h-full object-cover';
+    img.alt = p.nombre || '';
+    img.onerror = () => {
+      fotoBox.innerHTML = '<i data-lucide="image" style="color:#94a3b8;width:64px;height:64px"></i>';
+      refreshIcons();
+    };
+    fotoBox.appendChild(img);
+  } else {
+    fotoBox.innerHTML = '<i data-lucide="image" style="color:#94a3b8;width:64px;height:64px"></i>';
+  }
+  const badge = $('#prodFotoBadge');
+  if (p.disponible === false) {
+    badge.textContent = 'Agotado'; badge.style.background = '#fee2e2'; badge.style.color = '#dc2626';
+  } else if (tieneMayorista) {
+    badge.textContent = 'Mayorista disponible'; badge.style.background = '#dcfce7'; badge.style.color = '#16a34a';
+  } else {
+    badge.textContent = 'Disponible'; badge.style.background = c.acento || '#FACC15'; badge.style.color = c.oscuro || '#0F172A';
+  }
+  // Jerarquia: titulo corto grande + chips compactos debajo
+  $('#prodNombre').textContent = p.nombre || '';
+  $('#prodNombre').style.color = c.oscuro || '#0F172A';
+  $('#prodPresentacionChip').textContent = p.presentacion || 'Unidad';
+  $('#prodRubroChip').textContent = emp.rubro || '';
+  $('#prodRubroChip').style.background = c.acento || '#FACC15';
+  $('#prodRubroChip').style.color = c.oscuro || '#0F172A';
+  const dispo = $('#prodDispoChip');
+  if (p.disponible === false) {
+    dispo.innerHTML = '<i data-lucide="x-circle"></i> Agotado';
+    dispo.style.background = '#fee2e2'; dispo.style.color = '#dc2626';
+  } else {
+    dispo.innerHTML = '<i data-lucide="check-circle"></i> Disponible';
+    dispo.style.background = '#dcfce7'; dispo.style.color = '#16a34a';
+  }
+  $('#prodDescripcion').textContent = p.descripcion || '';
+  // Oferta y ahorro claros (etiqueta verde positiva)
+  $('#prodPrecio').textContent = 'S/ ' + (tieneMayorista ? p.precioMayorista : p.precio).toFixed(2);
+  $('#prodPrecio').style.color = c.primario || '#1E40AF';
+  const tachado = $('#prodPrecioTachado');
+  const badgeAhorro = $('#prodAhorroBadge');
+  const notaMayorista = $('#prodMayoristaNota');
+  if (tieneMayorista) {
+    tachado.textContent = 'S/ ' + p.precio.toFixed(2);
+    tachado.classList.remove('hidden');
+    badgeAhorro.textContent = `Ahorras ${ahorroPct}% · S/ ${ahorroAbs.toFixed(2)} c/u`;
+    badgeAhorro.classList.remove('hidden');
+    notaMayorista.textContent = `Precio mayorista desde ${p.cantidadMayorista} unid.`;
+    notaMayorista.classList.remove('hidden');
+  } else {
+    tachado.classList.add('hidden');
+    badgeAhorro.classList.add('hidden');
+    notaMayorista.classList.add('hidden');
+  }
+  // Informacion clave afuera (viñetas con check, cero acordeones)
+  const cat = p.categoriaId ? (emp.categorias || []).find(x => x.id === p.categoriaId) : null;
+  const bullets = [];
+  bullets.push(p.presentacion ? `Presentación: ${p.presentacion}` : 'Venta por unidad');
+  if (tieneMayorista) bullets.push(`Compra por mayor: S/ ${p.precioMayorista.toFixed(2)} c/u llevando ${p.cantidadMayorista} o más (ahorras ${ahorroPct}%)`);
+  if (cat) bullets.push(`Categoría "${cat.nombre}": mayorista grupal desde ${cat.cantidadMayorista} unid. combinando productos`);
+  $('#prodBullets').innerHTML = bullets.map(b => `<li class="flex items-start gap-2 text-sm text-slate-600"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:#16a34a;flex-shrink:0;margin-top:2px"></i><span>${escapeHtml(b)}</span></li>`).join('');
+  // Selector visual de packs + CTA con precio
+  state.packCantidad = 1;
+  renderPacks(emp, p);
+  // Microcopy de confianza
+  $('#ctaMicrocopyTexto').textContent = `Compra y coordinación directa por WhatsApp con ${emp.nombre || 'la empresa'}`;
+  // Barra sticky mobile
+  $('#stickyNombre').textContent = p.nombre || '';
+  $('#stickyBarMobile').classList.add('hidden');
+  // Accion de agregar al carrito (usa la cantidad del pack seleccionado)
+  $('#btnAgregarCarrito').onclick = () => agregarCarrito(p.id, state.packCantidad);
+  $('#btnStickyAgregar').onclick = () => agregarCarrito(p.id, state.packCantidad);
+  // Empresa card
+  $('#empNombre').textContent = emp.nombre || '';
+  $('#empNombre').style.color = c.oscuro || '#0F172A';
+  $('#empEslogan').textContent = emp.eslogan || '';
+  $('#empEslogan').style.color = c.primario || '#1E40AF';
+  $('#empDescripcion').textContent = emp.descripcion || '';
+  // Logo empresa
+  const empLogoBox = $('#empLogoBox');
+  empLogoBox.style.background = c.primario || '#1E40AF';
+  empLogoBox.innerHTML = `<img src="${escapeHtml(emp.basePath)}brand/profile.png" class="w-full h-full object-cover" alt="${escapeHtml(emp.nombre)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${escapeHtml((emp.nombre||'P').charAt(0))}',style:'color:#fff;font-weight:800;font-size:2rem;width:100%;height:100%;display:flex;align-items:center;justify-content:center'}))" />`;
+  // Ubicaciones
+  $('#empUbicaciones').innerHTML = (emp.ubicaciones||[]).map(u =>
+    `<span class="chip" style="background:#f1f5f9;color:#334155"><i data-lucide="map-pin"></i> ${escapeHtml(u.departamento)} · ${escapeHtml(u.provincia)} · ${escapeHtml(u.distrito)}</span>`).join('') || '<span class="text-xs text-slate-400">Sin ubicaciones</span>';
+  // Redes (SVGs inline)
+  $('#empRedes').innerHTML = redesEmpresaHtml(emp);
+  // Boton ver catalogo
+  $('#btnVerCatalogoNombre').textContent = emp.nombre || '';
+  $('#btnVerCatalogo').onclick = () => abrirEmpresa(emp.id);
+  // Boton compartir producto (usa paleta empresa)
+  $('#btnCompartirProducto').onclick = () => compartirProducto(emp, p);
+  // Recomendados (cascada garantizada)
+  renderRecomendados(emp, p);
+  refreshIcons();
+}
+// ============ Selector visual de packs + CTA dinamico ============
+function renderPacks(emp, p) {
+  const cont = $('#packsSelector');
+  const tieneMayorista = p.precioMayorista > 0 && p.cantidadMayorista > 1 && p.precioMayorista < p.precio;
+  if (!tieneMayorista) {
+    cont.classList.add('hidden');
+    cont.innerHTML = '';
+    actualizarCTAPack(emp, p);
+    return;
+  }
+  cont.classList.remove('hidden');
+  const ahorroPct = Math.round((1 - p.precioMayorista / p.precio) * 100);
+  cont.innerHTML = `
+    <button type="button" data-pack="1" class="pack-card selected">
+      <div class="font-bold text-sm">1 unidad</div>
+      <div class="text-xs text-slate-500">Precio regular</div>
+      <div class="font-extrabold text-sm mt-1" style="color:var(--emp-primario)">S/ ${p.precio.toFixed(2)}</div>
+    </button>
+    <button type="button" data-pack="${p.cantidadMayorista}" class="pack-card relative">
+      <span class="absolute -top-2.5 left-2 chip shadow-sm" style="background:var(--emp-acento);color:var(--emp-oscuro)">Mejor precio</span>
+      <div class="font-bold text-sm">Pack ${p.cantidadMayorista} unid.</div>
+      <div class="text-xs text-slate-500">S/ ${p.precioMayorista.toFixed(2)} c/u</div>
+      <div class="font-extrabold text-sm mt-1" style="color:var(--emp-primario)">S/ ${(p.precioMayorista * p.cantidadMayorista).toFixed(2)}</div>
+      <div class="text-[10px] font-bold" style="color:#16a34a">Ahorras ${ahorroPct}%</div>
+    </button>`;
+  cont.querySelectorAll('.pack-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cont.querySelectorAll('.pack-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.packCantidad = parseInt(btn.dataset.pack) || 1;
+      actualizarCTAPack(emp, p);
+    });
+  });
+  actualizarCTAPack(emp, p);
+}
+function actualizarCTAPack(emp, p) {
+  const esPack = state.packCantidad > 1;
+  const total = esPack ? p.precioMayorista * state.packCantidad : p.precio;
+  const textoAgregar = `Agregar · S/ ${total.toFixed(2)}`;
+  $('#ctaAgregarTexto').textContent = textoAgregar;
+  $('#ctaWaTexto').textContent = esPack ? `Pedir ${state.packCantidad} unid. · S/ ${total.toFixed(2)}` : 'Pedir por WhatsApp';
+  $('#ctaStickyTexto').textContent = textoAgregar;
+  $('#stickyPrecio').textContent = `S/ ${total.toFixed(2)} · ${state.packCantidad} ${state.packCantidad === 1 ? 'unidad' : 'unidades'}`;
+  // WhatsApp segun pack seleccionado
+  const numWa = normalizarWhatsApp(emp.contacto?.whatsapp);
+  const btnWa = $('#btnComprarWhatsApp');
+  if (numWa) {
+    btnWa.onclick = () => {
+      const msg = esPack
+        ? `Hola ${emp.nombre}, quiero pedir "${p.nombre}"${p.presentacion?` (${p.presentacion})`:''} — pack de ${state.packCantidad} unidades a S/ ${p.precioMayorista.toFixed(2)} c/u. Total: S/ ${total.toFixed(2)}.`
+        : `Hola ${emp.nombre}, quiero pedir "${p.nombre}"${p.presentacion?` (${p.presentacion})`:''}. Precio: S/ ${p.precio.toFixed(2)}.`;
+      window.open(urlWhatsApp(numWa, msg), '_blank');
+    };
+  }
+}
+
+// ============ Recomendados (cascada garantizada) ============
+// Helper: enriquecer un producto plano con datos de su empresa
+function enriquecerProducto(p, emp) {
+  return {
+    ...p,
+    empresaId: emp.id,
+    empresaNombre: emp.nombre,
+    empresaSlug: emp.slug,
+    empresaColores: emp.colores,
+    basePath: emp.basePath || '',
+    empresaWhatsapp: emp.contacto?.whatsapp || '',
+    empresaWeb: emp.contacto?.web || '',
+  };
+}
+function obtenerRecomendados(empActual, prodActual, max = 4) {
+  const resultados = [];
+  const seenIds = new Set([prodActual.id]);
+  function push(arr, n) {
+    for (const p of arr) {
+      if (resultados.length >= max) break;
+      if (seenIds.has(p.id)) continue;
+      seenIds.add(p.id);
+      // Enriquecer siempre con datos de su empresa
+      const emp = (p.empresaId)
+        ? state.empresas.find(e => e.id === p.empresaId)
+        : empActual; // si viene de empActual.productos (no tiene empresaId)
+      if (!emp) continue;
+      resultados.push(enriquecerProducto(p, emp));
+    }
+  }
+  // 1. Otros productos del mismo rubro de la misma empresa
+  const mismoRubroMismaEmp = (empActual.productos||[]).filter(p => p.id !== prodActual.id && (p.rubro || empActual.rubro) === empActual.rubro);
+  push(mismoRubroMismaEmp, max);
+  // 2. Otros productos de la misma empresa (cualquier rubro)
+  if (resultados.length < max) {
+    const mismaEmp = (empActual.productos||[]).filter(p => p.id !== prodActual.id);
+    push(mismaEmp, max - resultados.length);
+  }
+  // 3. Otros productos del mismo rubro de otras empresas
+  if (resultados.length < max) {
+    const otrasEmpsMismoRubro = state.empresas.filter(e => e.id !== empActual.id && e.rubro === empActual.rubro);
+    const productosOtrasEmp = otrasEmpsMismoRubro.flatMap(e => (e.productos||[]).map(p => enriquecerProducto(p, e)));
+    push(productosOtrasEmp, max - resultados.length);
+  }
+  // 4. Cualquier producto disponible (state.productos ya esta enriquecido)
+  if (resultados.length < max) {
+    push(state.productos, max - resultados.length);
+  }
+  return resultados.slice(0, max);
+}
+function renderRecomendados(emp, p) {
+  const grid = $('#recomendadosGrid');
+  const section = $('#recomendadosSection');
+  if (!grid || !section) return;
+  const recs = obtenerRecomendados(emp, p, 4);
+  if (!recs.length) { section.classList.add('hidden'); grid.innerHTML = ''; return; }
+  section.classList.remove('hidden');
+  grid.innerHTML = recs.map(rp => renderProductoCardHome(rp)).join('');
+  refreshIcons();
+}
+function abrirEmpresa(id) {
+  const emp = state.empresas.find(e => e.id === id);
+  if (!emp) { toast('Empresa no encontrada'); return; }
+  state.empresaActual = emp;
+  state.vista = 'empresa';
+  const newUrl = `?empresa=${encodeURIComponent(emp.slug)}`;
+  const entry = { vista:'empresa', empresaId: emp.id, slug: emp.slug };
+  if (state._routingInicial) history.replaceState(entry, '', newUrl);
+  else history.pushState(entry, '', newUrl);
+  aplicarPaletaEmpresa(emp);
+  renderEmpresaView(emp);
+  $('#emptyState').classList.add('hidden');
+  $('#topbar').classList.add('hidden');
+  $('#storeMain').classList.add('hidden');
+  $('#productoView').classList.add('hidden');
+  $('#empresaView').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  refreshIcons();
+}
+function renderEmpresaView(emp) {
+  const c = emp.colores || {};
+  $('#empHeader').style.background = c.primario || '#1E40AF';
+  // Banner con picture (mobile/desktop)
+  const bannerMobileSrc = $('#empBannerMobileSrc');
+  const bannerImg = $('#empBannerImg');
+  if (bannerMobileSrc) bannerMobileSrc.srcset = `${emp.basePath}brand/banner-mobile.jpg`;
+  if (bannerImg) {
+    bannerImg.src = `${emp.basePath}brand/banner-desktop.jpg`;
+    bannerImg.onerror = () => {
+      bannerImg.src = `${emp.basePath}brand/banner-mobile.jpg`;
+      bannerImg.onerror = () => { $('#empBanner').style.display = 'none'; };
+    };
+  }
+  // Perfil
+  $('#empViewNombre').textContent = emp.nombre || '';
+  $('#empViewNombre').style.color = c.oscuro || '#0F172A';
+  $('#empViewEslogan').textContent = emp.eslogan || '';
+  $('#empViewEslogan').style.color = c.primario || '#1E40AF';
+  $('#empViewDescripcion').textContent = emp.descripcion || '';
+  const empViewLogoBox = $('#empViewLogoBox');
+  empViewLogoBox.style.background = c.primario || '#1E40AF';
+  empViewLogoBox.innerHTML = `<img src="${escapeHtml(emp.basePath)}brand/profile.png" class="w-full h-full object-cover" alt="${escapeHtml(emp.nombre)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${escapeHtml((emp.nombre||'P').charAt(0))}',style:'color:#fff;font-weight:800;font-size:2.4rem;width:100%;height:100%;display:flex;align-items:center;justify-content:center'}))" />`;
+  $('#empViewUbicaciones').innerHTML = (emp.ubicaciones||[]).map(u =>
+    `<span class="chip" style="background:#f1f5f9;color:#334155"><i data-lucide="map-pin"></i> ${escapeHtml(u.departamento)} · ${escapeHtml(u.provincia)} · ${escapeHtml(u.distrito)}</span>`).join('') || '<span class="text-xs text-slate-400">Sin ubicaciones</span>';
+  $('#empViewRedes').innerHTML = redesEmpresaHtml(emp);
+  // Boton compartir catalogo
+  const btnCompartirCatalogo = $('#btnCompartirCatalogo');
+  if (btnCompartirCatalogo) {
+    btnCompartirCatalogo.onclick = () => compartirCatalogo(emp);
+  }
+  // Productos
+  const productos = emp.productos || [];
+  $('#empViewCount').textContent = productos.length;
+  const grid = $('#empViewProductos');
+  const empty = $('#empViewEmpty');
+  if (!productos.length) {
+    grid.innerHTML = ''; empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
+    grid.innerHTML = productos.map(p => renderProductoCardHome(enriquecerProducto(p, emp))).join('');
+  }
+  refreshIcons();
+}
+
+// ============ Volver al home ============
+function volverHome() {
+  state.vista = 'home';
+  state.empresaActual = null;
+  state.productoActual = null;
+  history.pushState({ vista:'home' }, '', './index.html');
+  $('#productoView').classList.add('hidden');
+  $('#empresaView').classList.add('hidden');
+  $('#emptyState').classList.add('hidden');
+  $('#storeMain').classList.remove('hidden');
+  $('#topbar').classList.remove('hidden');
+  // Resetear paleta a provex
+  document.documentElement.style.setProperty('--emp-primario', '#1E40AF');
+  document.documentElement.style.setProperty('--emp-acento', '#FACC15');
+  document.documentElement.style.setProperty('--emp-neutral', '#F8FAFC');
+  document.documentElement.style.setProperty('--emp-oscuro', '#0F172A');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  refreshIcons();
+}
+
+// ============ Carrito ============
+function productoPorId(id) { return state.productos.find(p => p.id === id); }
+// Helper: calcular precio activo de un item (mayorista individual o por categoria)
+function precioActivoItem(it) {
+  // 1. Mayorista individual por producto
+  if (it.cantidadMayorista > 0 && it.precioMayorista > 0 && it.cantidad >= it.cantidadMayorista) {
+    return it.precioMayorista;
+  }
+  // 2. Mayorista cruzado por categoria: sumar cantidades de items de la misma empresa+categoria
+  if (it.categoriaId && it.categoriaCantidadMayorista > 0 && it.categoriaPrecioMayorista > 0) {
+    const totalCategoria = state.carrito
+      .filter(x => x.empresaId === it.empresaId && x.categoriaId === it.categoriaId)
+      .reduce((s,x) => s + x.cantidad, 0);
+    if (totalCategoria >= it.categoriaCantidadMayorista) {
+      return it.categoriaPrecioMayorista;
+    }
+  }
+  return it.precioUnitario || it.precio;
+}
+// Helper: verificar si item tiene descuento mayorista por categoria
+function tieneMayoristaCategoria(it) {
+  if (it.categoriaId && it.categoriaCantidadMayorista > 0 && it.categoriaPrecioMayorista > 0) {
+    const totalCategoria = state.carrito
+      .filter(x => x.empresaId === it.empresaId && x.categoriaId === it.categoriaId)
+      .reduce((s,x) => s + x.cantidad, 0);
+    return totalCategoria >= it.categoriaCantidadMayorista;
+  }
+  return false;
+}
+function agregarCarrito(id, cantidad = 1) {
   const p = productoPorId(id);
   if (!p) return;
   if (p.disponible === false) { toast('Producto agotado'); return; }
+  const cant = Math.max(1, parseInt(cantidad) || 1);
   const exist = state.carrito.find(x => x.id === id);
-  if (exist) exist.cantidad += 1;
-  else state.carrito.push({
-    id: p.id,
-    empresaId: p.empresaId,
-    empresaNombre: p.empresaNombre,
-    empresaWhatsapp: p.empresaWhatsapp,
-    nombre: p.nombre,
-    presentacion: p.presentacion,
-    precio: p.precio,
-    cantidad: 1,
-  });
-  persistCarrito();
-  renderCart();
-  toast('Agregado al carrito');
+  if (exist) exist.cantidad += cant;
+  else {
+    // Buscar categoria del producto en la empresa
+    const emp = state.empresas.find(e => e.id === p.empresaId);
+    const categorias = emp?.categorias || [];
+    const cat = p.categoriaId ? categorias.find(c => c.id === p.categoriaId) : null;
+    state.carrito.push({
+      id: p.id, empresaId: p.empresaId, empresaNombre: p.empresaNombre,
+      empresaWhatsapp: p.empresaWhatsapp, nombre: p.nombre,
+      presentacion: p.presentacion,
+      precio: p.precio,
+      precioUnitario: p.precio,
+      precioMayorista: p.precioMayorista || 0,
+      cantidadMayorista: p.cantidadMayorista || 0,
+      cantidad: cant,
+      categoriaId: p.categoriaId || cat?.id || '',
+      categoriaNombre: cat?.nombre || '',
+      categoriaCantidadMayorista: cat?.cantidadMayorista || 0,
+      categoriaPrecioMayorista: cat?.precioMayorista || 0,
+    });
+  }
+  persistCarrito(); renderCart();
+  toast(cant > 1 ? `Agregado al carrito (${cant} unid.)` : 'Agregado al carrito');
 }
 function cambiarCantidad(id, delta) {
   const it = state.carrito.find(x => x.id === id);
@@ -548,45 +1479,40 @@ function quitarCarrito(id) {
 }
 function vaciarCarrito() {
   if (!state.carrito.length) return;
-  state.carrito = [];
-  persistCarrito(); renderCart();
-  toast('Carrito vaciado');
+  state.carrito = []; persistCarrito(); renderCart(); toast('Carrito vaciado');
 }
 async function persistCarrito() { await store.setItem('carrito', state.carrito); }
-async function loadCarrito() {
-  const c = await store.getItem('carrito');
-  if (Array.isArray(c)) state.carrito = c;
-}
+async function loadCarrito() { const c = await store.getItem('carrito'); if (Array.isArray(c)) state.carrito = c; }
 
 function renderCart() {
   const cont = $('#cartContent');
   const footer = $('#cartFooter');
   const count = state.carrito.reduce((s,x)=>s+x.cantidad,0);
-  const total = state.carrito.reduce((s,x)=>s+x.cantidad*x.precio,0);
-  // Badge
-  const badge = $('#cartCount');
-  if (count) { badge.textContent = count; badge.classList.remove('hidden'); }
-  else badge.classList.add('hidden');
-
+  const total = state.carrito.reduce((s,x)=>s+x.cantidad*precioActivoItem(x),0);
+  ['#cartCount','#cartCountProd','#cartCountEmp'].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    if (count) { el.textContent = count; el.classList.remove('hidden'); }
+    else el.classList.add('hidden');
+  });
   if (!state.carrito.length) {
     cont.innerHTML = `
       <div class="text-center py-10 text-slate-400">
         <i data-lucide="shopping-cart" style="width:48px;height:48px;display:block;margin:0 auto .5rem"></i>
         <p class="font-semibold">Tu carrito esta vacio</p>
-        <p class="text-sm">Agrega productos desde la vitrina o desde el catalogo de cada empresa.</p>
+        <p class="text-sm">Agrega productos desde la tienda.</p>
       </div>`;
     footer.innerHTML = '';
     refreshIcons();
     return;
   }
-  // Agrupar por empresa
   const grupos = {};
   state.carrito.forEach(it => {
     if (!grupos[it.empresaId]) grupos[it.empresaId] = { empresaNombre: it.empresaNombre, empresaWhatsapp: it.empresaWhatsapp, items: [] };
     grupos[it.empresaId].items.push(it);
   });
   cont.innerHTML = Object.values(grupos).map(g => {
-    const subtotal = g.items.reduce((s,x)=>s+x.cantidad*x.precio,0);
+    const subtotal = g.items.reduce((s,x)=>s+x.cantidad*precioActivoItem(x),0);
     return `
       <div class="mb-4 border border-slate-200 rounded-lg overflow-hidden">
         <div class="bg-slate-50 px-3 py-2 flex items-center justify-between">
@@ -594,12 +1520,26 @@ function renderCart() {
           <span class="text-sm font-bold" style="color:var(--provex-primario)">S/ ${subtotal.toFixed(2)}</span>
         </div>
         <div class="divide-y divide-slate-100">
-          ${g.items.map(it => `
+          ${g.items.map(it => {
+            const precAct = precioActivoItem(it);
+            const conMayorista = (it.cantidadMayorista > 0 && it.precioMayorista > 0 && it.cantidad >= it.cantidadMayorista);
+            const conMayoristaCat = !conMayorista && tieneMayoristaCategoria(it);
+            const conCualquierMayorista = conMayorista || conMayoristaCat;
+            const precioCada = conCualquierMayorista
+              ? `<div class="text-xs text-slate-500">S/ <span class="line-through">${(it.precioUnitario||it.precio).toFixed(2)}</span> <span class="font-bold" style="color:#16a34a">S/ ${precAct.toFixed(2)}</span> c/u</div>`
+              : `<div class="text-xs text-slate-500">S/ ${(it.precioUnitario||it.precio).toFixed(2)} c/u</div>`;
+            const badgeMayorista = conMayorista
+              ? '<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:#dcfce7;color:#16a34a;margin-top:2px"><i data-lucide="tag" style="width:10px;height:10px"></i> Precio mayorista aplicado</div>'
+              : conMayoristaCat
+              ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:#dcfce7;color:#16a34a;margin-top:2px"><i data-lucide="tag" style="width:10px;height:10px"></i> Precio mayorista por categoria aplicado</div>`
+              : '';
+            return `
             <div class="flex items-center gap-2 px-3 py-2">
               <div class="flex-1 min-w-0">
                 <div class="font-semibold text-sm truncate">${escapeHtml(it.nombre)}</div>
                 ${it.presentacion?`<div class="text-xs text-slate-500 truncate">${escapeHtml(it.presentacion)}</div>`:''}
-                <div class="text-xs text-slate-500">S/ ${(it.precio).toFixed(2)} c/u</div>
+                ${precioCada}
+                ${badgeMayorista}
               </div>
               <div class="flex items-center gap-1">
                 <button onclick="cambiarCantidad('${it.id}',-1)" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="minus" style="width:12px;height:12px"></i></button>
@@ -607,122 +1547,195 @@ function renderCart() {
                 <button onclick="cambiarCantidad('${it.id}',1)" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="plus" style="width:12px;height:12px"></i></button>
               </div>
               <div class="text-right">
-                <div class="font-bold text-sm" style="color:var(--provex-primario)">S/ ${(it.cantidad*it.precio).toFixed(2)}</div>
+                <div class="font-bold text-sm" style="color:var(--provex-primario)">S/ ${(it.cantidad*precAct).toFixed(2)}</div>
                 <button onclick="quitarCarrito('${it.id}')" class="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 ml-auto"><i data-lucide="trash-2" style="width:11px;height:11px"></i> Quitar</button>
               </div>
-            </div>`).join('')}
+            </div>`;
+          }).join('')}
         </div>
         <div class="px-3 py-2 bg-slate-50 border-t border-slate-100">
-          <button onclick="enviarWhatsAppEmpresa('${g.empresaWhatsapp||''}','${escapeHtml(g.empresaNombre)}')" ${!g.empresaWhatsapp?'disabled':''} class="${g.empresaWhatsapp?'btn-accent':'bg-slate-200 text-slate-400 cursor-not-allowed'} w-full px-3 py-2 rounded-lg text-xs flex items-center justify-center gap-1">
-            <i data-lucide="message-circle"></i> ${g.empresaWhatsapp?'Pedir a '+escapeHtml(g.empresaNombre)+' por WhatsApp':'Sin WhatsApp registrado'}
+          <button onclick="enviarWhatsAppEmpresa('${normalizarWhatsApp(g.empresaWhatsapp)||''}','${escapeHtml(g.empresaNombre).replace(/'/g,"\\'")}')" ${!g.empresaWhatsapp?'disabled':''} class="${g.empresaWhatsapp?'btn-accent':'bg-slate-200 text-slate-400 cursor-not-allowed'} w-full px-3 py-2 rounded-lg text-xs flex items-center justify-center gap-1">
+            <span class="svg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zM12.05 20.16h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.4c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.85-.2-.48-.4-.41-.56-.42l-.48-.01c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></span> ${g.empresaWhatsapp?'Pedir a '+escapeHtml(g.empresaNombre)+' por WhatsApp':'Sin WhatsApp registrado'}
           </button>
         </div>
       </div>`;
   }).join('');
-
   footer.innerHTML = `
     <div class="flex items-center justify-between mb-2">
       <span class="font-bold text-sm">Total general</span>
       <span class="font-extrabold text-xl" style="color:var(--provex-primario)">S/ ${total.toFixed(2)}</span>
     </div>
-    <button onclick="enviarWhatsAppTodos()" class="btn-primary w-full px-3 py-3 rounded-lg text-sm flex items-center justify-center gap-2">
-      <i data-lucide="send"></i> Enviar pedido completo a cada empresa
-    </button>
     <button onclick="vaciarCarrito()" class="w-full px-3 py-2 rounded-lg text-xs text-red-600 hover:bg-red-50 font-semibold flex items-center justify-center gap-1">
       <i data-lucide="trash-2"></i> Vaciar carrito
-    </button>
-  `;
+    </button>`;
   refreshIcons();
 }
 function enviarWhatsAppEmpresa(whatsapp, empresaNombre) {
   const numero = normalizarWhatsApp(whatsapp);
   if (!numero) { toast('WhatsApp invalido'); return; }
   const items = state.carrito.filter(x => normalizarWhatsApp(x.empresaWhatsapp) === numero);
-  const subtotal = items.reduce((s,x)=>s+x.cantidad*x.precio,0);
-  let msg = `*PEDIDO DESDE provex*\n`;
-  msg += `Para: ${empresaNombre}\n\n`;
-  msg += `*Productos:*\n`;
+  const subtotal = items.reduce((s,x)=>s+x.cantidad*precioActivoItem(x),0);
+  let msg = `*PEDIDO DESDE provex*\nPara: ${empresaNombre}\n\n*Productos:*\n`;
   items.forEach(it => {
-    msg += `- ${it.nombre}${it.presentacion?` (${it.presentacion})`:''} x${it.cantidad}  S/ ${(it.cantidad*it.precio).toFixed(2)}\n`;
+    const precAct = precioActivoItem(it);
+    const conMayorista = (it.cantidadMayorista > 0 && it.precioMayorista > 0 && it.cantidad >= it.cantidadMayorista);
+    msg += `- ${it.nombre}${it.presentacion?` (${it.presentacion})`:''} x${it.cantidad}  S/ ${(it.cantidad*precAct).toFixed(2)}`;
+    if (conMayorista) msg += ` (precio mayorista S/ ${precAct.toFixed(2)}/u)`;
+    msg += `\n`;
   });
-  msg += `\n*Subtotal: S/ ${subtotal.toFixed(2)}*\n\n`;
-  msg += `Hola, confirmo este pedido. Por favor indicame disponibilidad, costo de envio y metodo de pago. Gracias.`;
+  msg += `\n*Subtotal: S/ ${subtotal.toFixed(2)}*\n\nHola, confirmo este pedido. Por favor indicame disponibilidad, costo de envio y metodo de pago. Gracias.`;
   window.open(urlWhatsApp(numero, msg), '_blank');
 }
-function enviarWhatsAppTodos() {
-  if (!state.carrito.length) { toast('Carrito vacio'); return; }
-  // Agrupar por whatsapp
-  const grupos = {};
-  state.carrito.forEach(it => {
-    const n = normalizarWhatsApp(it.empresaWhatsapp);
-    if (!n) return;
-    if (!grupos[n]) grupos[n] = { empresaNombre: it.empresaNombre, items: [] };
-    grupos[n].items.push(it);
-  });
-  let enviados = 0;
-  Object.entries(grupos).forEach(([numero, g]) => {
-    const subtotal = g.items.reduce((s,x)=>s+x.cantidad*x.precio,0);
-    let msg = `*PEDIDO DESDE provex*\nPara: ${g.empresaNombre}\n\n*Productos:*\n`;
-    g.items.forEach(it => { msg += `- ${it.nombre}${it.presentacion?` (${it.presentacion})`:''} x${it.cantidad}  S/ ${(it.cantidad*it.precio).toFixed(2)}\n`; });
-    msg += `\n*Subtotal: S/ ${subtotal.toFixed(2)}*\n\nHola, confirmo este pedido. Por favor indicame disponibilidad, costo de envio y metodo de pago. Gracias.`;
-    window.open(urlWhatsApp(numero, msg), '_blank');
-    enviados++;
-  });
-  if (!enviados) { toast('Ninguna empresa tiene WhatsApp registrado'); return; }
-  toast('Enviando ' + enviados + ' pedido(s) por WhatsApp');
+
+// ============ Routing inicial ============
+// Retorna true si navego a una vista (producto/empresa); false si debe mostrarse el home
+function procesarURLInicial() {
+  const params = new URLSearchParams(window.location.search);
+  const prodSlug = params.get('producto');
+  const empSlug = params.get('empresa');
+  if (prodSlug) {
+    // Buscar por slug o id
+    for (const emp of state.empresas) {
+      const prod = (emp.productos||[]).find(p => (p.slug && p.slug === prodSlug) || p.id === prodSlug || slugify(p.nombre) === prodSlug);
+      if (prod) {
+        state._routingInicial = true;
+        abrirProducto(emp.id, prod.id);
+        state._routingInicial = false;
+        return true;
+      }
+    }
+    toast('Producto no encontrado: ' + prodSlug);
+    return false;
+  }
+  if (empSlug) {
+    const emp = state.empresas.find(e => e.slug === empSlug || e.id === empSlug);
+    if (emp) {
+      state._routingInicial = true;
+      abrirEmpresa(emp.id);
+      state._routingInicial = false;
+      return true;
+    }
+    toast('Empresa no encontrada: ' + empSlug);
+  }
+  return false;
 }
 
-/* ---------- Init ---------- */
+// ============ Init ============
 async function init() {
-  // Header controles
-  $('#search').addEventListener('input', (e) => { state.query = e.target.value; render(); });
-  $('#filtroRubro').addEventListener('change', (e) => { state.filtroRubro = e.target.value; render(); });
-  $('#btnCart').addEventListener('click', () => { $('#cartDrawer').classList.add('open'); $('#drawerBackdrop').classList.add('open'); });
+  // PWA setup
+  setupPWA();
+  // Topbar controles (desktop)
+  $('#search').addEventListener('input', (e) => { state.query = e.target.value; renderProductos(); });
+  $('#filtroRubro').addEventListener('change', (e) => { state.filtroRubro = e.target.value; renderProductos(); });
+  $('#filtroUbicacion').addEventListener('change', (e) => { state.filtroUbicacion = e.target.value; renderProductos(); });
+  // Topbar controles (mobile)
+  if ($('#searchMobile')) $('#searchMobile').addEventListener('input', (e) => { state.query = e.target.value; if ($('#search')) $('#search').value = e.target.value; renderProductos(); });
+  if ($('#filtroRubroMobile')) $('#filtroRubroMobile').addEventListener('change', (e) => { state.filtroRubro = e.target.value; if ($('#filtroRubro')) $('#filtroRubro').value = e.target.value; renderProductos(); });
+  if ($('#filtroUbicacionMobile')) $('#filtroUbicacionMobile').addEventListener('change', (e) => { state.filtroUbicacion = e.target.value; if ($('#filtroUbicacion')) $('#filtroUbicacion').value = e.target.value; renderProductos(); });
+  // Scroll hide/show topbar + barra sticky mobile en vista producto
+  let lastScrollY = 0;
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    const topbar = $('#topbar');
+    if (topbar && !topbar.classList.contains('hidden')) {
+      if (currentScrollY > 80 && currentScrollY > lastScrollY) {
+        // Scroll down: hide
+        topbar.classList.add('topbar-hidden');
+      } else if (currentScrollY < lastScrollY) {
+        // Scroll up: show
+        topbar.classList.remove('topbar-hidden');
+      }
+    }
+    // Barra sticky mobile en detalle de producto (aparece al hacer scroll)
+    const sticky = $('#stickyBarMobile');
+    if (sticky) {
+      if (state.vista === 'producto' && currentScrollY > 420) sticky.classList.remove('hidden');
+      else sticky.classList.add('hidden');
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+  ['#btnCart','#btnCartProd','#btnCartEmp'].forEach(s => {
+    const el = $(s);
+    if (el) el.addEventListener('click', () => { $('#cartDrawer').classList.add('open'); $('#drawerBackdrop').classList.add('open'); });
+  });
   $('#btnCloseCart').addEventListener('click', () => { $('#cartDrawer').classList.remove('open'); $('#drawerBackdrop').classList.remove('open'); });
   $('#drawerBackdrop').addEventListener('click', () => { $('#cartDrawer').classList.remove('open'); $('#drawerBackdrop').classList.remove('open'); });
-  $('#btnCloseEmpresa').addEventListener('click', cerrarEmpresa);
-  $('#modalEmpresa').addEventListener('click', (e) => { if (e.target.id === 'modalEmpresa') cerrarEmpresa(); });
-  // Drag & drop empty state
+  // PWA y compartir
+  $('#btnInstalarApp').addEventListener('click', mostrarModalInstalar);
+  $('#btnCerrarInstalarApp').addEventListener('click', cerrarModalInstalar);
+  $('#btnInstalarNativo').addEventListener('click', instalarAppNativo);
+  $('#modalInstalarApp').addEventListener('click', (e) => { if (e.target.id === 'modalInstalarApp') cerrarModalInstalar(); });
+  $('#btnCompartirTienda').addEventListener('click', compartirTienda);
+  // Volver
+  $('#btnVolverProd').addEventListener('click', volverHome);
+  $('#btnVolverEmp').addEventListener('click', volverHome);
+  // Slider controles
+  $('#sliderPrev').addEventListener('click', () => { prevSlide(); if (state.sliderTimer) { clearInterval(state.sliderTimer); state.sliderTimer = setInterval(nextSlide, 5000); } });
+  $('#sliderNext').addEventListener('click', () => { nextSlide(); if (state.sliderTimer) { clearInterval(state.sliderTimer); state.sliderTimer = setInterval(nextSlide, 5000); } });
+  // Empty state drag & drop
   const dropZone = $('#dropZone');
   const fileInput = $('#fileInput');
   dropZone.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', async (e) => {
     if (e.target.files.length) {
-      try { await cargarDesdeArchivo(e.target.files[0]); toast('Catalogo cargado'); refreshIcons(); }
-      catch (err) { toast('Archivo invalido'); }
+      try {
+        const f = e.target.files[0];
+        if (f.name.includes('ads')) await cargarAdsDesdeArchivo(f);
+        else await cargarDesdeArchivo(f);
+        toast('Catalogo cargado');
+        if (!procesarURLInicial()) mostrarHome();
+        refreshIcons();
+      } catch (err) { toast('Archivo invalido'); }
     }
   });
   ['dragenter','dragover'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); }));
   ['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drag-over'); }));
   dropZone.addEventListener('drop', async (e) => {
     if (e.dataTransfer.files.length) {
-      try { await cargarDesdeArchivo(e.dataTransfer.files[0]); toast('Catalogo cargado'); refreshIcons(); }
-      catch (err) { toast('Archivo invalido'); }
+      try {
+        const f = e.dataTransfer.files[0];
+        if (f.name.includes('ads')) await cargarAdsDesdeArchivo(f);
+        else await cargarDesdeArchivo(f);
+        toast('Catalogo cargado');
+        if (!procesarURLInicial()) mostrarHome();
+        refreshIcons();
+      } catch (err) { toast('Archivo invalido'); }
     }
   });
-  // Retry fetch
   $('#btnRetryFetch').addEventListener('click', async () => {
     toast('Reintentando...');
     const ok = await cargarDesdeFetch();
-    if (!ok) { const ok2 = await cargarDesdeLocal(); if (!ok2) toast('Aun no hay catalogo'); else toast('Cargado de local'); }
+    if (!ok) { const ok2 = await cargarDesdeLocal(); if (!ok2) { toast('Aun no hay catalogo'); return; } else toast('Cargado de local'); }
     else toast('Catalogo en vivo');
+    // Enrutar primero; solo si no hay destino mostrar el home
+    if (!procesarURLInicial()) mostrarHome();
   });
-
-  // Carrito persistido
+  // Popstate
+  window.addEventListener('popstate', (e) => {
+    const s = e.state;
+    if (!s || s.vista === 'home') volverHome();
+    else if (s.vista === 'producto') abrirProducto(s.empresaId, s.productoId);
+    else if (s.vista === 'empresa') abrirEmpresa(s.empresaId);
+  });
+  // Cargar carrito
   await loadCarrito();
-
-  // Intentar primero fetch del archivo del hosting
+  // Cargar datos (el preloader permanece visible durante fetch + LocalForage)
   const ok = await cargarDesdeFetch();
   if (!ok) {
-    // Si no, intentar local (de pruebas anteriores)
     const ok2 = await cargarDesdeLocal();
     if (!ok2) {
-      // Mostrar empty state (ya esta visible por defecto)
+      // Sin datos: ocultar preloader y mostrar el estado vacio elegante
+      ocultarPreloader();
       refreshIcons();
       return;
     }
   }
   renderCart();
+  // Enrutar ANTES de revelar cualquier vista: quien entra por ?empresa= / ?producto=
+  // ve directamente esa vista sin parpadeos ni redireccion al home
+  const enrutado = procesarURLInicial();
+  if (!enrutado) mostrarHome();
+  ocultarPreloader();
   refreshIcons();
 }
 init();

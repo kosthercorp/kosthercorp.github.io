@@ -1,50 +1,26 @@
 {
   "meta": {
     "generatedBy": "provex gestor",
-    "version": "1.0",
-    "generatedAt": "2026-11-22T14:48:28.330Z",
-    "count": 1
+    "version": "2.0",
+    "generatedAt": "2026-11-25T03:12:31.939Z",
+    "count": 2
   },
-  "appsDisponibles": [
+  "appsKostherDisponibles": [
     {
-      "grupo": "KOSTHER Edu",
+      "grupo": "KOSTHER Health",
       "apps": [
         {
-          "id": "farmadata",
-          "nombre": "Farmadata"
-        },
-        {
-          "id": "campus",
-          "nombre": "Campus"
-        },
-        {
-          "id": "rsvpread",
-          "nombre": "Rsvpread"
+          "id": "vitalo",
+          "nombre": "Vitalo"
         }
       ]
     },
     {
-      "grupo": "KOSTHER Workspace",
+      "grupo": "KOSTHER Kitchen",
       "apps": [
         {
-          "id": "kash",
-          "nombre": "Kash"
-        },
-        {
-          "id": "flow",
-          "nombre": "Flow"
-        },
-        {
-          "id": "protask",
-          "nombre": "Protask"
-        },
-        {
-          "id": "enfoque",
-          "nombre": "Enfoque"
-        },
-        {
-          "id": "botik",
-          "nombre": "Botik"
+          "id": "gastrik",
+          "nombre": "Gastrik"
         }
       ]
     },
@@ -52,128 +28,182 @@
       "grupo": "KOSTHER Ops",
       "apps": [
         {
-          "id": "avistock",
-          "nombre": "Avistock"
-        },
-        {
-          "id": "arqueo",
-          "nombre": "Arqueo"
-        },
-        {
           "id": "kuotik",
           "nombre": "Kuotik"
-        },
-        {
-          "id": "turnos",
-          "nombre": "Turnos"
-        }
-      ]
-    },
-    {
-      "grupo": "KOSTHER Connect",
-      "apps": [
-        {
-          "id": "hub",
-          "nombre": "Hub"
-        },
-        {
-          "id": "talent",
-          "nombre": "Talent"
-        }
-      ]
-    },
-    {
-      "grupo": "KOSTHER Audio & Visual",
-      "apps": [
-        {
-          "id": "soundlab",
-          "nombre": "Soundlab"
-        },
-        {
-          "id": "pixlab",
-          "nombre": "Pixlab"
         }
       ]
     }
   ],
-  "porApp": {
-    "farmadata": [],
-    "campus": [],
-    "rsvpread": [],
-    "kash": [],
-    "flow": [],
-    "protask": [],
-    "enfoque": [],
-    "botik": [],
-    "avistock": [],
-    "arqueo": [],
-    "kuotik": [
+  "appsPersonalizadas": [],
+  "porDestino": {
+    "provex": [
       {
-        "id": "id-pb28h73pwkim",
-        "apps": [
-          "kuotik"
+        "id": "id-zf5vufuhlxjw",
+        "empresaId": "id-d31gozmuzopj",
+        "numero": 1,
+        "destinos": [
+          "provex"
         ],
-        "tipo": "tarjeta-nativa",
-        "origen": "empresa",
-        "empresaId": "id-7qmiq1ua86kb",
-        "productoId": null,
-        "titulo": "Infusiones Especiales",
-        "texto": "Pide tu kuzz heladita en la bodega más cercana.",
-        "cta": "Pide kuzz",
-        "url": "",
-        "imagen": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/brand/2.jpg",
-        "prioridad": "media",
+        "clickDest": "catalogo",
+        "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+        "url": "index.html?empresa=musomia",
         "activo": true,
-        "createdAt": "2026-11-22T05:44:25.822Z"
+        "basePath": "business/musomia/",
+        "imagenMobile": "business/musomia/ads/ad-1-mobile.jpg",
+        "imagenDesktop": "business/musomia/ads/ad-1-desktop.jpg",
+        "empresaNombre": "Musomia",
+        "empresaWhatsapp": "+51 936 293 417",
+        "colores": {
+          "primario": "#C70A2A",
+          "acento": "#FEBD97",
+          "neutral": "#FDFFEA",
+          "oscuro": "#7A0305"
+        },
+        "createdAt": "2026-11-23T11:27:44.924Z",
+        "productoId": "",
+        "empresaSlug": "musomia"
+      },
+      {
+        "id": "id-4u1wtd26s0nc",
+        "empresaId": "id-7qmiq1ua86kb",
+        "numero": 1,
+        "destinos": [
+          "provex"
+        ],
+        "clickDest": "catalogo",
+        "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+        "url": "index.html?empresa=kuzz",
+        "activo": true,
+        "basePath": "../../../kostherfood/kostherdrinks/kuzz/",
+        "imagenMobile": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-mobile.jpg",
+        "imagenDesktop": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-desktop.jpg",
+        "empresaNombre": "kuzz",
+        "empresaWhatsapp": "+51 933 844 790",
+        "colores": {
+          "primario": "#0C5C38",
+          "acento": "#E05A10",
+          "neutral": "#F5EFEB",
+          "oscuro": "#121212"
+        },
+        "createdAt": "2026-11-23T11:32:28.872Z",
+        "productoId": "",
+        "empresaSlug": "kuzz"
       }
     ],
-    "turnos": [],
-    "hub": [],
-    "talent": [],
-    "soundlab": [],
-    "pixlab": [],
-    "*": []
+    "vitalo": [],
+    "gastrik": [],
+    "kuotik": []
   },
-  "porTipo": {
-    "tarjeta-nativa": [
+  "porEmpresa": {
+    "id-d31gozmuzopj": [
       {
-        "id": "id-pb28h73pwkim",
-        "apps": [
-          "kuotik"
+        "id": "id-zf5vufuhlxjw",
+        "empresaId": "id-d31gozmuzopj",
+        "numero": 1,
+        "destinos": [
+          "provex"
         ],
-        "tipo": "tarjeta-nativa",
-        "origen": "empresa",
-        "empresaId": "id-7qmiq1ua86kb",
-        "productoId": null,
-        "titulo": "Infusiones Especiales",
-        "texto": "Pide tu kuzz heladita en la bodega más cercana.",
-        "cta": "Pide kuzz",
-        "url": "",
-        "imagen": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/brand/2.jpg",
-        "prioridad": "media",
+        "clickDest": "catalogo",
+        "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+        "url": "index.html?empresa=musomia",
         "activo": true,
-        "createdAt": "2026-11-22T05:44:25.822Z"
+        "basePath": "business/musomia/",
+        "imagenMobile": "business/musomia/ads/ad-1-mobile.jpg",
+        "imagenDesktop": "business/musomia/ads/ad-1-desktop.jpg",
+        "empresaNombre": "Musomia",
+        "empresaWhatsapp": "+51 936 293 417",
+        "colores": {
+          "primario": "#C70A2A",
+          "acento": "#FEBD97",
+          "neutral": "#FDFFEA",
+          "oscuro": "#7A0305"
+        },
+        "createdAt": "2026-11-23T11:27:44.924Z",
+        "productoId": "",
+        "empresaSlug": "musomia"
+      }
+    ],
+    "id-7qmiq1ua86kb": [
+      {
+        "id": "id-4u1wtd26s0nc",
+        "empresaId": "id-7qmiq1ua86kb",
+        "numero": 1,
+        "destinos": [
+          "provex"
+        ],
+        "clickDest": "catalogo",
+        "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+        "url": "index.html?empresa=kuzz",
+        "activo": true,
+        "basePath": "../../../kostherfood/kostherdrinks/kuzz/",
+        "imagenMobile": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-mobile.jpg",
+        "imagenDesktop": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-desktop.jpg",
+        "empresaNombre": "kuzz",
+        "empresaWhatsapp": "+51 933 844 790",
+        "colores": {
+          "primario": "#0C5C38",
+          "acento": "#E05A10",
+          "neutral": "#F5EFEB",
+          "oscuro": "#121212"
+        },
+        "createdAt": "2026-11-23T11:32:28.872Z",
+        "productoId": "",
+        "empresaSlug": "kuzz"
       }
     ]
   },
   "anuncios": [
     {
-      "id": "id-pb28h73pwkim",
-      "apps": [
-        "kuotik"
+      "id": "id-zf5vufuhlxjw",
+      "empresaId": "id-d31gozmuzopj",
+      "numero": 1,
+      "destinos": [
+        "provex"
       ],
-      "tipo": "tarjeta-nativa",
-      "origen": "empresa",
-      "empresaId": "id-7qmiq1ua86kb",
-      "productoId": null,
-      "titulo": "Infusiones Especiales",
-      "texto": "Pide tu kuzz heladita en la bodega más cercana.",
-      "cta": "Pide kuzz",
-      "url": "",
-      "imagen": "https://kosthercorp.github.io/kostherfood/kostherdrinks/kuzz/brand/2.jpg",
-      "prioridad": "media",
+      "clickDest": "catalogo",
+      "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+      "url": "index.html?empresa=musomia",
       "activo": true,
-      "createdAt": "2026-11-22T05:44:25.822Z"
+      "basePath": "business/musomia/",
+      "imagenMobile": "business/musomia/ads/ad-1-mobile.jpg",
+      "imagenDesktop": "business/musomia/ads/ad-1-desktop.jpg",
+      "empresaNombre": "Musomia",
+      "empresaWhatsapp": "+51 936 293 417",
+      "colores": {
+        "primario": "#C70A2A",
+        "acento": "#FEBD97",
+        "neutral": "#FDFFEA",
+        "oscuro": "#7A0305"
+      },
+      "createdAt": "2026-11-23T11:27:44.924Z",
+      "productoId": "",
+      "empresaSlug": "musomia"
+    },
+    {
+      "id": "id-4u1wtd26s0nc",
+      "empresaId": "id-7qmiq1ua86kb",
+      "numero": 1,
+      "destinos": [
+        "provex"
+      ],
+      "clickDest": "catalogo",
+      "waMensaje": "Hola, vi su anuncio en provex y quiero informacion sobre...",
+      "url": "index.html?empresa=kuzz",
+      "activo": true,
+      "basePath": "../../../kostherfood/kostherdrinks/kuzz/",
+      "imagenMobile": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-mobile.jpg",
+      "imagenDesktop": "../../../kostherfood/kostherdrinks/kuzz/ads/ad-1-desktop.jpg",
+      "empresaNombre": "kuzz",
+      "empresaWhatsapp": "+51 933 844 790",
+      "colores": {
+        "primario": "#0C5C38",
+        "acento": "#E05A10",
+        "neutral": "#F5EFEB",
+        "oscuro": "#121212"
+      },
+      "createdAt": "2026-11-23T11:32:28.872Z",
+      "productoId": "",
+      "empresaSlug": "kuzz"
     }
   ]
 }
